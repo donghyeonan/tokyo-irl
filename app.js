@@ -285,6 +285,11 @@
     if (!items.length) return;
     const lines = items.map(p => `${emojiOf(p)} ${p.name}${p.priceLabel ? ' — ' + p.priceLabel : ''}${p.area ? ' (' + p.area + ')' : ''}`);
     const text = `도쿄 12/27–29 · 가고싶음 ${items.length}곳\n` + lines.join('\n') + `\n\n1인 합계 대략 ${won(items)}`;
+    if (navigator.share) {
+      navigator.share({ title: '도쿄 12/27–29 · 가고싶음 ' + items.length + '곳', text })
+        .catch(() => { });
+      return;
+    }
     navigator.clipboard?.writeText(text)
       .then(() => toast('목록을 복사했어요'))
       .catch(() => toast('복사에 실패했어요'));
