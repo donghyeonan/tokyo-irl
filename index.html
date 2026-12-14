@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EDE7DE">
+<title>도쿄 IRL · 12/27–29 맛집·행사 지도</title>
+<meta name="description" content="도쿄 12월 말 5인 여행 — 검증 맛집 22곳, 저장 맛집 14곳, 12/27~29 실제 행사 13곳, 숙소·사우나·공항 3곳을 사진과 함께 보는 지도.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23F4633A'/><text x='50' y='68' font-family='Helvetica,Arial' font-size='46' font-weight='700' text-anchor='middle' fill='%23111'>IRL</text></svg>">
+</head>
+<body data-view="list">
+
+<div class="app">
+
+  <aside class="panel">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-pin" aria-hidden="true"></span>
+        <div class="brand-text">
+          <div class="brand-line">도쿄 <svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+          <div class="brand-sub">12/27–29 · 5명 · <span id="totalCount">52</span>곳</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btnLiked" aria-label="가고싶음 목록">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.3A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.7C19 15.6 12 20 12 20z"/></svg>
+          <span class="badge" id="likedBadge" hidden>0</span>
+        </button>
+        <div class="avatar" aria-hidden="true">5</div>
+      </div>
+    </header>
+
+    <nav class="datestrip" id="dateStrip" aria-label="날짜 선택"></nav>
+
+    <div class="toolbar">
+      <label class="search">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+        <input id="q" type="search" placeholder="맛집 · 행사 · 동네 검색" autocomplete="off" enterkeyhint="search">
+        <button class="search-x" id="qClear" hidden aria-label="검색 지우기">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>
+        </button>
+      </label>
+      <button class="filter-btn" id="btnFilters" aria-expanded="false">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h9M17 17h3"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+        <span>필터</span>
+        <span class="fcount" id="filterCount"></span>
+      </button>
+    </div>
+
+    <div class="catrow" id="catRow" aria-label="카테고리"></div>
+
+    <section class="filterpanel" id="filterPanel" hidden>
+      <div class="fgroup">
+        <div class="fgroup-t">1인 가격대</div>
+        <div class="fopts" id="tierOpts">
+          <button class="opt" data-tier="low">~¥2,000</button>
+          <button class="opt" data-tier="mid">¥2,000–5,000</button>
+          <button class="opt" data-tier="high">¥5,000+</button>
+          <button class="opt" data-tier="free">무료</button>
+        </div>
+      </div>
+      <div class="fgroup">
+        <div class="fgroup-t">조건</div>
+        <div class="fopts" id="tagOpts">
+          <button class="opt" data-tag="예약">예약 필요</button>
+          <button class="opt" data-tag="5인 가능">5인 가능</button>
+          <button class="opt" data-tag="24시간">24시간</button>
+          <button class="opt" data-tag="심야">심야</button>
+          <button class="opt" data-tag="현금만">현금만</button>
+          <button class="opt" data-tag="저장">내가 저장한 곳</button>
+        </div>
+      </div>
+      <button class="reset" id="btnReset">필터 초기화</button>
+    </section>
+
+    <div class="listhead">
+      <h2 id="listTitle">전체 52곳</h2>
+      <span class="listhint" id="listHint"></span>
+    </div>
+
+    <main class="list" id="list" aria-live="polite"></main>
+  </aside>
+
+  <section class="mapwrap">
+    <div id="map"></div>
+    <div class="map-top">
+      <button class="mappill" id="mapFit">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg>
+        전체 보기
+      </button>
+      <div class="maplegend">
+        <span><i style="--c:#E4593C">🍜</i>라멘</span>
+        <span><i style="--c:#3B6FE0">🍣</i>스시</span>
+        <span><i style="--c:#A8472F">🥩</i>야키니쿠</span>
+        <span><i style="--c:#D9861F">🐷</i>돈카츠</span>
+        <span><i style="--c:#5B8C57">🍲</i>우동</span>
+        <span><i style="--c:#8A5CF0">🎡</i>행사</span>
+        <span><i style="--c:#2C9A8A">🏨</i>숙소·사우나</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tabbar" id="tabbar">
+    <button data-view="list" class="on">
+      <svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
+      <span>리스트</span>
+    </button>
+    <button data-view="map">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M9 4l6 2 5-2v14l-5 2-6-2-5 2V6z"/><path d="M9 4v14M15 6v14"/></svg>
+      <span>지도</span>
+    </button>
+    <button data-view="liked">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.3A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.7C19 15.6 12 20 12 20z"/></svg>
+      <span>가고싶음</span>
+    </button>
+  </nav>
+</div>
+
+<!-- 장소 상세 시트 -->
+<div class="sheet-scrim" id="scrim" hidden></div>
+<section class="sheet" id="sheet" hidden aria-modal="true" role="dialog" aria-label="장소 상세"></section>
+
+<template id="tpl-card">
+  <article class="card">
+    <div class="card-media">
+      <img alt="" loading="lazy">
+      <span class="cat-dot"></span>
+    </div>
+    <div class="card-body">
+      <div class="card-top">
+        <h3 class="card-title"></h3>
+        <button class="like" aria-label="가고싶음">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.3A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.7C19 15.6 12 20 12 20z"/></svg>
+        </button>
+      </div>
+      <div class="card-ja"></div>
+      <div class="badges"></div>
+      <div class="meta"></div>
+      <div class="sig"></div>
+      <div class="tags"></div>
+    </div>
+  </article>
+</template>
+
+
+
+<script src="vendor/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
