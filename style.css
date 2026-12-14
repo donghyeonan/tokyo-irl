@@ -39,6 +39,7 @@ body{
   letter-spacing:-.01em;
 }
 button{font-family:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;letter-spacing:inherit}
+a{color:inherit;text-decoration:none}
 h1,h2,h3,p{margin:0}
 .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 img{display:block}
@@ -75,6 +76,7 @@ img{display:block}
 }
 .icon-btn:active{transform:scale(.96)}
 .icon-btn .ic{width:19px;height:19px}
+.badge[hidden]{display:none}
 .badge{
   position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;
   background:var(--orange);color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center;
@@ -172,7 +174,7 @@ img{display:block}
 .list{
   flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
   background:var(--paper);border-radius:var(--r-xl) var(--r-xl) 0 0;
-  padding:8px 0 96px;box-shadow:0 -1px 0 rgba(17,17,17,.04);
+  padding:8px 0 calc(118px + env(safe-area-inset-bottom));box-shadow:0 -1px 0 rgba(17,17,17,.04);
   -webkit-overflow-scrolling:touch;
 }
 .list::before{
@@ -249,9 +251,10 @@ img{display:block}
 
 /* 가고싶음 합계 바 */
 .likedbar{
-  position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;
-  margin:0 16px 10px;padding:11px 14px;border-radius:16px;background:#111;color:#fff;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin:2px 16px 10px;padding:11px 14px;border-radius:16px;background:#111;color:#fff;
 }
+@media (min-width:900px){.likedbar{margin:2px 6px 10px}}
 .likedbar b{font-size:13px;font-weight:650}
 .likedbar button{
   font-size:12px;font-weight:650;padding:6px 10px;border-radius:9px;background:rgba(255,255,255,.14);
@@ -291,12 +294,39 @@ img{display:block}
 .pin-wrap:hover .pin{transform:scale(1.12)}
 .pin-wrap.on .pin{transform:scale(1.22);box-shadow:0 6px 18px rgba(17,17,17,.3), inset 0 0 0 3px var(--c)}
 .pin-wrap.dim .pin{opacity:.32;filter:saturate(.4)}
+.pphoto{
+  width:46px;height:46px;border-radius:15px;overflow:hidden;position:relative;background:#fff;
+  box-shadow:0 3px 12px rgba(17,17,17,.28), 0 0 0 2.5px #fff;
+  transition:transform .16s ease;
+}
+.pphoto img{width:100%;height:100%;object-fit:cover}
+.pphoto i{
+  position:absolute;left:-3px;bottom:-3px;width:19px;height:19px;border-radius:50%;background:#fff;
+  display:grid;place-items:center;font-size:10px;font-style:normal;box-shadow:0 1px 3px rgba(0,0,0,.22);
+  box-shadow:0 1px 3px rgba(0,0,0,.22), inset 0 0 0 1.5px var(--c);
+}
+.pin-wrap:hover .pphoto{transform:scale(1.08)}
+.pphoto.on{box-shadow:0 6px 18px rgba(17,17,17,.34), 0 0 0 3px var(--c)}
+.cluster{
+  width:36px;height:36px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;
+  font-size:12.5px;font-weight:750;letter-spacing:-.02em;
+  box-shadow:0 3px 12px rgba(17,17,17,.3), 0 0 0 3px rgba(255,255,255,.92);
+  transition:transform .16s ease;
+}
+.cluster-wrap:hover .cluster{transform:scale(1.1)}
+.cluster.big{width:42px;height:42px;font-size:13.5px;margin:-3px}
 .leaflet-container{background:#EFE9DF;font-family:var(--sans)}
+/* 베이스맵을 크림 톤으로 (IRL 지도 느낌) */
+.leaflet-tile{filter:sepia(.22) saturate(.92) brightness(1.03) contrast(.96)}
+.leaflet-tile-loaded{transition:opacity .25s}
 .leaflet-control-attribution{
   font-size:9.5px;background:rgba(255,255,255,.82)!important;color:#7A736A!important;
   padding:2px 6px;border-radius:8px 0 0 0;
 }
 .leaflet-control-attribution a{color:#5F594F}
+@media (max-width:899px){
+  .leaflet-bottom.leaflet-right{bottom:86px}
+}
 .leaflet-control-zoom{border:0!important;box-shadow:var(--sh-1)!important;border-radius:12px!important;overflow:hidden}
 .leaflet-control-zoom a{
   width:34px!important;height:34px!important;line-height:32px!important;background:#fff!important;
@@ -325,6 +355,7 @@ img{display:block}
 .tabbar button.on{color:#fff;background:rgba(255,255,255,.14)}
 @media (min-width:900px){.tabbar{display:none}}
 
+.liked-view .catrow{display:none}
 body[data-view="map"] .list,
 body[data-view="map"] .listhead,
 body[data-view="map"] .catrow,
@@ -344,12 +375,12 @@ body[data-view="map"] .app{padding-bottom:0}
 
 /* ---------- 상세 시트 ---------- */
 .sheet-scrim{
-  position:fixed;inset:0;z-index:900;background:rgba(20,17,14,.42);
+  position:fixed;inset:0;z-index:1200;background:rgba(20,17,14,.42);
   backdrop-filter:blur(2px);opacity:0;animation:fade .22s forwards;
 }
 @keyframes fade{to{opacity:1}}
 .sheet{
-  position:fixed;z-index:901;left:50%;bottom:0;transform:translateX(-50%);
+  position:fixed;z-index:1201;left:50%;bottom:0;transform:translateX(-50%);
   width:min(560px,100%);max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;
   background:var(--cream);border-radius:var(--r-xl) var(--r-xl) 0 0;
   box-shadow:var(--sh-2);animation:up .3s cubic-bezier(.16,.9,.24,1);
@@ -407,7 +438,7 @@ body[data-view="map"] .app{padding-bottom:0}
 .sh-map .mini{position:absolute;inset:0}
 
 /* ---------- 푸터 ---------- */
-.foot{padding:22px 18px 10px;background:transparent;margin-top:10px;border-top:1px solid var(--line-2)}
+.foot{padding:20px 18px 4px;background:transparent;margin-top:10px;border-top:1px solid var(--line-2)}
 @media (min-width:900px){.foot{display:none}}
 .foot p{font-size:11.5px;color:var(--ink-3);line-height:1.6;margin-bottom:6px;font-weight:500}
 .credits{font-size:10.5px;color:#B3ACA1}
@@ -416,7 +447,7 @@ body[data-view="map"] .app{padding-bottom:0}
 
 /* 토스트 */
 .toast{
-  position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(8px);z-index:1000;
+  position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(8px);z-index:1300;
   background:#111;color:#fff;font-size:12.5px;font-weight:600;padding:11px 16px;border-radius:12px;
   opacity:0;pointer-events:none;transition:.25s;
 }

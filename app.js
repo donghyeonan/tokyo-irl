@@ -201,7 +201,7 @@
       </div>`;
   }
 
-  function renderList() {
+  function renderList(keepScroll) {
     const list = results();
     const el = $('#list');
     const isLiked = state.view === 'liked';
@@ -232,9 +232,11 @@
 
     el.insertAdjacentHTML('beforeend', `<div class="foot">
       <p>도쿄 12월 말 5인 여행 · 2026.12.27–31 · 52곳</p>
-      <p class="credits">사진 = Wikimedia Commons (CC BY-SA · CC0 · 퍼블릭도메인). 카드를 열면 작가·라이선스가 나옵니다.<br>지도 타일 © OpenStreetMap contributors, © CARTO</p>
+      <p class="credits">사진 = Wikimedia Commons (CC BY-SA · CC0 · 퍼블릭도메인). 카드를 열면 작가·라이선스가 나옵니다.<br>지도 타일 © Esri, HERE, Garmin, © OpenStreetMap contributors</p>
       <p class="credits">가격·영업시간은 2026-12-13~14에 확인한 값입니다. 방문 전 매장에 한 번 더 확인하세요.</p>
     </div>`);
+
+    if (!keepScroll) el.scrollTop = 0;
 
     el.querySelectorAll('.card').forEach(c => {
       c.addEventListener('click', e => {
@@ -274,7 +276,7 @@
     });
     const p = byId[id];
     if (p && !$('#sheet').hidden && $('#sheet').dataset.id === id) refreshSheetLike();
-    if (state.view === 'liked' || $('.sheet[data-id]')) renderList();
+    if (state.view === 'liked' || $('.sheet[data-id]')) renderList(true);
     else syncLikedBadge();
   }
 
@@ -289,76 +291,115 @@
   }
 
   /* ---------- 지도 ---------- */
-  let map, markers = {}, activeId = null;
+  let map, clusterLayer, activeId = null;
+
+  const PIN_HTML = (p, on) => `<div class="pin ${p.saved ? 'saved' : ''} ${on ? 'on' : ''}" style="--c:${CAT_COLOR[p.cat]}">${emojiOf(p)}</div>`;
 
   function initMap() {
     if (map || typeof L === 'undefined') return;
     map = L.map('map', {
       zoomControl: false, attributionControl: true,
-      scrollWheelZoom: true, zoomSnap: .25,
-    }).setView([35.678, 139.740], 12.4);
+      scrollWheelZoom: true, zoomSnap: .5, zoomDelta: .5,
+      worldCopyJump: true,
+    }).setView([35.667, 139.740], window.innerWidth < 900 ? 13 : 13.5);
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      maxZoom: 19, minZoom: 10, detectRetina: true,
-      attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+    // Esri Light Gray Canvas — 키 없이 쓸 수 있는 가장 조용한 베이스맵 (IRL 느낌으로 CSS에서 따뜻하게)
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19, minZoom: 10,
+      attribution: 'Base map &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
+    }).addTo(map);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19, minZoom: 10,
     }).addTo(map);
 
     L.control.zoom({ position: 'bottomright' }).addTo(map);
+    window.__map = map;
+    clusterLayer = L.layerGroup().addTo(map);
+    map.on('zoomend', drawMarkers);
+    map.on('moveend', () => { if (map.getZoom() !== lastZoom) { lastZoom = map.getZoom(); drawMarkers(); } });
+    drawMarkers();
+  }
+  let lastZoom = 13;
 
-    P.forEach(p => {
-      const icon = L.divIcon({
-        className: 'pin-wrap',
-        html: `<div class="pin ${p.saved ? 'saved' : ''}" style="--c:${CAT_COLOR[p.cat]}">${emojiOf(p)}</div>`,
-        iconSize: [32, 32], iconAnchor: [16, 16], popupAnchor: [0, -18],
-      });
-      const m = L.marker([p.lat, p.lng], { icon, title: p.name, riseOnHover: true }).addTo(map);
-      m.bindPopup(`<div class="pop" data-pop="${p.id}">
-          <img src="${esc(p.photo)}" alt="">
-          <div class="pop-b">
-            <div class="pop-t">${esc(p.name)}</div>
-            <div class="pop-m">${esc(emojiOf(p) + ' ' + p.catLabel + ' · ' + p.area)}${p.priceLabel ? ' · ' + esc(p.priceLabel) : ''}</div>
-          </div>
-        </div>`, { closeButton: false, offset: [0, 2], maxWidth: 230 });
-      m.on('click', () => { activeId = p.id; m.openPopup(); });
-      m.on('popupopen', () => {
-        document.querySelector(`[data-pop="${p.id}"]`)?.addEventListener('click', () => openSheet(p));
-      });
-      markers[p.id] = m;
+  function drawMarkers() {
+    if (!map || !clusterLayer) return;
+    clusterLayer.clearLayers();
+    const vis = results();
+    const zoom = map.getZoom();
+    lastZoom = zoom;
+    const wide = map.getSize().x > 700;
+    const R = zoom >= 15 ? 0 : zoom >= 14 ? (wide ? 0 : 26) : zoom >= 13 ? (wide ? 30 : 40) : 46;
+    const pts = vis.map(p => ({ p, pt: map.project([p.lat, p.lng], zoom) }));
+    const used = new Array(pts.length).fill(false);
+    const groups = [];
+    pts.forEach((a, i) => {
+      if (used[i]) return;
+      used[i] = true;
+      const g = [a];
+      if (R) {
+        pts.forEach((b, j) => {
+          if (j === i || used[j]) return;
+          if (a.pt.distanceTo(b.pt) < R) { g.push(b); used[j] = true; }
+        });
+      }
+      groups.push(g);
     });
 
-    fitAll();
+    groups.forEach(g => {
+      if (g.length === 1) {
+        const p = g[0].p;
+        const photo = p.photo && zoom >= (map.getSize().x > 700 ? 13.5 : 14);
+        const icon = L.divIcon({
+          className: 'pin-wrap',
+          html: photo
+            ? `<div class="pphoto ${activeId === p.id ? 'on' : ''}" style="--c:${CAT_COLOR[p.cat]}">
+                 <img src="${esc(p.photo)}" alt=""><i>${emojiOf(p)}</i></div>`
+            : PIN_HTML(p, activeId === p.id),
+          iconSize: photo ? [46, 46] : [32, 32],
+          iconAnchor: photo ? [23, 23] : [16, 16],
+        });
+        const m = L.marker([p.lat, p.lng], { icon, title: p.name, riseOnHover: true });
+        m.on('click', () => { activeId = p.id; highlightPin(); openSheet(p); });
+        m.addTo(clusterLayer);
+      } else {
+        const center = g.reduce((acc, x) => [acc[0] + x.p.lat / g.length, acc[1] + x.p.lng / g.length], [0, 0]);
+        const icon = L.divIcon({
+          className: 'cluster-wrap',
+          html: `<div class="cluster ${g.length > 6 ? 'big' : ''}">${g.length}</div>`,
+          iconSize: [36, 36], iconAnchor: [18, 18],
+        });
+        const m = L.marker(center, { icon });
+        m.on('click', () => {
+          const b = L.latLngBounds(g.map(x => [x.p.lat, x.p.lng]));
+          map.flyToBounds(b, { padding: [70, 70], maxZoom: 16, duration: .55 });
+        });
+        m.addTo(clusterLayer);
+      }
+    });
+  }
+
+  function highlightPin() {
+    document.querySelectorAll('.pin-wrap').forEach(e => e.classList.remove('on'));
   }
 
   function fitAll() {
     if (!map) return;
-    const b = L.latLngBounds(P.map(p => [p.lat, p.lng]));
-    map.fitBounds(b, { padding: [46, 46] });
+    const vis = results();
+    if (!vis.length) return;
+    map.fitBounds(L.latLngBounds(vis.map(p => [p.lat, p.lng])), { padding: [46, 46], maxZoom: 14 });
   }
 
   function syncMap() {
-    if (!map) return;
-    const ok = new Set(results().map(p => p.id));
-    P.forEach(p => {
-      const m = markers[p.id];
-      if (!m) return;
-      const on = ok.has(p.id);
-      const el = m.getElement();
-      if (el) el.classList.toggle('dim', !on);
-      if (on && !map.hasLayer(m)) m.addTo(map);
-      if (!on && map.hasLayer(m)) m.remove();
-    });
+    drawMarkers();
   }
 
   function focusOn(p) {
     setView('map');
     setTimeout(() => {
       map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 15), { duration: .7 });
-      const m = markers[p.id];
-      if (m) { m.openPopup(); }
-      document.querySelectorAll('.pin-wrap').forEach(e => e.classList.remove('on'));
-      m?.getElement()?.classList.add('on');
       activeId = p.id;
-    }, 260);
+      setTimeout(drawMarkers, 800);
+    }, 280);
   }
 
   /* ---------- 상세 시트 ---------- */
@@ -460,6 +501,7 @@
   function setView(v) {
     state.view = v;
     document.body.dataset.view = v === 'liked' ? 'list' : v;
+    document.body.classList.toggle('liked-view', v === 'liked');
     document.querySelectorAll('#tabbar button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
     if (v === 'map') {
       initMap();
@@ -510,7 +552,7 @@
     if (window.matchMedia('(min-width:900px)').matches) {
       document.body.dataset.view = 'list';
       initMap();
-      syncMap();
+      setTimeout(() => { if (map) { map.invalidateSize(); drawMarkers(); } }, 160);
       $('#mapFit').hidden = false;
     }
     document.querySelectorAll('.card img').forEach(i => i.addEventListener('error', () => i.after(Object.assign(document.createElement('div'), { className: 'imgfallback' }))));
