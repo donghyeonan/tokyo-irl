@@ -251,31 +251,9 @@ img{display:block}
 }
 .cluster-wrap:hover .cluster{transform:scale(1.1)}
 .cluster.big{width:42px;height:42px;font-size:13.5px;margin:-3px}
-.leaflet-container{background:#EFE9DF;font-family:var(--sans)}
-/* 베이스맵을 크림 톤으로 (IRL 지도 느낌) */
-.leaflet-tile{filter:sepia(.22) saturate(.92) brightness(1.03) contrast(.96)}
-.leaflet-tile-loaded{transition:opacity .25s}
-.leaflet-control-attribution{
-  font-size:9.5px;background:rgba(255,255,255,.82)!important;color:#7A736A!important;
-  padding:2px 6px;border-radius:8px 0 0 0;
-}
-.leaflet-control-attribution a{color:#5F594F}
-@media (max-width:899px){
-  .leaflet-bottom.leaflet-right{bottom:86px}
-}
-.leaflet-control-zoom{border:0!important;box-shadow:var(--sh-1)!important;border-radius:12px!important;overflow:hidden}
-.leaflet-control-zoom a{
-  width:34px!important;height:34px!important;line-height:32px!important;background:#fff!important;
-  color:#111!important;font-weight:600;border-bottom-color:var(--line)!important;
-}
-.leaflet-popup-content-wrapper{border-radius:16px;box-shadow:var(--sh-2);padding:0;overflow:hidden}
-.leaflet-popup-content{margin:0;width:214px!important}
-.leaflet-popup-tip{box-shadow:none}
-.pop{cursor:pointer}
-.pop img{width:100%;height:104px;object-fit:cover}
-.pop-b{padding:9px 11px 11px}
-.pop-t{font-size:13px;font-weight:650;line-height:1.2;letter-spacing:-.02em}
-.pop-m{font-size:11px;color:var(--ink-2);margin-top:3px;font-weight:500}
+.gm-marker{position:absolute;transform:translate(-50%,-50%);cursor:pointer}
+.gm-marker .pin{position:relative}
+.map-error{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-size:13px;color:var(--ink-2)}
 
 /* ---------- 하단 탭 ---------- */
 .tabbar{

@@ -192,7 +192,7 @@
 
     el.insertAdjacentHTML('beforeend', `<div class="foot">
       <p>도쿄 12월 말 5인 여행 · 2026.12.27–31 · 52곳</p>
-      <p class="credits">사진 = Wikimedia Commons (CC BY-SA · CC0 · 퍼블릭도메인). 카드를 열면 작가·라이선스가 나옵니다.<br>지도 타일 © Esri, HERE, Garmin, © OpenStreetMap contributors</p>
+      <p class="credits">사진 = Wikimedia Commons (CC BY-SA · CC0 · 퍼블릭도메인). 카드를 열면 작가·라이선스가 나옵니다.<br>지도 © Google</p>
       <p class="credits">가격·영업시간은 2026-12-13~14에 확인한 값입니다. 방문 전 매장에 한 번 더 확인하세요.</p>
     </div>`);
 
@@ -255,46 +255,99 @@
       .catch(() => toast('복사에 실패했어요'));
   }
 
-  /* ---------- 지도 ---------- */
-  let map, clusterLayer, activeId = null;
+  /* ---------- 지도 (구글 지도) ---------- */
+  // 키는 GCP 프로젝트 tokyo-irl 소유: 이 사이트·localhost:5180 리퍼러와 Maps JavaScript API만 허용, 하루 300회 로드 한도.
+  const GMAPS_KEY = 'AIzaSyC5_2GxMfPdADiXlpVLd_F7nu8AYafXcuw';
+  let map, markers = [], activeId = null, lastZoom = null, mapLoading = null, HtmlMarker;
 
   const PIN_HTML = (p, on) => `<div class="pin ${p.saved ? 'saved' : ''} ${on ? 'on' : ''}" style="--c:${CAT_COLOR[p.cat]}">${emojiOf(p)}</div>`;
+  // 주변 가게 아이콘은 숨겨 우리 핀이 묻히지 않게 한다
+  const MAP_STYLE = [
+    { featureType: 'poi.business', stylers: [{ visibility: 'off' }] },
+    { featureType: 'poi', elementType: 'labels.icon', stylers: [{ saturation: -60 }, { lightness: 15 }] },
+  ];
+
+  function mapFailed() {
+    $('#map').innerHTML = '<div class="map-error">지도를 불러오지 못했어요. 잠시 후 새로고침해 보세요.</div>';
+  }
+  window.gm_authFailure = mapFailed;
+
+  function loadGoogle() {
+    if (mapLoading) return mapLoading;
+    mapLoading = new Promise((resolve, reject) => {
+      window.__gmReady = resolve;
+      const s = document.createElement('script');
+      s.src = `https://maps.googleapis.com/maps/api/js?key=${GMAPS_KEY}&language=ko&region=JP&loading=async&callback=__gmReady`;
+      s.async = true;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    }).then(() => google.maps.importLibrary('maps')).catch(err => { mapLoading = null; mapFailed(); throw err; });
+    return mapLoading;
+  }
+
+  // 사진·이모지 핀을 HTML 그대로 지도 위에 올리는 오버레이
+  function defineHtmlMarker() {
+    HtmlMarker = class extends google.maps.OverlayView {
+      constructor(pos, html, onClick, title) { super(); this.pos = pos; this.html = html; this.onClick = onClick; this.title = title; }
+      onAdd() {
+        const el = this.el = document.createElement('div');
+        el.className = 'gm-marker';
+        el.innerHTML = this.html;
+        if (this.title) el.title = this.title;
+        el.addEventListener('click', e => { e.stopPropagation(); this.onClick(); });
+        this.getPanes().overlayMouseTarget.appendChild(el);
+      }
+      draw() {
+        const pt = this.getProjection().fromLatLngToDivPixel(this.pos);
+        if (pt) { this.el.style.left = pt.x + 'px'; this.el.style.top = pt.y + 'px'; }
+      }
+      onRemove() { this.el?.remove(); this.el = null; }
+    };
+  }
+
+  // 줌 z에서의 웹 메르카토르 픽셀 좌표 (가까운 핀 묶기용)
+  function px(p, z) {
+    const s = 256 * Math.pow(2, z);
+    const sin = Math.sin(p.lat * Math.PI / 180);
+    return { x: (p.lng + 180) / 360 * s, y: (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * s };
+  }
 
   function initMap() {
-    if (map || typeof L === 'undefined') return;
-    map = L.map('map', {
-      zoomControl: false, attributionControl: true,
-      scrollWheelZoom: true, zoomSnap: .5, zoomDelta: .5,
-      worldCopyJump: true,
-    }).setView([35.667, 139.740], window.innerWidth < 900 ? 13 : 13.5);
-
-    // Esri Light Gray Canvas — 키 없이 쓸 수 있는 가장 조용한 베이스맵 (IRL 느낌으로 CSS에서 따뜻하게)
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 19, minZoom: 10,
-      attribution: 'Base map &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
-    }).addTo(map);
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 19, minZoom: 10,
-    }).addTo(map);
-
-    L.control.zoom({ position: 'bottomright' }).addTo(map);
-    window.__map = map;
-    clusterLayer = L.layerGroup().addTo(map);
-    map.on('zoomend', drawMarkers);
-    map.on('moveend', () => { if (map.getZoom() !== lastZoom) { lastZoom = map.getZoom(); drawMarkers(); } });
-    drawMarkers();
+    if (map) return Promise.resolve();
+    return loadGoogle().then(() => {
+      if (map) return;
+      defineHtmlMarker();
+      map = new google.maps.Map($('#map'), {
+        center: { lat: 35.667, lng: 139.740 },
+        zoom: window.innerWidth < 900 ? 13 : 14,
+        minZoom: 10, maxZoom: 19,
+        styles: MAP_STYLE,
+        disableDefaultUI: true,
+        zoomControl: true,
+        zoomControlOptions: { position: google.maps.ControlPosition.RIGHT_CENTER },
+        gestureHandling: 'greedy',
+      });
+      window.__map = map;
+      map.addListener('idle', () => { if (map.getZoom() !== lastZoom) drawMarkers(); });
+    });
   }
-  let lastZoom = 13;
+
+  function addMarker(lat, lng, html, onClick, title) {
+    const m = new HtmlMarker(new google.maps.LatLng(lat, lng), html, onClick, title);
+    m.setMap(map);
+    markers.push(m);
+  }
 
   function drawMarkers() {
-    if (!map || !clusterLayer) return;
-    clusterLayer.clearLayers();
+    if (!map) return;
+    markers.forEach(m => m.setMap(null));
+    markers = [];
     const vis = results();
     const zoom = map.getZoom();
     lastZoom = zoom;
-    const wide = map.getSize().x > 700;
+    const wide = $('#map').clientWidth > 700;
     const R = zoom >= 15 ? 0 : zoom >= 14 ? (wide ? 0 : 26) : zoom >= 13 ? (wide ? 30 : 40) : 46;
-    const pts = vis.map(p => ({ p, pt: map.project([p.lat, p.lng], zoom) }));
+    const pts = vis.map(p => ({ p, pt: px(p, zoom) }));
     const used = new Array(pts.length).fill(false);
     const groups = [];
     pts.forEach((a, i) => {
@@ -304,7 +357,7 @@
       if (R) {
         pts.forEach((b, j) => {
           if (j === i || used[j]) return;
-          if (a.pt.distanceTo(b.pt) < R) { g.push(b); used[j] = true; }
+          if (Math.hypot(a.pt.x - b.pt.x, a.pt.y - b.pt.y) < R) { g.push(b); used[j] = true; }
         });
       }
       groups.push(g);
@@ -313,58 +366,41 @@
     groups.forEach(g => {
       if (g.length === 1) {
         const p = g[0].p;
-        const photo = p.photo && zoom >= (map.getSize().x > 700 ? 13.5 : 14);
-        const icon = L.divIcon({
-          className: 'pin-wrap',
-          html: photo
-            ? `<div class="pphoto ${activeId === p.id ? 'on' : ''}" style="--c:${CAT_COLOR[p.cat]}">
-                 <img src="${esc(p.photo)}" alt=""><i>${emojiOf(p)}</i></div>`
-            : PIN_HTML(p, activeId === p.id),
-          iconSize: photo ? [46, 46] : [32, 32],
-          iconAnchor: photo ? [23, 23] : [16, 16],
-        });
-        const m = L.marker([p.lat, p.lng], { icon, title: p.name, riseOnHover: true });
-        m.on('click', () => { activeId = p.id; highlightPin(); openSheet(p); });
-        m.addTo(clusterLayer);
+        const on = activeId === p.id;
+        const html = p.photo && zoom >= 14
+          ? `<div class="pphoto ${on ? 'on' : ''}" style="--c:${CAT_COLOR[p.cat]}"><img src="${esc(p.photo)}" alt=""><i>${emojiOf(p)}</i></div>`
+          : PIN_HTML(p, on);
+        addMarker(p.lat, p.lng, `<div class="pin-wrap ${on ? 'on' : ''}">${html}</div>`,
+          () => { activeId = p.id; openSheet(p); drawMarkers(); }, p.name);
       } else {
-        const center = g.reduce((acc, x) => [acc[0] + x.p.lat / g.length, acc[1] + x.p.lng / g.length], [0, 0]);
-        const icon = L.divIcon({
-          className: 'cluster-wrap',
-          html: `<div class="cluster ${g.length > 6 ? 'big' : ''}">${g.length}</div>`,
-          iconSize: [36, 36], iconAnchor: [18, 18],
-        });
-        const m = L.marker(center, { icon });
-        m.on('click', () => {
-          const b = L.latLngBounds(g.map(x => [x.p.lat, x.p.lng]));
-          map.flyToBounds(b, { padding: [70, 70], maxZoom: 16, duration: .55 });
-        });
-        m.addTo(clusterLayer);
+        const lat = g.reduce((s, x) => s + x.p.lat, 0) / g.length;
+        const lng = g.reduce((s, x) => s + x.p.lng, 0) / g.length;
+        addMarker(lat, lng, `<div class="cluster-wrap"><div class="cluster ${g.length > 6 ? 'big' : ''}">${g.length}</div></div>`,
+          () => fitTo(g.map(x => x.p), 70, 16));
       }
     });
   }
 
-  function highlightPin() {
-    document.querySelectorAll('.pin-wrap').forEach(e => e.classList.remove('on'));
+  function fitTo(list, pad, maxZoom) {
+    if (!map || !list.length) return;
+    const b = new google.maps.LatLngBounds();
+    list.forEach(p => b.extend({ lat: p.lat, lng: p.lng }));
+    google.maps.event.addListenerOnce(map, 'idle', () => { if (map.getZoom() > maxZoom) map.setZoom(maxZoom); });
+    map.fitBounds(b, pad);
   }
 
-  function fitAll() {
-    if (!map) return;
-    const vis = results();
-    if (!vis.length) return;
-    map.fitBounds(L.latLngBounds(vis.map(p => [p.lat, p.lng])), { padding: [46, 46], maxZoom: 14 });
-  }
+  function fitAll() { fitTo(results(), 46, 14); }
 
-  function syncMap() {
-    drawMarkers();
-  }
+  function syncMap() { drawMarkers(); }
 
   function focusOn(p) {
     setView('map');
-    setTimeout(() => {
-      map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 15), { duration: .7 });
+    initMap().then(() => {
       activeId = p.id;
-      setTimeout(drawMarkers, 800);
-    }, 280);
+      map.panTo({ lat: p.lat, lng: p.lng });
+      map.setZoom(Math.max(map.getZoom(), 15));
+      drawMarkers();
+    });
   }
 
   /* ---------- 상세 시트 ---------- */
@@ -459,7 +495,6 @@
     $('#scrim').hidden = true;
     document.body.style.overflow = '';
     $('#sheet').removeAttribute('data-id');
-    if (map) map.closePopup();
   }
 
   /* ---------- 뷰 전환 ---------- */
@@ -468,12 +503,8 @@
     document.body.dataset.view = v === 'liked' ? 'list' : v;
     document.body.classList.toggle('liked-view', v === 'liked');
     document.querySelectorAll('#tabbar button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
-    if (v === 'map') {
-      initMap();
-      setTimeout(() => { map && map.invalidateSize(); syncMap(); }, 60);
-    }
     renderList();
-    if (v === 'map') setTimeout(() => map && map.invalidateSize(), 220);
+    if (v === 'map') initMap().then(syncMap).catch(() => { });
   }
 
   /* ---------- 전체 렌더 ---------- */
@@ -505,8 +536,7 @@
     // 데스크톱에서는 지도가 늘 보임
     if (window.matchMedia('(min-width:900px)').matches) {
       document.body.dataset.view = 'list';
-      initMap();
-      setTimeout(() => { if (map) { map.invalidateSize(); drawMarkers(); } }, 160);
+      initMap().then(drawMarkers).catch(() => { });
       $('#mapFit').hidden = false;
     }
     document.querySelectorAll('.card img').forEach(i => i.addEventListener('error', () => i.after(Object.assign(document.createElement('div'), { className: 'imgfallback' }))));
