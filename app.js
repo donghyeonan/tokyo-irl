@@ -26,9 +26,6 @@
   const state = {
     cat: 'all',
     day: null,
-    q: '',
-    tiers: new Set(),
-    tags: new Set(),
     view: 'list',
     liked: new Set(loadLiked()),
   };
@@ -45,6 +42,11 @@
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const emojiOf = p => STAY_EMOJI[p.id] || p.emoji;
+  // 구글맵: 좌표가 아니라 상호(현지 이름 + 주소)로 찾아 가게 페이지가 열리게.
+  // 이름+주소로 한 곳에 안 잡히는 가게·행사는 data.js의 gq(가게 이름 또는 행사장)로 찾는다.
+  const placeQuery = p => encodeURIComponent(p.gq || [p.nameJa || p.name, p.address].filter(Boolean).join(' '));
+  const gmapPlace = p => `https://www.google.com/maps/search/?api=1&query=${placeQuery(p)}`;
+  const gmapRoute = p => `https://www.google.com/maps/dir/?api=1&destination=${placeQuery(p)}`;
 
   function hoursOf(p) {
     if (p.cat === 'event') return (p.schedule || '').split('·')[0].trim();
@@ -57,17 +59,6 @@
   function matches(p) {
     if (state.cat !== 'all' && p.cat !== state.cat) return false;
     if (p.cat === 'event' && state.day && !(p.days || []).includes(state.day)) return false;
-    if (state.tiers.size && !state.tiers.has(p.tier)) return false;
-    for (const t of state.tags) {
-      if (t === '저장') { if (!p.saved) return false; continue; }
-      if (!(p.tags || []).includes(t)) return false;
-    }
-    if (state.q) {
-      const q = state.q.toLowerCase().replace(/\s/g, '');
-      const hay = [p.name, p.nameJa, p.signature, p.tip, p.summary, p.area, p.schedule, p.catLabel, p.desc]
-        .filter(Boolean).join(' ').toLowerCase().replace(/\s/g, '');
-      if (!hay.includes(q)) return false;
-    }
     return true;
   }
 
@@ -116,37 +107,6 @@
       renderCats(); renderAll();
       row.querySelector('.chip.on')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
     });
-  }
-
-  /* ---------- 필터 패널 ---------- */
-  function syncFilterUI() {
-    document.querySelectorAll('#tierOpts .opt').forEach(b => b.classList.toggle('on', state.tiers.has(b.dataset.tier)));
-    document.querySelectorAll('#tagOpts .opt').forEach(b => b.classList.toggle('on', state.tags.has(b.dataset.tag)));
-    const n = state.tiers.size + state.tags.size;
-    const fc = $('#filterCount');
-    fc.textContent = n; fc.classList.toggle('on', n > 0);
-  }
-  function bindFilters() {
-    document.querySelectorAll('#tierOpts .opt').forEach(b => b.onclick = () => {
-      const v = b.dataset.tier;
-      state.tiers.has(v) ? state.tiers.delete(v) : state.tiers.add(v);
-      syncFilterUI(); renderAll();
-    });
-    document.querySelectorAll('#tagOpts .opt').forEach(b => b.onclick = () => {
-      const v = b.dataset.tag;
-      state.tags.has(v) ? state.tags.delete(v) : state.tags.add(v);
-      syncFilterUI(); renderAll();
-    });
-    $('#btnReset').onclick = () => {
-      state.tiers.clear(); state.tags.clear();
-      syncFilterUI(); renderAll();
-    };
-    $('#btnFilters').onclick = () => {
-      const p = $('#filterPanel');
-      const open = p.hidden;
-      p.hidden = !open;
-      $('#btnFilters').setAttribute('aria-expanded', String(open));
-    };
   }
 
   /* ---------- 카드 ---------- */
@@ -455,7 +415,7 @@
               <div class="sh-card-t">주소</div>
               <div class="sh-card-v">${esc(p.address || '—')}</div>
             </div>
-            <a class="btn-ghost" style="height:34px;padding:0 11px;font-size:12px" href="${esc(p.gmap)}" target="_blank" rel="noopener">
+            <a class="btn-ghost" style="height:34px;padding:0 11px;font-size:12px" href="${esc(gmapRoute(p))}" target="_blank" rel="noopener">
               <svg class="ic" viewBox="0 0 24 24"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/></svg>길찾기
             </a>
           </div>
@@ -466,7 +426,7 @@
             <svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.3A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.7C19 15.6 12 20 12 20z"/></svg>
             <span>${liked ? '가고싶음에 담김' : '가고싶음'}</span>
           </button>
-          <a class="btn-ghost" href="${esc(p.gmap)}" target="_blank" rel="noopener">
+          <a class="btn-ghost" href="${esc(gmapPlace(p))}" target="_blank" rel="noopener">
             <svg class="ic" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5"/><path d="M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg>
             구글맵
           </a>
@@ -520,7 +480,6 @@
   function renderAll() {
     renderList();
     syncMap();
-    syncFilterUI();
   }
 
   /* 토스트 */
@@ -536,18 +495,8 @@
 
   /* ---------- 시작 ---------- */
   function boot() {
-    $('#totalCount').textContent = P.length;
-    renderDates(); renderCats(); bindFilters(); renderAll();
+    renderDates(); renderCats(); renderAll();
 
-    $('#q').addEventListener('input', e => {
-      state.q = e.target.value.trim();
-      $('#qClear').hidden = !state.q;
-      renderAll();
-    });
-    $('#qClear').onclick = () => {
-      state.q = ''; $('#q').value = ''; $('#qClear').hidden = true; renderAll(); $('#q').focus();
-    };
-    $('#btnLiked').onclick = () => setView('liked');
     document.querySelectorAll('#tabbar button').forEach(b => b.onclick = () => setView(b.dataset.view));
     $('#mapFit').onclick = () => fitAll();
     $('#scrim').onclick = closeSheet;

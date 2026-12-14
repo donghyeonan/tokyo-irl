@@ -10,7 +10,6 @@ window.PLACES = [
 "lat": 35.6648012,
 "lng": 139.7316413,
 "address": "東京都港区六本木4-12-12",
-"gmap": "https://www.google.com/maps?q=35.6648012,139.7316413",
 "saved": false,
 "badges": [
 "타베로그 3.91"
@@ -50,7 +49,6 @@ window.PLACES = [
 "lat": 35.6705477,
 "lng": 139.77015,
 "address": "東京都中央区銀座3-14-2 第一はなぶさビル1F",
-"gmap": "https://www.google.com/maps?q=35.6705477,139.77015",
 "saved": false,
 "badges": [
 "타베로그 3.95",
@@ -91,7 +89,6 @@ window.PLACES = [
 "lat": 35.687351,
 "lng": 139.7038616,
 "address": "東京都渋谷区千駄ヶ谷5-33-16 シャトレー新宿御苑第一1F",
-"gmap": "https://www.google.com/maps?q=35.687351,139.7038616",
 "saved": false,
 "badges": [
 "타베로그 백명점"
@@ -129,7 +126,6 @@ window.PLACES = [
 "lat": 35.6868343,
 "lng": 139.6966393,
 "address": "東京都渋谷区代々木2-14-3 北斗第一ビル1F",
-"gmap": "https://www.google.com/maps?q=35.6868343,139.6966393",
 "saved": false,
 "badges": [
 "타베로그 백명점"
@@ -167,7 +163,6 @@ window.PLACES = [
 "lat": 35.711365,
 "lng": 139.7937965,
 "address": "東京都台東区浅草1-6-2 Lang Hotel Asakusa 1F",
-"gmap": "https://www.google.com/maps?q=35.711365,139.7937965",
 "saved": true,
 "badges": [
 "저장",
@@ -206,7 +201,6 @@ window.PLACES = [
 "lat": 35.7143967,
 "lng": 139.7935253,
 "address": "東京都台東区浅草2-6-11 2F",
-"gmap": "https://www.google.com/maps?q=35.7143967,139.7935253",
 "saved": true,
 "badges": [
 "저장",
@@ -247,7 +241,6 @@ window.PLACES = [
 "lat": 35.6579051,
 "lng": 139.699482,
 "address": "東京都渋谷区道玄坂1-5-4 正力ビル1F",
-"gmap": "https://www.google.com/maps?q=35.6579051,139.699482",
 "saved": true,
 "badges": [
 "저장",
@@ -288,7 +281,6 @@ window.PLACES = [
 "lat": 35.6575,
 "lng": 139.7080556,
 "address": "東京都渋谷区東1-3-1 カミニート1F",
-"gmap": "https://www.google.com/maps?q=35.6575,139.7080556",
 "saved": true,
 "badges": [
 "저장",
@@ -329,7 +321,6 @@ window.PLACES = [
 "lat": 35.664574,
 "lng": 139.7576239,
 "address": "東京都港区新橋4-19-1",
-"gmap": "https://www.google.com/maps?q=35.664574,139.7576239",
 "saved": true,
 "badges": [
 "저장",
@@ -370,7 +361,6 @@ window.PLACES = [
 "lat": 35.6862729,
 "lng": 139.7818126,
 "address": "東京都中央区日本橋人形町3-7-13 日本橋センチュリープラザ1F",
-"gmap": "https://www.google.com/maps?q=35.6862729,139.7818126",
 "saved": true,
 "badges": [
 "저장",
@@ -410,7 +400,6 @@ window.PLACES = [
 "lat": 35.665805,
 "lng": 139.7100254,
 "address": "東京都渋谷区神宮前5-1-6 イルパラッツィーノ表参道1F",
-"gmap": "https://www.google.com/maps?q=35.665805,139.7100254",
 "saved": false,
 "badges": [
 "타베로그 3.49"
@@ -450,7 +439,6 @@ window.PLACES = [
 "lat": 35.6795237,
 "lng": 139.7649491,
 "address": "東京都千代田区丸の内2-7-2 KITTE 5F",
-"gmap": "https://www.google.com/maps?q=35.6795237,139.7649491",
 "saved": false,
 "badges": [
 "타베로그 3.54(회전스시 1위급)"
@@ -490,7 +478,6 @@ window.PLACES = [
 "lat": 35.6287112,
 "lng": 139.7404923,
 "address": "東京都港区港南2-18-1 アトレ品川4F",
-"gmap": "https://www.google.com/maps?q=35.6287112,139.7404923",
 "saved": false,
 "badges": [
 "타베로그 3.50"
@@ -528,7 +515,6 @@ window.PLACES = [
 "lat": 35.6787845,
 "lng": 139.7627699,
 "address": "東京都千代田区丸の内2-6-1 ブリックスクエアB1F",
-"gmap": "https://www.google.com/maps?q=35.6787845,139.7627699",
 "saved": false,
 "badges": [
 "타베로그 3.65"
@@ -568,7 +554,6 @@ window.PLACES = [
 "lat": 35.6884554,
 "lng": 139.7005282,
 "address": "東京都渋谷区千駄ヶ谷5-24-55 NEWoMan新宿2F",
-"gmap": "https://www.google.com/maps?q=35.6884554,139.7005282",
 "saved": false,
 "badges": [
 "타베로그 3.52"
@@ -606,7 +591,6 @@ window.PLACES = [
 "lat": 35.664581,
 "lng": 139.7723,
 "address": "東京都中央区築地6-21-2",
-"gmap": "https://www.google.com/maps?q=35.664581,139.7723",
 "saved": false,
 "badges": [
 "타베로그 3.52"
@@ -647,7 +631,6 @@ window.PLACES = [
 "lat": 35.6443009,
 "lng": 139.7824528,
 "address": "東京都江東区豊洲6-5-1 6街区3F",
-"gmap": "https://www.google.com/maps?q=35.6443009,139.7824528",
 "saved": false,
 "badges": [
 "타베로그 3.75+"
@@ -688,7 +671,6 @@ window.PLACES = [
 "lat": 35.6583453,
 "lng": 139.6989875,
 "address": "東京都渋谷区道玄坂1-12-3 マークシティイースト4F",
-"gmap": "https://www.google.com/maps?q=35.6583453,139.6989875",
 "saved": false,
 "badges": [
 "타베로그 3.51",
@@ -727,7 +709,7 @@ window.PLACES = [
 "lat": 35.711838,
 "lng": 139.7958863,
 "address": "東京都台東区浅草1-20-10",
-"gmap": "https://www.google.com/maps?q=35.711838,139.7958863",
+"gq": "ひなと丸 浅草",
 "saved": false,
 "badges": [
 "타베로그 3.48",
@@ -768,7 +750,6 @@ window.PLACES = [
 "lat": 35.6589379,
 "lng": 139.6981904,
 "address": "東京都渋谷区道玄坂2-9-1",
-"gmap": "https://www.google.com/maps?q=35.6589379,139.6981904",
 "saved": true,
 "badges": [
 "저장",
@@ -807,7 +788,6 @@ window.PLACES = [
 "lat": 35.6594349,
 "lng": 139.6979207,
 "address": "東京都渋谷区道玄坂2-29-11 セントラルビル6 1F",
-"gmap": "https://www.google.com/maps?q=35.6594349,139.6979207",
 "saved": true,
 "badges": [
 "저장",
@@ -848,7 +828,7 @@ window.PLACES = [
 "lat": 35.6593476,
 "lng": 139.6963024,
 "address": "東京都渋谷区道玄坂2-19-13 2F",
-"gmap": "https://www.google.com/maps?q=35.6593476,139.6963024",
+"gq": "焼肉ホルモン新井屋 渋谷店",
 "saved": false,
 "badges": [
 "타베로그 3.67(5년 연속 백명점)"
@@ -889,7 +869,6 @@ window.PLACES = [
 "lat": 35.7799264,
 "lng": 139.7524,
 "address": "東京都足立区鹿浜3-13-4",
-"gmap": "https://www.google.com/maps?q=35.7799264,139.7524",
 "saved": false,
 "badges": [
 "타베로그 4.26(실버 백명점)"
@@ -930,7 +909,6 @@ window.PLACES = [
 "lat": 35.6463571,
 "lng": 139.7118057,
 "address": "東京都渋谷区恵比寿1-11-5 GEMS恵比寿8F",
-"gmap": "https://www.google.com/maps?q=35.6463571,139.7118057",
 "saved": false,
 "badges": [
 "타베로그 3.80+(백명점)"
@@ -971,7 +949,6 @@ window.PLACES = [
 "lat": 35.7066126,
 "lng": 139.7624277,
 "address": "東京都文京区本郷3-27-9",
-"gmap": "https://www.google.com/maps?q=35.7066126,139.7624277",
 "saved": true,
 "badges": [
 "저장",
@@ -1012,7 +989,6 @@ window.PLACES = [
 "lat": 35.6991387,
 "lng": 139.7697273,
 "address": "東京都千代田区外神田1-8-14",
-"gmap": "https://www.google.com/maps?q=35.6991387,139.7697273",
 "saved": false,
 "badges": [
 "타베로그 3.76(미슐랭 빕구르망)"
@@ -1053,7 +1029,6 @@ window.PLACES = [
 "lat": 35.5604479,
 "lng": 139.7170348,
 "address": "東京都大田区蒲田5-43-7",
-"gmap": "https://www.google.com/maps?q=35.5604479,139.7170348",
 "saved": false,
 "badges": [
 "타베로그 3.73(백명점)"
@@ -1091,7 +1066,6 @@ window.PLACES = [
 "lat": 35.6977052,
 "lng": 139.6387447,
 "address": "東京都杉並区成田東4-33-9",
-"gmap": "https://www.google.com/maps?q=35.6977052,139.6387447",
 "saved": false,
 "badges": [
 "타베로그 4.28(전국 1위·브론즈)"
@@ -1131,7 +1105,6 @@ window.PLACES = [
 "lat": 35.6614225,
 "lng": 139.7294024,
 "address": "東京都港区六本木6-4-1 ヒルズ メトロハットB2F",
-"gmap": "https://www.google.com/maps?q=35.6614225,139.7294024",
 "saved": true,
 "badges": [
 "저장",
@@ -1170,7 +1143,6 @@ window.PLACES = [
 "lat": 35.6966988,
 "lng": 139.7601228,
 "address": "東京都千代田区神田小川町3-16-1 NEW SURUGADAIビル1F",
-"gmap": "https://www.google.com/maps?q=35.6966988,139.7601228",
 "saved": false,
 "badges": [
 "타베로그 3.80(우동 TOP3)"
@@ -1211,7 +1183,6 @@ window.PLACES = [
 "lat": 35.645569,
 "lng": 139.716025,
 "address": "東京都渋谷区恵比寿4-27-8",
-"gmap": "https://www.google.com/maps?q=35.645569,139.716025",
 "saved": false,
 "badges": [
 "타베로그 3.70(백명점)"
@@ -1252,7 +1223,7 @@ window.PLACES = [
 "lat": 35.6955738,
 "lng": 139.7573664,
 "address": "東京都千代田区神田神保町2-3 神田古書センタービル2F",
-"gmap": "https://www.google.com/maps?q=35.6955738,139.7573664",
+"gq": "ボンディ 神保町",
 "saved": false,
 "badges": [
 "타베로그 백명점 7회"
@@ -1290,7 +1261,6 @@ window.PLACES = [
 "lat": 35.6599528,
 "lng": 139.7001371,
 "address": "東京都渋谷区宇田川町21-7",
-"gmap": "https://www.google.com/maps?q=35.6599528,139.7001371",
 "saved": true,
 "badges": [
 "저장",
@@ -1329,7 +1299,6 @@ window.PLACES = [
 "lat": 35.6586363,
 "lng": 139.6983369,
 "address": "東京都渋谷区道玄坂2-8-7 渋谷道玄坂ビル1F",
-"gmap": "https://www.google.com/maps?q=35.6586363,139.6983369",
 "saved": true,
 "badges": [
 "저장",
@@ -1368,7 +1337,6 @@ window.PLACES = [
 "lat": 35.6621337,
 "lng": 139.6988018,
 "address": "東京都渋谷区宇田川町15-1",
-"gmap": "https://www.google.com/maps?q=35.6621337,139.6988018",
 "saved": true,
 "badges": [
 "저장",
@@ -1407,7 +1375,6 @@ window.PLACES = [
 "lat": 35.6590329,
 "lng": 139.6943932,
 "address": "東京都渋谷区円山町10-13 サンライズビル1F",
-"gmap": "https://www.google.com/maps?q=35.6590329,139.6943932",
 "saved": true,
 "badges": [
 "저장",
@@ -1446,7 +1413,6 @@ window.PLACES = [
 "lat": 35.6679403,
 "lng": 139.6968179,
 "address": "東京都渋谷区神南2-3 代々木公園イベント広場",
-"gmap": "https://www.google.com/maps?q=35.6679403,139.6968179",
 "saved": false,
 "badges": [],
 "tabelog": "",
@@ -1487,7 +1453,6 @@ window.PLACES = [
 "lat": 35.6655523,
 "lng": 139.6984393,
 "address": "東京都渋谷区神南1-5-11 代々木公園ケヤキ並木",
-"gmap": "https://www.google.com/maps?q=35.6655523,139.6984393",
 "saved": false,
 "badges": [],
 "tabelog": "",
@@ -1528,7 +1493,6 @@ window.PLACES = [
 "lat": 35.6795518,
 "lng": 139.7626877,
 "address": "東京都千代田区丸の内 丸の内仲通り",
-"gmap": "https://www.google.com/maps?q=35.6795518,139.7626877",
 "saved": false,
 "badges": [],
 "tabelog": "",
@@ -1573,7 +1537,7 @@ window.PLACES = [
 "lat": 35.6882468,
 "lng": 139.7001543,
 "address": "東京都渋谷区代々木2-2-1 新宿サザンテラス",
-"gmap": "https://www.google.com/maps?q=35.6882468,139.7001543",
+"gq": "Shinjuku Southern Terrace",
 "saved": false,
 "badges": [],
 "tabelog": "",
@@ -1618,7 +1582,6 @@ window.PLACES = [
 "lat": 35.6671972,
 "lng": 139.7315582,
 "address": "東京都港区赤坂9-7-1 東京ミッドタウン 芝生広場",
-"gmap": "https://www.google.com/maps?q=35.6671972,139.7315582",
 "saved": false,
 "badges": [],
 "tabelog": "",
@@ -1661,7 +1624,6 @@ window.PLACES = [
 "lat": 35.6424911,
 "lng": 139.7138497,
 "address": "東京都渋谷区恵比寿4-20 恵比寿ガーデンプレイス センター広場",
-"gmap": "https://www.google.com/maps?q=35.6424911,139.7138497",
 "saved": false,
 "badges": [],
 "tabelog": "",
@@ -1706,7 +1668,6 @@ window.PLACES = [
 "lat": 35.7053406,
 "lng": 139.7521112,
 "address": "東京都文京区後楽1-3-61 東京ドームシティ",
-"gmap": "https://www.google.com/maps?q=35.7053406,139.7521112",
 "saved": false,
 "badges": [],
 "tabelog": "",
@@ -1751,7 +1712,7 @@ window.PLACES = [
 "lat": 35.6585805,
 "lng": 139.7454329,
 "address": "東京都港区芝公園4-2-8 東京タワー メインデッキ2階",
-"gmap": "https://www.google.com/maps?q=35.6585805,139.7454329",
+"gq": "東京タワー",
 "saved": false,
 "badges": [],
 "tabelog": "",
@@ -1794,7 +1755,7 @@ window.PLACES = [
 "lat": 35.6321364,
 "lng": 139.7974687,
 "address": "東京都江東区有明3-11-1 東京ビッグサイト",
-"gmap": "https://www.google.com/maps?q=35.6321364,139.7974687",
+"gq": "東京ビッグサイト",
 "saved": false,
 "badges": [],
 "tabelog": "",
@@ -1834,7 +1795,7 @@ window.PLACES = [
 "lat": 35.6767429,
 "lng": 139.7637532,
 "address": "東京都千代田区丸の内3-5-1 東京国際フォーラム ホールE2",
-"gmap": "https://www.google.com/maps?q=35.6767429,139.7637532",
+"gq": "東京国際フォーラム",
 "saved": false,
 "badges": [],
 "tabelog": "",
@@ -1878,7 +1839,7 @@ window.PLACES = [
 "lat": 35.6300488,
 "lng": 139.7756912,
 "address": "東京都港区台場1-4-4 お台場海浜公園",
-"gmap": "https://www.google.com/maps?q=35.6300488,139.7756912",
+"gq": "お台場海浜公園",
 "saved": false,
 "badges": [],
 "tabelog": "",
@@ -1923,7 +1884,6 @@ window.PLACES = [
 "lat": 35.7154609,
 "lng": 139.7948774,
 "address": "東京都台東区浅草2-28-1",
-"gmap": "https://www.google.com/maps?q=35.7154609,139.7948774",
 "saved": false,
 "badges": [],
 "tabelog": "",
@@ -1963,7 +1923,7 @@ window.PLACES = [
 "lat": 35.7151665,
 "lng": 139.7974389,
 "address": "東京都台東区浅草2-3-1 浅草神社",
-"gmap": "https://www.google.com/maps?q=35.7151665,139.7974389",
+"gq": "浅草神社",
 "saved": false,
 "badges": [],
 "tabelog": "",
@@ -2003,7 +1963,7 @@ window.PLACES = [
 "lat": 35.714954,
 "lng": 139.799423,
 "address": "東京都台東区花川戸2-9-6",
-"gmap": "https://www.google.com/maps?q=35.714954,139.799423",
+"gq": "Asakusa Hanagawaya",
 "saved": false,
 "badges": [],
 "tabelog": "",
@@ -2042,7 +2002,6 @@ window.PLACES = [
 "lat": 35.673291,
 "lng": 139.7377125,
 "address": "東京都港区赤坂3-13-4",
-"gmap": "https://www.google.com/maps?q=35.673291,139.7377125",
 "saved": false,
 "badges": [],
 "tabelog": "",
@@ -2080,7 +2039,6 @@ window.PLACES = [
 "lat": 35.5454613,
 "lng": 139.7687222,
 "address": "東京都大田区羽田空港2-6-5",
-"gmap": "https://www.google.com/maps?q=35.5454613,139.7687222",
 "saved": false,
 "badges": [],
 "tabelog": "",

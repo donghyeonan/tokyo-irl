@@ -19,65 +19,9 @@
 <div class="app">
 
   <aside class="panel">
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-pin" aria-hidden="true"></span>
-        <div class="brand-text">
-          <div class="brand-line">도쿄 <svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
-          <div class="brand-sub">12/27–29 · 5명 · <span id="totalCount">52</span>곳</div>
-        </div>
-      </div>
-      <div class="top-actions">
-        <button class="icon-btn" id="btnLiked" aria-label="가고싶음 목록">
-          <svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.3A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.7C19 15.6 12 20 12 20z"/></svg>
-          <span class="badge" id="likedBadge" hidden>0</span>
-        </button>
-        <div class="avatar" aria-hidden="true">5</div>
-      </div>
-    </header>
-
     <nav class="datestrip" id="dateStrip" aria-label="날짜 선택"></nav>
 
-    <div class="toolbar">
-      <label class="search">
-        <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
-        <input id="q" type="search" placeholder="맛집 · 행사 · 동네 검색" autocomplete="off" enterkeyhint="search">
-        <button class="search-x" id="qClear" hidden aria-label="검색 지우기">
-          <svg class="ic" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>
-        </button>
-      </label>
-      <button class="filter-btn" id="btnFilters" aria-expanded="false">
-        <svg class="ic" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h9M17 17h3"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="15" cy="17" r="2"/></svg>
-        <span>필터</span>
-        <span class="fcount" id="filterCount"></span>
-      </button>
-    </div>
-
     <div class="catrow" id="catRow" aria-label="카테고리"></div>
-
-    <section class="filterpanel" id="filterPanel" hidden>
-      <div class="fgroup">
-        <div class="fgroup-t">1인 가격대</div>
-        <div class="fopts" id="tierOpts">
-          <button class="opt" data-tier="low">~¥2,000</button>
-          <button class="opt" data-tier="mid">¥2,000–5,000</button>
-          <button class="opt" data-tier="high">¥5,000+</button>
-          <button class="opt" data-tier="free">무료</button>
-        </div>
-      </div>
-      <div class="fgroup">
-        <div class="fgroup-t">조건</div>
-        <div class="fopts" id="tagOpts">
-          <button class="opt" data-tag="예약">예약 필요</button>
-          <button class="opt" data-tag="5인 가능">5인 가능</button>
-          <button class="opt" data-tag="24시간">24시간</button>
-          <button class="opt" data-tag="심야">심야</button>
-          <button class="opt" data-tag="현금만">현금만</button>
-          <button class="opt" data-tag="저장">내가 저장한 곳</button>
-        </div>
-      </div>
-      <button class="reset" id="btnReset">필터 초기화</button>
-    </section>
 
     <div class="listhead">
       <h2 id="listTitle">전체 52곳</h2>
@@ -118,6 +62,7 @@
     <button data-view="liked">
       <svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.3A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.7C19 15.6 12 20 12 20z"/></svg>
       <span>가고싶음</span>
+      <span class="badge" id="likedBadge" hidden>0</span>
     </button>
   </nav>
 </div>
