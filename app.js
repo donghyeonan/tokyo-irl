@@ -46,6 +46,8 @@
   // 이름+주소로 한 곳에 안 잡히는 가게·행사는 data.js의 gq(가게 이름 또는 행사장)로 찾는다.
   const placeQuery = p => encodeURIComponent(p.gq || [p.nameJa || p.name, p.address].filter(Boolean).join(' '));
   const gmapPlace = p => `https://www.google.com/maps/search/?api=1&query=${placeQuery(p)}`;
+  // 구글 지도 앱 아이콘 모양의 4색 핀
+  const GMAP_ICON = `<svg class="gm-ic" viewBox="0 0 92.3 132.3" aria-hidden="true"><path fill="#1a73e8" d="M60.2 2.2C55.8.8 51 0 46.1 0 32 0 19.3 6.4 10.8 16.5l21.8 18.3L60.2 2.2z"/><path fill="#ea4335" d="M10.8 16.5C4.1 24.5 0 34.9 0 46.1c0 8.7 1.7 15.7 4.6 22l28-33.3-21.8-18.3z"/><path fill="#4285f4" d="M46.2 28.5c9.8 0 17.7 7.9 17.7 17.7 0 4.3-1.6 8.3-4.2 11.4 0 0 13.9-16.6 27.5-32.7-5.6-10.8-15.3-19-27-22.7L32.6 34.8c3.3-3.8 8.1-6.3 13.6-6.3"/><path fill="#fbbc04" d="M46.2 63.8c-9.8 0-17.7-7.9-17.7-17.7 0-4.3 1.5-8.3 4.1-11.3l-28 33.3c4.8 10.6 12.8 19.2 21 29.9l34.1-40.5c-3.3 3.9-8.1 6.3-13.5 6.3"/><path fill="#34a853" d="M59.1 109.2c15.4-24.1 33.3-35 33.3-63 0-7.7-1.9-14.9-5.2-21.3L25.6 98c2.6 3.4 5.3 7.3 7.9 11.3 9.4 14.5 6.8 23.1 12.8 23.1s3.4-8.7 12.8-23.2"/></svg>`;
   const gmapRoute = p => `https://www.google.com/maps/dir/?api=1&destination=${placeQuery(p)}`;
 
   function hoursOf(p) {
@@ -458,14 +460,14 @@
         </div>
 
         <div class="sh-actions">
-          <button class="btn-primary ${liked ? 'on' : ''}" data-like="${p.id}">
-            <svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.3A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.7C19 15.6 12 20 12 20z"/></svg>
-            <span>${liked ? '가고싶음에 담김' : '가고싶음'}</span>
-          </button>
-          <a class="btn-ghost" href="${esc(gmapPlace(p))}" target="_blank" rel="noopener">
-            <svg class="ic" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5"/><path d="M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg>
-            구글맵
+          <a class="btn-gmap" href="${esc(gmapPlace(p))}" target="_blank" rel="noopener">
+            ${GMAP_ICON}
+            <span>구글맵에서 보기</span>
           </a>
+          <button class="btn-like ${liked ? 'on' : ''}" data-like="${p.id}" aria-pressed="${liked}">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.3A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.7C19 15.6 12 20 12 20z"/></svg>
+            <span>${liked ? '담김' : '가고싶음'}</span>
+          </button>
         </div>
 
         ${cr.license ? `<div class="sh-credit">사진 · ${esc(cr.artist || 'Wikimedia Commons')} · ${esc(cr.license)} ·
@@ -483,11 +485,12 @@
 
   function refreshSheetLike() {
     const id = $('#sheet').dataset.id;
-    const b = $('#sheet .btn-primary');
+    const b = $('#sheet .btn-like');
     if (!b) return;
     const on = state.liked.has(id);
     b.classList.toggle('on', on);
-    b.querySelector('span').textContent = on ? '가고싶음에 담김' : '가고싶음';
+    b.setAttribute('aria-pressed', on);
+    b.querySelector('span').textContent = on ? '담김' : '가고싶음';
   }
 
   function closeSheet() {

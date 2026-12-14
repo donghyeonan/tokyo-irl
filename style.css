@@ -344,6 +344,20 @@ body[data-view="map"] .app{padding-bottom:0}
 }
 .btn-primary.on{background:var(--orange);box-shadow:0 8px 22px rgba(244,99,58,.3)}
 .btn-primary .ic{width:18px;height:18px}
+.btn-gmap{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:9px;height:56px;border-radius:17px;
+  background:#fff;color:#1F1F1F;font-size:16px;font-weight:700;letter-spacing:-.01em;
+  box-shadow:inset 0 0 0 1px var(--line),0 8px 22px rgba(17,17,17,.1);
+}
+.btn-gmap .gm-ic{width:19px;height:27px;flex:none}
+.btn-gmap:active,.btn-like:active{transform:scale(.98)}
+.btn-like{
+  flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  width:76px;height:56px;border-radius:17px;background:#111;color:#fff;font-size:11.5px;font-weight:650;
+}
+.btn-like .ic{width:20px;height:20px}
+.btn-like.on{background:var(--orange)}
+.btn-like.on .ic{fill:currentColor}
 .btn-ghost{
   display:flex;align-items:center;justify-content:center;gap:6px;height:48px;padding:0 16px;border-radius:15px;
   background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:13.5px;font-weight:650;
