@@ -381,7 +381,7 @@
         clickableIcons: false, // 구글 장소 아이콘이 탭을 가로채지 않게
       });
       window.__map = map;
-      map.addListener('idle', () => { if (map.getZoom() !== lastZoom) drawMarkers(); });
+      map.addListener('idle', () => { if (!planMode() && map.getZoom() !== lastZoom) drawMarkers(); });
     });
   }
 
