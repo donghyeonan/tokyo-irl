@@ -1,5 +1,5 @@
-/* 빠르게 두 번 눌러도 사파리 화면 자체가 확대되지 않게 */
-html,body{touch-action:manipulation}
+/* 빠르게 두 번 눌러도 사파리 화면 자체가 확대되지 않게. 사파리는 스크롤 칸에서 touch-action을 다시 세므로 html·body만으로는 목록·칩 줄이 안 막힌다 */
+*{touch-action:manipulation}
 /* ============ 도쿄 IRL ============
    Meta IRL(irl.meta.com)의 디자인 언어를 옮긴 스타일
    크림 배경 · 흰 시트 · 블랙 필 · 헤어라인 보더 · 타이트한 그로테스크
