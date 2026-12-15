@@ -516,8 +516,12 @@
   // 일정(루트) 화면에서는 카테고리 칩 대신 재생 바를 쓴다
   function syncMapCats() {
     const on = planMode();
+    const pts = on ? planBlocks(state.day).filter(b => blockPoint(b)).length : 0;
+    // 이을 스톱이 2곳 이상일 때만 재생 바를, 1곳이라도 있으면 '루트 전체'를 보여 준다
+    const playable = pts >= 2;
     $('#mapCats').hidden = on;
-    $('#routeHud').hidden = !on;
+    $('#routeHud').hidden = !playable;
+    $('#mapFit').hidden = on && pts === 0;
     $('#mapFit').innerHTML = on
       ? `<svg class="ic" viewBox="0 0 24 24"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg>루트 전체`
       : `<svg class="ic" viewBox="0 0 24 24"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg>전체 보기`;
@@ -708,14 +712,13 @@
     $('#listHint').textContent = blocks.length ? `지역 ${blocks.length}곳` : '일정 없음';
 
     const legs = blocks.map((b, i) => i ? legOf(blockPoint(blocks[i - 1]), blockPoint(b)) : null);
-    const walkSum = legs.reduce((s, l) => s + (l ? l.walk : 0), 0);
     const trainSum = legs.reduce((s, l) => s + (l ? l.train : 0), 0);
 
     el.innerHTML = `
       <div class="plan-intro">
         <b>${esc(cfg.note || '')}</b>
         ${blocks.length
-          ? `<span>지역 ${blocks.length}곳 · 이동 ${Math.max(0, blocks.length - 1)}구간 · 도보로만 ${durText(walkSum)} / 전철 쓰면 ${durText(trainSum)}</span>`
+          ? `<span>지역 ${blocks.length}곳 · 구간 ${Math.max(0, blocks.length - 1)} · 전철 이동 약 ${durText(trainSum)}</span>`
           : `<span>${esc(cfg.memo || '아직 일정이 비어 있어요.')}</span>`}
         <div class="plan-links">
           <button class="pa ghost" id="planExplore">이 날 열리는 행사·장소 보기</button>
@@ -761,7 +764,6 @@
         </button>
         <span class="pb-num">${i + 1}</span>
         <div class="pb-tl"><b>${esc(b.name)}</b>${b.ja ? `<i>${esc(b.ja)}</i>` : ''}</div>
-        ${b.time ? `<span class="pb-time">${esc(b.time)}</span>` : ''}
         <div class="pb-tools">
           <button data-mv="up" aria-label="위로">↑</button>
           <button data-mv="down" aria-label="아래로">↓</button>
@@ -1047,28 +1049,37 @@
 
     const block = blocks[pick.bidx] || { name: '', places: [] };
     const has = new Set(block.places || []);
-    // 검색어가 있으면 113곳 전체에서 찾고, 그 지역 것만 위로 올린다
+    const bp = blockPoint(block);
+    // 같은 동네 → 가까운 순으로 줄을 세운다 (아사쿠사 블록을 열면 아사쿠사가 먼저)
     const inBlock = p => p.area === block.name || (block.name || '').includes(p.area || '\u0000');
-    let items;
-    if (q) {
-      items = P.filter(p => `${p.name} ${p.nameJa} ${p.area} ${p.catLabel}`.toLowerCase().includes(q));
-      items.sort((a, b) => (inBlock(b) ? 1 : 0) - (inBlock(a) ? 1 : 0));
-    } else {
-      items = pick.area === 'all' ? P.slice() : P.filter(inBlock);
-      if (!items.length) items = P.slice();
-    }
-    $('#pickSub').textContent = `${block.name} · ${has.size}개 담김`;
+    const q2 = q.toLowerCase();
+    const pool = P.filter(p => !q2 || `${p.name} ${p.nameJa} ${p.area} ${p.catLabel}`.toLowerCase().includes(q2));
+    const scored = pool.map(p => ({ p, near: inBlock(p), d: bp ? distM(bp, p) : null }));
+    scored.sort((a, b) => (b.near - a.near) || ((a.d == null ? 1e9 : a.d) - (b.d == null ? 1e9 : b.d)) || (a.p.n - b.p.n));
 
+    const near = pick.area === 'all' ? [] : scored.filter(x => x.near || (x.d != null && x.d <= 2000));
+    const rest = near.length ? scored.filter(x => !near.includes(x)) : scored;
+
+    $('#pickSub').textContent = `${block.name} · ${has.size}개 담김`;
     $('#pickChips').innerHTML = `
-      <button class="pchip ${pick.area !== 'all' ? 'on' : ''}" data-pa="block">${esc(block.name)}만</button>
+      <button class="pchip ${pick.area !== 'all' ? 'on' : ''}" data-pa="block">이 지역 추천</button>
       <button class="pchip ${pick.area === 'all' ? 'on' : ''}" data-pa="all">전체 ${P.length}곳</button>`;
     $('#pickChips').querySelectorAll('[data-pa]').forEach(b => b.onclick = () => { pick.area = b.dataset.pa; renderPicker(); });
 
-    list.innerHTML = items.slice(0, 120).map(p => `<button class="prow ${has.has(p.id) ? 'on' : ''}" data-pid="${esc(p.id)}">
-      <img src="${esc(p.photo)}" alt="" loading="lazy">
-      <div class="prow-t"><b>${esc(p.name)}</b><span>${emojiOf(p)} ${esc(p.area)} · ${esc(p.catLabel)}${p.priceLabel ? ' · ' + esc(p.priceLabel) : ''}</span></div>
-      <span class="prow-ck">${has.has(p.id) ? '✓' : '＋'}</span>
-    </button>`).join('') || `<div class="pick-none">맞는 곳이 없어요 — 전체로 바꿔 찾아보세요</div>`;
+    const row = x => {
+      const p = x.p;
+      return `<button class="prow ${has.has(p.id) ? 'on' : ''}" data-pid="${esc(p.id)}">
+        <img src="${esc(p.photo)}" alt="" loading="lazy">
+        <div class="prow-t"><b>${esc(p.name)}</b><span>${emojiOf(p)} ${esc(p.area)} · ${esc(p.catLabel)}${p.priceLabel ? ' · ' + esc(p.priceLabel) : ''}${x.d != null && x.d < 2000 ? ' · ' + kmText(x.d) : ''}</span></div>
+        <span class="prow-ck">${has.has(p.id) ? '✓' : '＋'}</span>
+      </button>`;
+    };
+
+    let html = '';
+    if (near.length) html += `<div class="pick-sec">이 지역 추천<em>${near.length}</em></div>` + near.slice(0, 80).map(row).join('');
+    if (rest.length) html += `<div class="pick-sec">${pick.area === 'all' ? `전체 ${P.length}곳` : '가까운 곳부터'}<em>${rest.length}</em></div>` + rest.slice(0, 140).map(row).join('');
+    if (!html) html = `<div class="pick-none">맞는 곳이 없어요 — 다른 말로 찾아보세요</div>`;
+    list.innerHTML = html;
 
     list.querySelectorAll('[data-pid]').forEach(b => b.onclick = () => {
       const bs = planBlocks(state.day);
@@ -1097,7 +1108,7 @@
     if (!HtmlMarker || !map) return;
     const blocks = planBlocks(state.day);
     const pts = routePoints(blocks);
-    if (!pts.length) return;
+    if (!pts.length) { if (map) resetView(); return; }
 
     const path = pts.map(p => ({ lat: p.lat, lng: p.lng }));
     routeLines.push(new google.maps.Polyline({ path, map, strokeColor: '#ffffff', strokeWeight: 9, strokeOpacity: .95, zIndex: 2, clickable: false }));
@@ -1187,7 +1198,7 @@
       if (a < 0 || z < 0 || z <= a) continue;
       const path = pts.slice(a, z + 1).map(p => ({ lat: p.lat, lng: p.lng }));
       const leg = legOf(stops[k].pt, stops[k + 1].pt);
-      legs.push({ path, leg, dur: Math.min(2100, 750 + (leg ? leg.m : 600) / 6) });
+      legs.push({ path, leg, dur: Math.min(3200, Math.max(1800, 800 + (leg ? leg.m : 600) / 8)) });
     }
     return { stops, legs };
   }
@@ -1222,8 +1233,10 @@
       drawPlanRoute();
       ensurePlayLayer();
       PLAY.line.setPath(PLAY.base);
-      map.setZoom(14);
-      map.panTo(stops[0].pt);
+      // 줌은 재생 내내 고정 — 스톱마다 바뀌면 화면이 튄다
+      PLAY.zoom = pickPlayZoom(legs);
+      map.setZoom(PLAY.zoom);
+      map.setCenter(stops[0].pt);
       PLAY.marker.setPos(new google.maps.LatLng(stops[0].pt.lat, stops[0].pt.lng));
       PLAY.on = true; PLAY.last = 0; PLAY.lastPan = 0;
       $('#routeHud').hidden = false;
@@ -1235,43 +1248,69 @@
     }).catch(() => toast('지도를 불러오지 못했어요')).finally(() => { PLAY.busy = false; });
   }
 
+  // 구간 거리에 맞춘 고정 줌 (재생 중에는 바뀌지 않는다)
+  function pickPlayZoom(legs) {
+    const maxM = legs.reduce((m, l) => Math.max(m, l.leg ? l.leg.m : 0), 0);
+    if (maxM > 12000) return 12;
+    if (maxM > 6000) return 13;
+    return 14;
+  }
+
   function tick(ts) {
     if (!PLAY.on) return;
     if (!PLAY.last) PLAY.last = ts;
-    const dt = Math.min(120, ts - PLAY.last);
+    const dt = Math.min(100, ts - PLAY.last);
     PLAY.last = ts;
+
+    // 스톱에 닿은 뒤 잠깐 쉬어 카메라가 가라앉을 시간을 준다
+    if (PLAY.holdUntil && ts < PLAY.holdUntil) { PLAY.raf = requestAnimationFrame(tick); return; }
+
     const lg = PLAY.legs[PLAY.seg];
     if (!lg) return finishPlay();
+    if (!lg.started) { lg.started = true; markStop(PLAY.seg); updateBanner(PLAY.seg); }
+
     PLAY.p = Math.min(1, PLAY.p + dt / lg.dur);
     const cur = pointAlong(lg.path, PLAY.p);
     PLAY.line.setPath(PLAY.base.concat([cur]));
     PLAY.marker.setPos(new google.maps.LatLng(cur.lat, cur.lng));
-    if (ts - PLAY.lastPan > 700) { PLAY.lastPan = ts; followCamera(cur); }
+    followCamera(cur, dt);
+
     if (PLAY.p >= 1) {
       PLAY.base = lg.path.slice();
       PLAY.line.setPath(PLAY.base);
-      PLAY.marker.setPos(new google.maps.LatLng(lg.path[lg.path.length - 1].lat, lg.path[lg.path.length - 1].lng));
+      const end = lg.path[lg.path.length - 1];
+      PLAY.marker.setPos(new google.maps.LatLng(end.lat, end.lng));
       PLAY.seg++;
       PLAY.p = 0;
       if (PLAY.seg >= PLAY.legs.length) return finishPlay();
+      PLAY.holdUntil = ts + 320;
       markStop(PLAY.seg);
       updateBanner(PLAY.seg);
-      map.panTo(PLAY.stops[PLAY.seg].pt);
-      PLAY.last = 0;
       PLAY.raf = requestAnimationFrame(tick);
       return;
     }
     PLAY.raf = requestAnimationFrame(tick);
   }
 
-  function followCamera(pos) {
-    const b = map.getBounds();
-    if (!b) return;
-    const ne = b.getNorthEast(), sw = b.getSouthWest();
-    const latPad = (ne.lat() - sw.lat()) * 0.2, lngPad = (ne.lng() - sw.lng()) * 0.2;
-    const inside = pos.lat > sw.lat() + latPad && pos.lat < ne.lat() - latPad &&
-      pos.lng > sw.lng() + lngPad && pos.lng < ne.lng() - lngPad;
-    if (!inside) map.panTo({ lat: pos.lat, lng: pos.lng });
+  // 마커가 화면 가운데 영역을 벗어난 만큼만 프레임마다 조금씩 밀어 따라간다.
+  // panTo 애니메이션을 겹쳐 부르지 않으므로 카메라가 왕복하거나 튀지 않는다.
+  function followCamera(pos, dt) {
+    if (!map) return;
+    const proj = map.getProjection();
+    const c = map.getCenter();
+    if (!proj || !c) return;
+    const scale = Math.pow(2, map.getZoom());
+    const a = proj.fromLatLngToPoint(c);
+    const b = proj.fromLatLngToPoint(new google.maps.LatLng(pos.lat, pos.lng));
+    const dx = (b.x - a.x) * scale, dy = (b.y - a.y) * scale;
+    const el = map.getDiv();
+    const deadX = el.clientWidth * 0.16, deadY = el.clientHeight * 0.14;
+    let px = 0, py = 0;
+    if (dx > deadX) px = dx - deadX; else if (dx < -deadX) px = dx + deadX;
+    if (dy > deadY) py = dy - deadY; else if (dy < -deadY) py = dy + deadY;
+    if (!px && !py) return;
+    const k = 1 - Math.pow(0.87, Math.max(1, dt / 16.7));
+    map.panBy(px * k, py * k);
   }
 
   function updateBanner(k) {
@@ -1289,7 +1328,12 @@
     document.querySelectorAll('.pblock.on, .pblock.was').forEach(n => n.classList.remove('on', 'was'));
     if (prev) document.querySelector(`.pblock[data-bidx="${prev.i}"]`)?.classList.add('was');
     const c = cur && document.querySelector(`.pblock[data-bidx="${cur.i}"]`);
-    if (c) { c.classList.add('on'); c.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    if (c) {
+      c.classList.add('on');
+      // 목록이 보일 때만, 화면 밖으로 나갔을 때만 조용히 따라간다
+      const box = c.getBoundingClientRect();
+      if (box.top < 80 || box.bottom > window.innerHeight - 150) c.scrollIntoView({ block: 'center', behavior: 'auto' });
+    }
   }
 
   function finishPlay() {
@@ -1308,7 +1352,7 @@
   }
 
   function stopPlayback(clear) {
-    PLAY.on = false; PLAY.done = false; PLAY.seg = 0; PLAY.p = 0; PLAY.base = null; PLAY.stops = []; PLAY.legs = [];
+    PLAY.on = false; PLAY.done = false; PLAY.seg = 0; PLAY.p = 0; PLAY.base = null; PLAY.stops = []; PLAY.legs = []; PLAY.holdUntil = 0;
     cancelAnimationFrame(PLAY.raf);
     if (clear !== false) {
       if (PLAY.line) { PLAY.line.setMap(null); PLAY.line = null; }
@@ -1335,7 +1379,8 @@
   }
 
   function syncPlayButtons() {
-    const label = PLAY.on ? '⏸ 일시정지' : (PLAY.done ? '▶ 다시 재생' : '▶ 루트 재생');
+    const mid = !PLAY.on && !PLAY.done && PLAY.legs.length > 0 && (PLAY.seg > 0 || PLAY.p > 0);
+    const label = PLAY.on ? '⏸ 일시정지' : PLAY.done ? '▶ 다시 재생' : mid ? '▶ 이어서' : '▶ 루트 재생';
     ['planPlay', 'mapPlay'].forEach(id => { const b = document.getElementById(id); if (b) b.textContent = label; });
     // 재생이 한 번이라도 시작했으면 처음부터 다시 돌릴 수 있게 둔다
     const showReplay = PLAY.on || PLAY.done || PLAY.seg > 0;
