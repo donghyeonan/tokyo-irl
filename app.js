@@ -17,9 +17,7 @@
     { key: 'yakitori', label: '야키토리', emoji: '🍢', color: 'var(--cat-yakitori)' },
     { key: 'unagi', label: '장어·텐동', emoji: '🍱', color: 'var(--cat-unagi)' },
     { key: 'don', label: '덮밥', emoji: '🍚', color: 'var(--cat-don)' },
-    { key: 'curry', label: '카레', emoji: '🍛', color: 'var(--cat-curry)' },
     { key: 'gyoza', label: '교자·중화', emoji: '🥟', color: 'var(--cat-gyoza)' },
-    { key: 'western', label: '양식·버거', emoji: '🍔', color: 'var(--cat-western)' },
     { key: 'izakaya', label: '이자카야·모츠', emoji: '🍻', color: 'var(--cat-izakaya)' },
     { key: 'cafe', label: '카페·디저트', emoji: '☕', color: 'var(--cat-cafe)' },
     { key: 'event', label: '행사', emoji: '🎡', color: 'var(--cat-event)' },
@@ -28,8 +26,8 @@
   const CAT_COLOR = {
     ramen: '#E4593C', sushi: '#3B6FE0', yakiniku: '#A8472F', tonkatsu: '#D9861F',
     udon: '#5B8C57', teppan: '#8C3B2E', sukiyaki: '#B0453C', yakitori: '#C2662B',
-    unagi: '#96702F', don: '#6B7F3A', curry: '#B07A1E', gyoza: '#A65A2E',
-    western: '#7A5C3E', izakaya: '#B0503F', cafe: '#6F5A4E',
+    unagi: '#96702F', don: '#6B7F3A', gyoza: '#A65A2E',
+    izakaya: '#B0503F', cafe: '#6F5A4E',
     event: '#8A5CF0', stay: '#2C9A8A',
   };
   const STAY_EMOJI = { 's50': '🏨', 's51': '♨️', 's52': '✈️' };
@@ -467,7 +465,7 @@
 
   const MAP_CAT_SHORT = {
     udon: '우동', stay: '숙소', sukiyaki: '스키야키', yakitori: '꼬치', izakaya: '술집',
-    unagi: '장어', western: '양식', gyoza: '교자',
+    unagi: '장어', gyoza: '교자',
   };
   function renderMapCats() {
     const row = $('#mapCats');
