@@ -1198,7 +1198,7 @@
       if (a < 0 || z < 0 || z <= a) continue;
       const path = pts.slice(a, z + 1).map(p => ({ lat: p.lat, lng: p.lng }));
       const leg = legOf(stops[k].pt, stops[k + 1].pt);
-      legs.push({ path, leg, dur: Math.min(3400, Math.max(1800, 800 + (leg ? leg.m : 600) / 6)) });
+      legs.push({ path, leg, dur: Math.min(1500, Math.max(850, 400 + (leg ? leg.m : 600) / 14)) });
     }
     return { stops, legs };
   }
@@ -1276,14 +1276,14 @@
     followCamera(cur, dt);
 
     if (PLAY.p >= 1) {
-      PLAY.base = lg.path.slice();
+      PLAY.base = PLAY.base.concat(lg.path.slice(1));
       PLAY.line.setPath(PLAY.base);
       const end = lg.path[lg.path.length - 1];
       PLAY.marker.setPos(new google.maps.LatLng(end.lat, end.lng));
       PLAY.seg++;
       PLAY.p = 0;
       if (PLAY.seg >= PLAY.legs.length) return finishPlay();
-      PLAY.holdUntil = ts + 320;
+      PLAY.holdUntil = ts + 160;
       markStop(PLAY.seg);
       updateBanner(PLAY.seg);
       PLAY.raf = requestAnimationFrame(tick);
