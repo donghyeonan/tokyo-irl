@@ -2110,11 +2110,11 @@ window.PLACES = [
 "예약"
 ],
 "tier": "high",
-"photo": "assets/photos/teppan-2.jpg",
+"photo": "assets/photos/ranma-teppan.jpg",
 "photoCredit": {
-"artist": "DanielWeb01",
-"license": "CC BY-SA 4.0",
-"source": "https://commons.wikimedia.org/wiki/File:Geselliges_TEPPANyaki.jpg"
+"artist": "sailko",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Kobe_steak_preparation,_in_kobe,_01.jpg"
 }
 },
 {
@@ -2151,11 +2151,11 @@ window.PLACES = [
 "예약"
 ],
 "tier": "high",
-"photo": "assets/photos/teppan-wagyu.jpg",
+"photo": "assets/photos/yamashina-wagyu.jpg",
 "photoCredit": {
-"artist": "Larry D. Moore",
-"license": "CC BY 4.0",
-"source": "https://commons.wikimedia.org/wiki/File:Benihana_dinner.jpg"
+"artist": "sailko",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Kobe_steak_preparation,_in_kobe,_02.jpg"
 }
 },
 {
@@ -2312,11 +2312,11 @@ window.PLACES = [
 "개인실"
 ],
 "tier": "high",
-"photo": "assets/photos/sukiyaki-2.jpg",
+"photo": "assets/photos/zakuro-sukiyaki.jpg",
 "photoCredit": {
-"artist": "Don Ramey Logan",
-"license": "CC BY-SA 4.0",
-"source": "https://commons.wikimedia.org/wiki/File:Shabu_Shabu_photo_Don_Ramey_Logan.jpg"
+"artist": "ajari",
+"license": "CC BY 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Sukiyaki_01.jpg"
 }
 },
 {
@@ -2549,11 +2549,11 @@ window.PLACES = [
 "줄서기"
 ],
 "tier": "high",
-"photo": "assets/photos/sushi-1.jpg",
+"photo": "assets/photos/kyubey-ginza.jpg",
 "photoCredit": {
-"artist": "Milko Krachounov",
-"license": "CC BY-SA 3.0",
-"source": "https://commons.wikimedia.org/wiki/File:Another_sushi.jpg"
+"artist": "Kentin",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Sushi_ginza_kyubey_2014.jpg"
 }
 },
 {
@@ -2628,11 +2628,11 @@ window.PLACES = [
 "area": "츠키지",
 "tags": [],
 "tier": "high",
-"photo": "assets/photos/sushi-3.jpg",
+"photo": "assets/photos/sushiakira-counter.jpg",
 "photoCredit": {
-"artist": "NevinThompson",
+"artist": "Nesnad",
 "license": "CC BY-SA 4.0",
-"source": "https://commons.wikimedia.org/wiki/File:Chefs_at_a_conveyor-belt_sushi_counter,_Kanazawa,_June_2017.jpg"
+"source": "https://commons.wikimedia.org/wiki/File:Inside-standingsushishop-akihabara-nov15-2015.jpg"
 }
 },
 {
@@ -2665,11 +2665,11 @@ window.PLACES = [
 "area": "몬젠나카초",
 "tags": [],
 "tier": "low",
-"photo": "assets/photos/sushi-2.jpg",
+"photo": "assets/photos/magurojin-nigiri.jpg",
 "photoCredit": {
-"artist": "Asok5 from Budapest, Hungary",
-"license": "CC BY-SA 2.0",
-"source": "https://commons.wikimedia.org/wiki/File:Nigiri_Moriawase_(Sushi_Sei)_(42217840971).jpg"
+"artist": "RuinDig/Yuki Uchida",
+"license": "CC BY 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Tokyo-Uenohirokouji---2024-11-27_003.jpg"
 }
 },
 {
@@ -2743,11 +2743,11 @@ window.PLACES = [
 "예약"
 ],
 "tier": "high",
-"photo": "assets/photos/motsu-2.jpg",
+"photo": "assets/photos/torishige-yakiton.jpg",
 "photoCredit": {
-"artist": "Yoshiko Kikuraku",
-"license": "CC BY-SA 4.0",
-"source": "https://commons.wikimedia.org/wiki/File:BEST_YAKITORI_in_local_Japan.jpg"
+"artist": "経済特区",
+"license": "CC0",
+"source": "https://commons.wikimedia.org/wiki/File:%E3%82%82%E3%81%A4%E7%84%BC%E3%81%8D%E5%A4%A7%E8%A1%86%E9%85%92%E5%A0%B4_%E3%81%A4%E3%81%BF%E3%81%8DIMG_20230109_175417_01.jpg"
 }
 },
 {
@@ -2818,11 +2818,11 @@ window.PLACES = [
 "area": "긴자",
 "tags": [],
 "tier": "low",
-"photo": "assets/photos/udon-1.jpg",
+"photo": "assets/photos/hanayama-himokawa.jpg",
 "photoCredit": {
-"artist": "Syced",
-"license": "CC0",
-"source": "https://commons.wikimedia.org/wiki/File:2009_Tsurutontan_cream_shrimps_udon.jpg"
+"artist": "RuinDig/Yuki Uchida",
+"license": "CC BY 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:%E3%81%B2%E3%82%82%E3%81%8B%E3%82%8F%E3%81%86%E3%81%A9%E3%82%93---2023-08-31_01.jpg"
 }
 },
 {
@@ -3242,11 +3242,11 @@ window.PLACES = [
 "area": "아사쿠사",
 "tags": [],
 "tier": "mid",
-"photo": "assets/photos/izakaya-3.jpg",
+"photo": "assets/photos/asatora-sashimi.jpg",
 "photoCredit": {
-"artist": "Eden, Janine and Jim",
-"license": "CC BY 4.0",
-"source": "https://commons.wikimedia.org/wiki/File:Izakaya_Feast.jpg"
+"artist": "経済特区",
+"license": "CC0",
+"source": "https://commons.wikimedia.org/wiki/File:%E7%AB%8B%E5%91%91%E3%81%BF_%E9%AD%9A%E5%8F%8220250317_03.jpg"
 }
 },
 {
@@ -3998,11 +3998,11 @@ window.PLACES = [
 "area": "이다바시",
 "tags": [],
 "tier": "low",
-"photo": "assets/photos/gyoza-1.jpg",
+"photo": "assets/photos/okey-gyoza.jpg",
 "photoCredit": {
-"artist": "Enming Yan / 闫恩铭",
-"license": "CC BY-SA 4.0",
-"source": "https://commons.wikimedia.org/wiki/File:Gyoza_no_Antei_-_3.jpg"
+"artist": "Guilhem Vellut",
+"license": "CC BY 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Paripari_gyoza_@_%E7%8F%8D%E5%91%B3%E9%A4%83%E5%AD%90%E6%88%BF_@_Komagome_(13469982194).jpg"
 }
 },
 {
@@ -4073,11 +4073,11 @@ window.PLACES = [
 "area": "우에노",
 "tags": [],
 "tier": "low",
-"photo": "assets/photos/senbero.jpg",
+"photo": "assets/photos/kadokura-nikomi.jpg",
 "photoCredit": {
-"artist": "NevinThompson",
-"license": "CC BY-SA 4.0",
-"source": "https://commons.wikimedia.org/wiki/File:Small_standing_bar_frontage,_Kanazawa,_March_2026.jpg"
+"artist": "経済特区",
+"license": "CC0",
+"source": "https://commons.wikimedia.org/wiki/File:%E7%AB%8B%E5%91%91%E3%81%BF%E6%A2%85%E3%81%A1%E3%82%83%E3%82%93IMG_20230310_214635_01.jpg"
 }
 },
 {
@@ -4185,11 +4185,11 @@ window.PLACES = [
 "area": "오카치마치",
 "tags": [],
 "tier": "low",
-"photo": "assets/photos/senbero.jpg",
+"photo": "assets/photos/maruwa-yakiton.jpg",
 "photoCredit": {
-"artist": "NevinThompson",
-"license": "CC BY-SA 4.0",
-"source": "https://commons.wikimedia.org/wiki/File:Small_standing_bar_frontage,_Kanazawa,_March_2026.jpg"
+"artist": "経済特区",
+"license": "CC0",
+"source": "https://commons.wikimedia.org/wiki/File:%E3%82%82%E3%81%A4%E7%84%BC%E3%81%8D%E5%A4%A7%E8%A1%86%E9%85%92%E5%A0%B4_%E3%81%A4%E3%81%BF%E3%81%8DIMG_20230109_175417_03.jpg"
 }
 },
 {
@@ -4223,11 +4223,11 @@ window.PLACES = [
 "현금만"
 ],
 "tier": "low",
-"photo": "assets/photos/senbero.jpg",
+"photo": "assets/photos/takioka-tachinomi.jpg",
 "photoCredit": {
-"artist": "NevinThompson",
-"license": "CC BY-SA 4.0",
-"source": "https://commons.wikimedia.org/wiki/File:Small_standing_bar_frontage,_Kanazawa,_March_2026.jpg"
+"artist": "eiji ienaga",
+"license": "CC BY 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:%E7%AB%8B%E3%81%A1%E9%A3%B2%E3%81%BF_-_Flickr_-_haru012.jpg"
 }
 },
 {
@@ -4297,11 +4297,11 @@ window.PLACES = [
 "area": "신주쿠",
 "tags": [],
 "tier": "low",
-"photo": "assets/photos/izakaya-1.jpg",
+"photo": "assets/photos/shinjuku-baru.jpg",
 "photoCredit": {
-"artist": "Missvain",
-"license": "CC BY 4.0",
-"source": "https://commons.wikimedia.org/wiki/File:Izakaya_Gama_-_April_2023_-_Sarah_Stierch_03.jpg"
+"artist": "shuets udono",
+"license": "CC BY-SA 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Inside_a_bar_in_Japan_-_2009.jpg"
 }
 },
 {
