@@ -1108,7 +1108,7 @@
     if (!HtmlMarker || !map) return;
     const blocks = planBlocks(state.day);
     const pts = routePoints(blocks);
-    if (!pts.length) { if (map) resetView(); return; }
+    if (!pts.length) return;
 
     const path = pts.map(p => ({ lat: p.lat, lng: p.lng }));
     routeLines.push(new google.maps.Polyline({ path, map, strokeColor: '#ffffff', strokeWeight: 9, strokeOpacity: .95, zIndex: 2, clickable: false }));
