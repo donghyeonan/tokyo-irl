@@ -337,7 +337,7 @@
   // 사진·이모지 핀을 HTML 그대로 지도 위에 올리는 오버레이
   function defineHtmlMarker() {
     HtmlMarker = class extends google.maps.OverlayView {
-      constructor(pos, html, onClick, title, z) { super(); this.pos = pos; this.html = html; this.onClick = onClick; this.title = title; this.z = z; }
+      constructor(pos, html, onClick, title, z, dx, dy) { super(); this.pos = pos; this.html = html; this.onClick = onClick; this.title = title; this.z = z; this.dx = dx || 0; this.dy = dy || 0; }
       onAdd() {
         const el = this.el = document.createElement('div');
         el.className = 'gm-marker';
@@ -350,7 +350,7 @@
       draw() {
         if (!this.el || !this.pos) return;
         const pt = this.getProjection().fromLatLngToDivPixel(this.pos);
-        if (pt) { this.el.style.left = pt.x + 'px'; this.el.style.top = pt.y + 'px'; }
+        if (pt) { this.el.style.left = (pt.x + this.dx) + 'px'; this.el.style.top = (pt.y + this.dy) + 'px'; }
       }
       setPos(pos) { this.pos = pos; this.draw(); }
       onRemove() { this.el?.remove(); this.el = null; }
@@ -392,8 +392,8 @@
     });
   }
 
-  function addMarker(lat, lng, html, onClick, title, z) {
-    const m = new HtmlMarker(new google.maps.LatLng(lat, lng), html, onClick, title, z);
+  function addMarker(lat, lng, html, onClick, title, z, dx, dy) {
+    const m = new HtmlMarker(new google.maps.LatLng(lat, lng), html, onClick, title, z, dx, dy);
     m.setMap(map);
     markers.push(m);
   }
@@ -1179,8 +1179,8 @@
         return d != null && d < 45;
       });
       addMarker(pt.lat, pt.lng,
-        `<div class="rmark ${!near && n ? 'dup' + ((n - 1) % 3 + 1) : ''} ${near ? 'near' : ''}" data-stop="${i}">${i + 1}</div>`,
-        () => focusBlock(i), `${i + 1}. ${b.name}`, 12);
+        `<div class="rmark ${!near && n ? 'dup' + ((n - 1) % 3 + 1) : ''}" data-stop="${i}">${i + 1}</div>`,
+        () => focusBlock(i), `${i + 1}. ${b.name}`, 12, near ? 27 : 0, near ? -23 : 0);
     });
     blocks.forEach(b => (b.places || []).forEach(id => {
       const p = byId[id];

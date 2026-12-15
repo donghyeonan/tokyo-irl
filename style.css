@@ -129,7 +129,7 @@ img{display:block}
   content:"";display:block;width:38px;height:4px;border-radius:2px;background:#E2DACC;margin:2px auto 8px;
 }
 @media (min-width:900px){
-  .list{border-radius:0;padding-bottom:28px;box-shadow:none;background:transparent;padding-left:8px;padding-right:8px}
+  .list{border-radius:0;padding-bottom:96px;box-shadow:none;background:transparent;padding-left:8px;padding-right:8px}
   .list::before{display:none}
 }
 
@@ -661,7 +661,6 @@ body.sorting{cursor:grabbing}
 
 /* 같은 자리의 번호 마커는 살짝 비켜 */
 /* 같은 블록에 담은 장소가 블록 좌표와 겹치면 번호가 핀을 덮어 누를 수 없다 — 번호를 비켜 그린다 */
-.rmark.near{margin:-26px 0 0 32px}
 .rmark.dup1{transform:translate(20px,-12px)}
 .rmark.dup2{transform:translate(-20px,-12px)}
 .rmark.dup3{transform:translate(0,16px)}
