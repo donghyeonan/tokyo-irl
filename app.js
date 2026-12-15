@@ -31,12 +31,18 @@
     event: '#8A5CF0', stay: '#2C9A8A',
   };
   const STAY_EMOJI = { 's50': '🏨', 's51': '♨️', 's52': '✈️' };
-  const DAYS = [26, 27, 28, 29, 30, 31];
-  const DOW = { 26: '토', 27: '일', 28: '월', 29: '화', 30: '수', 31: '목' };
+
+  /* 날짜는 data.js의 TRIP_DAYS가 정한다 — 한 줄 더 넣으면 캘린더와 일정 화면이 함께 늘어난다 */
+  const TRIP_DAYS = (window.TRIP_DAYS || [{ d: 27, dow: '일' }]).slice().sort((a, b) => a.d - b.d);
+  const TRIP_PLAN = window.TRIP_PLAN || {};
+  const DAY_CFG = Object.fromEntries(TRIP_DAYS.map(d => [d.d, d]));
+  const DAYS = TRIP_DAYS.map(d => d.d);
+  const DOW = Object.fromEntries(TRIP_DAYS.map(d => [d.d, d.dow]));
 
   const state = {
     cat: 'all',
     day: null,
+    planTab: 'plan', // 날짜를 고르면 'plan'(일정) / 'explore'(그 날 열리는 행사·장소)
     mapCat: 'all', // 지도는 리스트 필터와 따로, 기본 전체
     view: 'list',
     liked: new Set(loadLiked()),
@@ -87,23 +93,31 @@
 
 
   /* ---------- 날짜 스트립 ---------- */
+  // 점은 그 날 실제 일정(지역 블록이나 장소)이 하나라도 있을 때만. 26·30·31은 메모만 있어 비어 있다.
+  function dayHasPlan(d) { return planBlocks(d).length > 0; }
+
   function renderDates() {
     const wrap = $('#dateStrip');
-    const evDays = new Set();
-    P.filter(p => p.cat === 'event').forEach(p => (p.days || []).forEach(d => evDays.add(d)));
     wrap.innerHTML =
       `<button class="day all ${state.day === null ? 'on' : ''}" data-day="all">
          <span class="day-n">전체</span>
        </button>` +
-      DAYS.map(d => `
-        <button class="day ${evDays.has(d) ? 'has-ev' : ''} ${state.day === d ? 'on' : ''}" data-day="${d}">
-          <span class="day-w">${DOW[d]}</span>
+      DAYS.map(d => {
+        const cfg = DAY_CFG[d] || {};
+        const has = dayHasPlan(d);
+        return `
+        <button class="day ${has ? 'has-plan' : ''} ${state.day === d ? 'on' : ''}" data-day="${d}" title="${esc([`12/${d}`, cfg.note].filter(Boolean).join(' · '))}">
+          <span class="day-w">${esc(DOW[d] || '')}</span>
           <span class="day-n">${d}</span>
-        </button>`).join('');
+        </button>`;
+      }).join('');
     wrap.querySelectorAll('.day').forEach(b => b.onclick = () => {
       const v = b.dataset.day;
+      stopPlayback(true);
       state.day = v === 'all' ? null : +v;
+      state.planTab = 'plan';
       renderDates(); renderAll();
+      if (+v === state.day) syncMapCats();
     });
   }
 
@@ -181,9 +195,12 @@
   }
 
   function renderList(keepScroll) {
-    const list = results();
     const el = $('#list');
     const isLiked = state.view === 'liked';
+    document.body.classList.toggle('plan-view', planMode());
+    if (planMode()) { renderPlan(keepScroll); return; }
+    $('#planActions').hidden = true;
+    const list = results();
 
     if (isLiked) {
       const items = P.filter(p => state.liked.has(p.id));
@@ -204,9 +221,12 @@
         ? `12/${state.day}(${DOW[state.day]}) 열리는 행사가 위로`
         : (list.length ? '' : '');
 
-      el.innerHTML = list.length ? list.map(p =>
+      el.innerHTML = (state.day !== null ? `<div class="plan-back">
+        <button id="backPlan">← 12/${state.day} 일정으로 돌아가기</button>
+        <span>12/${state.day}(${DOW[state.day]}) 열리는 행사가 위로</span>
+      </div>` : '') + (list.length ? list.map(p =>
         `<article class="card" data-id="${p.id}">${cardHTML(p)}</article>`).join('')
-        : `<div class="empty"><b>조건에 맞는 곳이 없어요</b><p>필터를 하나 풀거나<br>검색어를 지워 보세요.</p></div>`;
+        : `<div class="empty"><b>조건에 맞는 곳이 없어요</b><p>필터를 하나 풀거나<br>검색어를 지워 보세요.</p></div>`);
     }
 
     el.insertAdjacentHTML('beforeend', `<div class="foot">
@@ -216,6 +236,9 @@
     </div>`);
 
     if (!keepScroll) el.scrollTop = 0;
+
+    const back = $('#backPlan');
+    if (back) back.onclick = () => { state.planTab = 'plan'; renderAll(); };
 
     el.querySelectorAll('.card').forEach(c => {
       c.addEventListener('click', e => {
@@ -318,9 +341,11 @@
         this.getPanes().overlayMouseTarget.appendChild(el);
       }
       draw() {
+        if (!this.el || !this.pos) return;
         const pt = this.getProjection().fromLatLngToDivPixel(this.pos);
         if (pt) { this.el.style.left = pt.x + 'px'; this.el.style.top = pt.y + 'px'; }
       }
+      setPos(pos) { this.pos = pos; this.draw(); }
       onRemove() { this.el?.remove(); this.el = null; }
     };
   }
@@ -368,6 +393,9 @@
 
   function drawMarkers() {
     if (!map) return;
+    if (PLAY.on) return;              // 재생 중에는 카메라를 따라가는 중이라 다시 그리지 않는다
+    if (planMode()) return drawPlanRoute();
+    clearRoute();
     markers.forEach(m => m.setMap(null));
     markers = [];
     const vis = mapResults();
@@ -454,7 +482,10 @@
   }
 
   // 위 칩 줄·아래 탭 막대 자리는 비우고, 좌우는 핀 반쯤만 남겨 한 단계라도 더 당긴다
-  function fitAll() { fitTo(mapResults(), { top: 120, bottom: 110, left: 24, right: 24 }, 15); }
+  function fitAll() {
+    if (planMode()) { fitRoute(routePoints(planBlocks(state.day))); return; }
+    fitTo(mapResults(), { top: 120, bottom: 110, left: 24, right: 24 }, 15);
+  }
 
   function syncMap() { drawMarkers(); }
 
@@ -479,6 +510,18 @@
       drawMarkers();
       if (state.mapCat === 'all') resetView(); else fitAll();
     });
+    syncMapCats();
+  }
+
+  // 일정(루트) 화면에서는 카테고리 칩 대신 재생 바를 쓴다
+  function syncMapCats() {
+    const on = planMode();
+    $('#mapCats').hidden = on;
+    $('#routeHud').hidden = !on;
+    $('#mapFit').innerHTML = on
+      ? `<svg class="ic" viewBox="0 0 24 24"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg>루트 전체`
+      : `<svg class="ic" viewBox="0 0 24 24"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg>전체 보기`;
+    syncPlayButtons();
   }
 
   function focusOn(p) {
@@ -587,6 +630,720 @@
     $('#sheet').removeAttribute('data-id');
   }
 
+  /* ============================================================
+     날짜별 일정 플래너
+     ============================================================ */
+  const PLAN_KEY = 'tokyo-irl.plan.v1';
+  let planStore = (() => { try { return JSON.parse(localStorage.getItem(PLAN_KEY) || '{}') || {}; } catch (e) { return {}; } })();
+  function savePlanStore() { try { localStorage.setItem(PLAN_KEY, JSON.stringify(planStore)); } catch (e) { } }
+
+  // 저장된 일정이 있으면 그것, 없으면 data.js의 초기 일정
+  function planBlocks(day) {
+    if (Array.isArray(planStore[day])) return planStore[day];
+    return (TRIP_PLAN[day] || []).map(b => ({
+      name: b.name, ja: b.ja || '', time: b.time || '', note: b.note || '',
+      lat: b.lat, lng: b.lng, places: (b.places || []).slice(),
+    }));
+  }
+  function writePlan(day, blocks) { planStore[day] = blocks; savePlanStore(); }
+  function planMode() { return state.day !== null && state.planTab === 'plan'; }
+
+  function blockPoint(b) {
+    if (!b) return null;
+    if (typeof b.lat === 'number' && typeof b.lng === 'number') return { lat: b.lat, lng: b.lng };
+    for (const id of (b.places || [])) { const p = byId[id]; if (p) return { lat: p.lat, lng: p.lng }; }
+    return null;
+  }
+
+  function distM(a, b) {
+    if (!a || !b) return null;
+    const R = 6371000, t = Math.PI / 180;
+    const dLat = (b.lat - a.lat) * t, dLng = (b.lng - a.lng) * t;
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * t) * Math.cos(b.lat * t) * Math.sin(dLng / 2) ** 2;
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+  // 도보 80m/분(4.8km/h). 전철은 역 출입·대기·환승을 넣어 시내 350m/분 + 7분 (직선거리 기준 대략값)
+  function legOf(a, b) {
+    const m = distM(a, b);
+    if (m == null) return null;
+    const walk = Math.max(1, Math.round(m / 80));
+    const train = Math.max(3, Math.round(m / 350 + 7));
+    return { m, walk, train, mode: m <= 1200 ? 'walk' : 'train' };
+  }
+  const durText = min => min >= 60 ? `${Math.floor(min / 60)}시간${min % 60 ? ' ' + (min % 60) + '분' : ''}` : `${min}분`;
+  const kmText = m => m >= 1000 ? `${(m / 1000).toFixed(1)}km` : `${Math.max(10, Math.round(m / 10) * 10)}m`;
+
+  function legHTML(leg, mini) {
+    if (!leg) return `<span class="leg-main">이동 정보 없음</span>`;
+    const w = leg.mode === 'walk';
+    // 긴 구간은 걸어갈 수 있는 거리가 아니라 도보 시간을 접어 둔다
+    const alt = w ? `🚇 전철 약 ${leg.train}분` : (leg.walk <= 90 ? `🚶 도보 약 ${leg.walk}분` : `🚶 도보 ${durText(leg.walk)}`);
+    const hideAlt = !w && leg.walk > 90;
+    return `<span class="leg-main">${w ? '🚶' : '🚇'} ${w ? '도보' : '전철'} 약 ${w ? leg.walk : leg.train}분</span>` +
+      (hideAlt ? `<span class="leg-alt">${kmText(leg.m)}</span>` : `<span class="leg-alt">${alt}</span>`) +
+      (mini || hideAlt ? '' : `<span class="leg-m">${kmText(leg.m)}</span>`);
+  }
+
+  // 지도 루트: 지역 대표점 → 그 지역에 담은 장소들 → 다음 지역 …
+  function routePoints(blocks) {
+    const out = [];
+    (blocks || []).forEach((b, i) => {
+      const pt = blockPoint(b);
+      if (pt) out.push({ lat: pt.lat, lng: pt.lng, stop: i });
+      (b.places || []).forEach(id => { const p = byId[id]; if (p) out.push({ lat: p.lat, lng: p.lng, pid: id }); });
+    });
+    return out;
+  }
+
+  /* ---------- 일정 화면 ---------- */
+  function renderPlan(keepScroll) {
+    const day = state.day;
+    const cfg = DAY_CFG[day] || {};
+    const blocks = planBlocks(day);
+    const el = $('#list');
+    const scroll = keepScroll ? el.scrollTop : 0;
+
+    $('#planActions').hidden = false;
+    $('#listTitle').textContent = `12/${day} (${DOW[day] || ''})${cfg.tag ? ' · ' + cfg.tag : ''}`;
+    $('#listHint').textContent = blocks.length ? `지역 ${blocks.length}곳` : '일정 없음';
+
+    const legs = blocks.map((b, i) => i ? legOf(blockPoint(blocks[i - 1]), blockPoint(b)) : null);
+    const walkSum = legs.reduce((s, l) => s + (l ? l.walk : 0), 0);
+    const trainSum = legs.reduce((s, l) => s + (l ? l.train : 0), 0);
+
+    el.innerHTML = `
+      <div class="plan-intro">
+        <b>${esc(cfg.note || '')}</b>
+        ${blocks.length
+          ? `<span>지역 ${blocks.length}곳 · 이동 ${Math.max(0, blocks.length - 1)}구간 · 도보로만 ${durText(walkSum)} / 전철 쓰면 ${durText(trainSum)}</span>`
+          : `<span>${esc(cfg.memo || '아직 일정이 비어 있어요.')}</span>`}
+        <div class="plan-links">
+          <button class="pa ghost" id="planExplore">이 날 열리는 행사·장소 보기</button>
+        </div>
+      </div>
+      <div class="planlist" id="planList">
+        ${blocks.map((b, i) => `<div class="bw">${i ? `<div class="leg" data-leg="${i}">${legHTML(legs[i])}</div>` : ''}${blockHTML(b, i)}</div>`).join('')}
+      </div>
+      ${blocks.length ? '' : `<div class="plan-none"><b>아직 비어 있는 날</b><p>아래에서 지역을 추가하고,<br>지역 안에 <b>+ 장소 추가</b>로 가게를 담아 보세요.</p></div>`}
+      <button class="plan-add-area" id="planAddArea">지역 추가</button>
+    `;
+
+    bindPlan();
+    syncLikedBadge();
+    el.scrollTop = scroll;
+  }
+
+  function blockHTML(b, i) {
+    const places = b.places || [];
+    const rows = places.map((id, j) => {
+      const p = byId[id];
+      if (!p) return '';
+      const leg = j ? legOf(byId[places[j - 1]], p) : null;
+      return `<div class="pw">${leg ? `<div class="pleg">${legHTML(leg, true)}</div>` : ''}
+        <div class="pp" data-pid="${esc(id)}">
+          <button class="pp-grip" aria-label="드래그해서 순서 바꾸기">
+            <svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.2"/><circle cx="15" cy="6" r="1.2"/><circle cx="9" cy="12" r="1.2"/><circle cx="15" cy="12" r="1.2"/><circle cx="9" cy="18" r="1.2"/><circle cx="15" cy="18" r="1.2"/></svg>
+          </button>
+          <img src="${esc(p.photo)}" alt="" loading="lazy">
+          <div class="pp-t"><b>${esc(p.name)}</b><span>${emojiOf(p)} ${esc(p.area)} · ${esc(p.catLabel)}</span></div>
+          <div class="pp-tools">
+            <button data-pmv="up" aria-label="위로">↑</button>
+            <button data-pmv="down" aria-label="아래로">↓</button>
+            <button class="pp-x" aria-label="이 장소 빼기">✕</button>
+          </div>
+        </div></div>`;
+    }).join('');
+
+    return `<article class="pblock" data-bidx="${i}">
+      <div class="pb-head">
+        <button class="pb-grip" aria-label="드래그해서 순서 바꾸기">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.2"/><circle cx="15" cy="6" r="1.2"/><circle cx="9" cy="12" r="1.2"/><circle cx="15" cy="12" r="1.2"/><circle cx="9" cy="18" r="1.2"/><circle cx="15" cy="18" r="1.2"/></svg>
+        </button>
+        <span class="pb-num">${i + 1}</span>
+        <div class="pb-tl"><b>${esc(b.name)}</b>${b.ja ? `<i>${esc(b.ja)}</i>` : ''}</div>
+        ${b.time ? `<span class="pb-time">${esc(b.time)}</span>` : ''}
+        <div class="pb-tools">
+          <button data-mv="up" aria-label="위로">↑</button>
+          <button data-mv="down" aria-label="아래로">↓</button>
+          <button data-del aria-label="이 지역 빼기">✕</button>
+        </div>
+      </div>
+      ${b.note ? `<p class="pb-note">${esc(b.note)}</p>` : ''}
+      ${rows ? `<div class="pb-places">${rows}</div>` : ''}
+      <button class="pb-add" data-add>
+        <svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>장소 추가
+      </button>
+    </article>`;
+  }
+
+  function bindPlan() {
+    const el = $('#list');
+    const day = state.day;
+
+    $('#planExplore').onclick = () => {
+      stopPlayback(true);
+      state.planTab = 'explore';
+      renderAll();
+    };
+    $('#planAddArea').onclick = openAreaPicker;
+
+    el.querySelectorAll('.pblock').forEach(card => {
+      const i = +card.dataset.bidx;
+      card.querySelector('[data-mv="up"]').onclick = () => moveBlock(i, -1);
+      card.querySelector('[data-mv="down"]').onclick = () => moveBlock(i, 1);
+      card.querySelector('[data-del]').onclick = () => removeBlock(i);
+      card.querySelector('[data-add]').onclick = () => openPicker(i);
+    });
+
+    el.querySelectorAll('.pp').forEach(row => {
+      row.addEventListener('click', e => {
+        if (e.target.closest('.pp-x') || e.target.closest('.pp-grip') || e.target.closest('.pp-tools')) return;
+        openSheet(byId[row.dataset.pid]);
+      });
+      row.querySelector('.pp-x').onclick = e => {
+        e.stopPropagation();
+        removePlace(+row.closest('.pblock').dataset.bidx, row.dataset.pid);
+      };
+      row.querySelectorAll('[data-pmv]').forEach(b => b.onclick = e => {
+        e.stopPropagation();
+        movePlace(+row.closest('.pblock').dataset.bidx, row.dataset.pid, b.dataset.pmv === 'up' ? -1 : 1);
+      });
+    });
+
+    // 위아래 드래그: 지역 블록끼리, 그리고 한 지역 안 장소끼리
+    sortable($('#planList'), '.bw', '.pb-grip', () => {
+      const b = planBlocks(day);
+      const order = [...$('#planList').querySelectorAll('.bw .pblock')].map(n => +n.dataset.bidx);
+      writePlan(day, order.map(i => b[i]));
+      stopPlayback(true);
+      renderPlan(true); syncMap(); syncMapCats();
+      toast('순서를 저장했어요');
+    }, refreshLegsLive);
+    el.querySelectorAll('.pb-places').forEach(box => {
+      sortable(box, '.pw', '.pp-grip', () => {
+        const bi = +box.closest('.pblock').dataset.bidx;
+        const b = planBlocks(day);
+        b[bi].places = [...box.querySelectorAll('.pp')].map(n => n.dataset.pid);
+        writePlan(day, b);
+        stopPlayback(true);
+        renderPlan(true); syncMap();
+      }, () => refreshPlaceLegs(box));
+    });
+  }
+
+  // 드래그 중에도 이웃이 바뀌면 이동시간을 바로 다시 계산해 보여 준다
+  function refreshLegsLive() {
+    const box = $('#planList');
+    if (!box) return;
+    const blocks = planBlocks(state.day);
+    const kids = [...box.children].filter(n => n.classList.contains('bw'));
+    const order = kids.map(n => +n.querySelector('.pblock').dataset.bidx);
+    kids.forEach((bw, idx) => {
+      const leg = bw.querySelector(':scope > .leg');
+      if (!leg) return;
+      const bi = +bw.querySelector('.pblock').dataset.bidx;
+      const pi = idx ? order[idx - 1] : null;
+      leg.style.display = pi == null ? 'none' : '';
+      if (pi != null) leg.innerHTML = legHTML(legOf(blockPoint(blocks[pi]), blockPoint(blocks[bi])));
+    });
+  }
+
+  function refreshPlaceLegs(box) {
+    const blocks = planBlocks(state.day);
+    const bi = +box.closest('.pblock').dataset.bidx;
+    const kids = [...box.children].filter(n => n.classList.contains('pw'));
+    const order = kids.map(n => n.querySelector('.pp').dataset.pid);
+    kids.forEach((pw, idx) => {
+      const leg = pw.querySelector(':scope > .pleg');
+      if (!leg) return;
+      const pi = idx ? order[idx - 1] : null;
+      const id = pw.querySelector('.pp').dataset.pid;
+      leg.style.display = pi == null ? 'none' : '';
+      if (pi != null) leg.innerHTML = legHTML(legOf(byId[pi], byId[id]), true);
+    });
+  }
+
+  function movePlace(bi, pid, d) {
+    const blocks = planBlocks(state.day);
+    const places = blocks[bi].places || [];
+    const i = places.indexOf(pid);
+    const j = i + d;
+    if (i < 0 || j < 0 || j >= places.length) return;
+    [places[i], places[j]] = [places[j], places[i]];
+    writePlan(state.day, blocks);
+    stopPlayback(true);
+    renderPlan(true); syncMap();
+  }
+
+  function moveBlock(i, d) {
+    const blocks = planBlocks(state.day);
+    const j = i + d;
+    if (j < 0 || j >= blocks.length) return;
+    [blocks[i], blocks[j]] = [blocks[j], blocks[i]];
+    writePlan(state.day, blocks);
+    stopPlayback(true);
+    renderPlan(true); syncMap();
+    document.querySelector(`.pblock[data-bidx="${j}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function removeBlock(i) {
+    const blocks = planBlocks(state.day);
+    const [gone] = blocks.splice(i, 1);
+    writePlan(state.day, blocks);
+    stopPlayback(true);
+    renderPlan(); renderDates(); syncMap(); syncMapCats();
+    toast(`${gone.name} 블록을 뺐어요 · 초기화로 되돌릴 수 있어요`);
+  }
+  function removePlace(bi, pid) {
+    const blocks = planBlocks(state.day);
+    blocks[bi].places = (blocks[bi].places || []).filter(x => x !== pid);
+    writePlan(state.day, blocks);
+    stopPlayback(true);
+    renderPlan(true); renderDates(); syncMap();
+  }
+
+  /* ---------- 드래그 정렬 (마우스·터치 공통, Pointer 이벤트) ----------
+     끌리는 카드는 화면에 고정하고, 그 자리에는 같은 높이의 빈 자리(placeholder)를 둔다.
+     그래야 위아래로 지나갈 때 다른 카드가 밀려 판정이 흔들리지 않는다. */
+  function sortable(box, itemSel, gripSel, onDrop, onLive) {
+    if (!box) return;
+    let st = null;
+    const scroller = $('.list');
+
+    const onMove = e => {
+      if (!st) return;
+      if (!st.active) {
+        if (Math.abs(e.clientY - st.y0) < 6) return;
+        const r = st.item.getBoundingClientRect();
+        st.active = true;
+        st.ph = document.createElement('div');
+        st.ph.className = 'ph';
+        st.ph.style.height = r.height + 'px';
+        box.insertBefore(st.ph, st.item);
+        st.offY = st.y0 - r.top;
+        st.item.classList.add('dragging');
+        Object.assign(st.item.style, {
+          position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px',
+          margin: '0', pointerEvents: 'none', zIndex: '999',
+        });
+        document.body.classList.add('sorting');
+      }
+      if (e.cancelable) e.preventDefault();
+      const y = e.clientY;
+      st.item.style.top = (y - st.offY) + 'px';
+
+      const sibs = [...box.children].filter(n => n !== st.item && n !== st.ph);
+      let before = null;
+      for (const n of sibs) {
+        const r = n.getBoundingClientRect();
+        if (y < r.top + r.height / 2) { before = n; break; }
+      }
+      if (before) { if (st.ph.nextElementSibling !== before) box.insertBefore(st.ph, before); }
+      else if (box.lastElementChild !== st.ph) box.appendChild(st.ph);
+      // 고정된 카드를 자리표시 바로 뒤에 붙여 두면 DOM 순서 = 놓일 순서가 된다
+      if (st.item.previousElementSibling !== st.ph) box.insertBefore(st.item, st.ph.nextElementSibling);
+      const nowNext = st.item.nextElementSibling;
+      if (nowNext !== st.lastNext) { st.lastNext = nowNext; if (onLive) onLive(); }
+
+      // 화면 끝에 닿으면 목록을 따라 스크롤
+      if (scroller) {
+        const r = scroller.getBoundingClientRect();
+        if (y < r.top + 70) scroller.scrollTop -= 18;
+        else if (y > r.bottom - 110) scroller.scrollTop += 18;
+      }
+    };
+
+    const onUp = () => {
+      if (!st) return;
+      const { item, ph, active } = st;
+      document.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerup', onUp);
+      document.removeEventListener('pointercancel', onUp);
+      st = null;
+      document.body.classList.remove('sorting');
+      if (!active) return;
+      item.style.cssText = '';
+      item.classList.remove('dragging');
+      if (ph) ph.remove();
+      onDrop();
+    };
+
+    box.querySelectorAll(itemSel).forEach(item => {
+      const grip = gripSel ? item.querySelector(gripSel) : item;
+      if (!grip) return;
+      grip.addEventListener('pointerdown', e => {
+        if (e.button > 0 || st) return;
+        st = { item, y0: e.clientY, active: false, ph: null, offY: 0, lastNext: item.nextElementSibling };
+        e.preventDefault();
+        document.addEventListener('pointermove', onMove, { passive: false });
+        document.addEventListener('pointerup', onUp);
+        document.addEventListener('pointercancel', onUp);
+      });
+    });
+  }
+
+  /* ---------- 장소·지역 고르기 ---------- */
+  let pick = { mode: 'place', bidx: 0, area: 'block', q: '' };
+
+  function areaPresets() {
+    const m = new Map();
+    Object.values(TRIP_PLAN).forEach(list => (list || []).forEach(b => {
+      if (!m.has(b.name)) m.set(b.name, { name: b.name, ja: b.ja || '', lat: b.lat, lng: b.lng });
+    }));
+    const agg = new Map();
+    P.forEach(p => {
+      if (!agg.has(p.area)) agg.set(p.area, { name: p.area, ja: '', lat: 0, lng: 0, n: 0 });
+      const a = agg.get(p.area); a.lat += p.lat; a.lng += p.lng; a.n++;
+    });
+    agg.forEach(a => { if (!m.has(a.name)) m.set(a.name, { name: a.name, ja: '', lat: a.lat / a.n, lng: a.lng / a.n }); });
+    return [...m.values()];
+  }
+
+  function openPicker(bidx) {
+    const b = planBlocks(state.day)[bidx];
+    pick = { mode: 'place', bidx, area: 'block', q: '' };
+    $('#pickTitle').textContent = `${b.name}에 장소 추가`;
+    $('#pickQ').value = '';
+    $('#pick').hidden = false;
+    document.body.style.overflow = 'hidden';
+    renderPicker();
+    setTimeout(() => $('#pickQ').focus(), 60);
+  }
+  function openAreaPicker() {
+    pick = { mode: 'area', bidx: -1, area: 'all', q: '' };
+    $('#pickTitle').textContent = '지역 추가';
+    $('#pickQ').value = '';
+    $('#pick').hidden = false;
+    document.body.style.overflow = 'hidden';
+    renderPicker();
+  }
+  function closePicker() {
+    $('#pick').hidden = true;
+    document.body.style.overflow = '';
+    renderDates();
+  }
+
+  function renderPicker() {
+    const blocks = planBlocks(state.day);
+    const q = pick.q.trim().toLowerCase();
+    const list = $('#pickList');
+
+    if (pick.mode === 'area') {
+      const items = areaPresets().filter(a => !q || (a.name + a.ja).toLowerCase().includes(q));
+      $('#pickSub').textContent = '지역을 고르면 빈 블록이 추가돼요';
+      list.innerHTML = items.map(a => `<button class="prow" data-area="${esc(a.name)}">
+        <div class="prow-badge">＋</div>
+        <div class="prow-t"><b>${esc(a.name)}</b><span>${esc(a.ja || '')}</span></div>
+      </button>`).join('') || `<div class="pick-none">맞는 지역이 없어요</div>`;
+      list.querySelectorAll('[data-area]').forEach(b => b.onclick = () => {
+        const a = items.find(x => x.name === b.dataset.area);
+        const bs = planBlocks(state.day);
+        bs.push({ name: a.name, ja: a.ja, time: '', note: '', lat: a.lat, lng: a.lng, places: [] });
+        writePlan(state.day, bs);
+        closePicker(); renderPlan(true); syncMap(); syncMapCats();
+        toast(`${a.name} 블록을 추가했어요`);
+      });
+      return;
+    }
+
+    const block = blocks[pick.bidx] || { name: '', places: [] };
+    const has = new Set(block.places || []);
+    // 검색어가 있으면 113곳 전체에서 찾고, 그 지역 것만 위로 올린다
+    const inBlock = p => p.area === block.name || (block.name || '').includes(p.area || '\u0000');
+    let items;
+    if (q) {
+      items = P.filter(p => `${p.name} ${p.nameJa} ${p.area} ${p.catLabel}`.toLowerCase().includes(q));
+      items.sort((a, b) => (inBlock(b) ? 1 : 0) - (inBlock(a) ? 1 : 0));
+    } else {
+      items = pick.area === 'all' ? P.slice() : P.filter(inBlock);
+      if (!items.length) items = P.slice();
+    }
+    $('#pickSub').textContent = `${block.name} · ${has.size}개 담김`;
+
+    $('#pickChips').innerHTML = `
+      <button class="pchip ${pick.area !== 'all' ? 'on' : ''}" data-pa="block">${esc(block.name)}만</button>
+      <button class="pchip ${pick.area === 'all' ? 'on' : ''}" data-pa="all">전체 ${P.length}곳</button>`;
+    $('#pickChips').querySelectorAll('[data-pa]').forEach(b => b.onclick = () => { pick.area = b.dataset.pa; renderPicker(); });
+
+    list.innerHTML = items.slice(0, 120).map(p => `<button class="prow ${has.has(p.id) ? 'on' : ''}" data-pid="${esc(p.id)}">
+      <img src="${esc(p.photo)}" alt="" loading="lazy">
+      <div class="prow-t"><b>${esc(p.name)}</b><span>${emojiOf(p)} ${esc(p.area)} · ${esc(p.catLabel)}${p.priceLabel ? ' · ' + esc(p.priceLabel) : ''}</span></div>
+      <span class="prow-ck">${has.has(p.id) ? '✓' : '＋'}</span>
+    </button>`).join('') || `<div class="pick-none">맞는 곳이 없어요 — 전체로 바꿔 찾아보세요</div>`;
+
+    list.querySelectorAll('[data-pid]').forEach(b => b.onclick = () => {
+      const bs = planBlocks(state.day);
+      const places = bs[pick.bidx].places || (bs[pick.bidx].places = []);
+      const id = b.dataset.pid;
+      if (places.includes(id)) bs[pick.bidx].places = places.filter(x => x !== id);
+      else places.push(id);
+      writePlan(state.day, bs);
+      renderPicker();
+      renderPlan(true); syncMap(); syncMapCats();
+    });
+  }
+
+  /* ---------- 지도: 번호 마커 + 루트 선 ---------- */
+  let routeLines = [];
+  function clearRoute() {
+    routeLines.forEach(l => l.setMap(null));
+    routeLines = [];
+  }
+
+  function drawPlanRoute() {
+    clearRoute();
+    markers.forEach(m => m.setMap(null));
+    markers = [];
+    syncMapCats();
+    if (!HtmlMarker || !map) return;
+    const blocks = planBlocks(state.day);
+    const pts = routePoints(blocks);
+    if (!pts.length) return;
+
+    const path = pts.map(p => ({ lat: p.lat, lng: p.lng }));
+    routeLines.push(new google.maps.Polyline({ path, map, strokeColor: '#ffffff', strokeWeight: 9, strokeOpacity: .95, zIndex: 2, clickable: false }));
+    routeLines.push(new google.maps.Polyline({
+      path, map, strokeColor: '#F4633A', strokeWeight: 5, strokeOpacity: .95, zIndex: 3, clickable: false,
+      icons: [{
+        icon: { path: google.maps.SymbolPath.FORWARD_CLOSED_ARROW, scale: 2.2, fillColor: '#ffffff', fillOpacity: 1, strokeColor: '#F4633A', strokeWeight: 1.2 },
+        offset: '50%', repeat: '110px',
+      }],
+    }));
+
+    // 같은 자리에 두 번 서는 날(예: 아사쿠사 → … → 아사쿠사 복귀)은 번호를 살짝 비켜 그린다
+    const dup = new Map();
+    blocks.forEach((b, i) => {
+      const pt = blockPoint(b);
+      if (!pt) return;
+      const key = pt.lat.toFixed(5) + ',' + pt.lng.toFixed(5);
+      const n = dup.get(key) || 0;
+      dup.set(key, n + 1);
+      addMarker(pt.lat, pt.lng,
+        `<div class="rmark ${n ? 'dup' + ((n - 1) % 3 + 1) : ''}" data-stop="${i}">${i + 1}</div>`,
+        () => focusBlock(i), `${i + 1}. ${b.name}`, 12);
+    });
+    blocks.forEach(b => (b.places || []).forEach(id => {
+      const p = byId[id];
+      if (!p) return;
+      const on = activeId === p.id;
+      addMarker(p.lat, p.lng,
+        `<div class="pin-wrap ${on ? 'on' : ''}"><div class="pin mini ${on ? 'on' : ''}" style="--c:${CAT_COLOR[p.cat]}">${emojiOf(p)}</div></div>`,
+        () => { activeId = p.id; openSheet(p); drawPlanRoute(); }, p.name, 4);
+    }));
+
+    fitRoute(pts);
+  }
+
+  function fitRoute(pts) {
+    if (!map || !pts || !pts.length) return;
+    if (pts.length === 1) { map.setCenter({ lat: pts[0].lat, lng: pts[0].lng }); map.setZoom(15); return; }
+    const b = new google.maps.LatLngBounds();
+    pts.forEach(p => b.extend({ lat: p.lat, lng: p.lng }));
+    google.maps.event.addListenerOnce(map, 'idle', () => { if (map.getZoom() > 14) map.setZoom(14); });
+    map.fitBounds(b, { top: 96, bottom: 150, left: 36, right: 36 });
+  }
+
+  function focusBlock(i) {
+    if (window.innerWidth < 900) setView('list');
+    const card = document.querySelector(`.pblock[data-bidx="${i}"]`);
+    if (!card) return;
+    card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    card.classList.add('on');
+    setTimeout(() => card.classList.remove('on'), 1800);
+  }
+
+  /* ---------- 루트 재생 ---------- */
+  const PLAY = { on: false, busy: false, done: false, seg: 0, p: 0, raf: 0, last: 0, lastPan: 0, marker: null, line: null, base: null, stops: [], legs: [] };
+
+  function pointAlong(path, t) {
+    if (!path || !path.length) return { lat: 0, lng: 0 };
+    if (path.length === 1) return path[0];
+    const seg = [];
+    let total = 0;
+    for (let i = 1; i < path.length; i++) { const d = distM(path[i - 1], path[i]) || 0; seg.push(d); total += d; }
+    if (!total) return path[path.length - 1];
+    let target = total * t;
+    for (let i = 1; i < path.length; i++) {
+      if (target <= seg[i - 1] || i === path.length - 1) {
+        const r = seg[i - 1] ? Math.min(1, target / seg[i - 1]) : 0;
+        return {
+          lat: path[i - 1].lat + (path[i].lat - path[i - 1].lat) * r,
+          lng: path[i - 1].lng + (path[i].lng - path[i - 1].lng) * r,
+        };
+      }
+      target -= seg[i - 1];
+    }
+    return path[path.length - 1];
+  }
+
+  function buildLegs() {
+    const blocks = planBlocks(state.day);
+    const pts = routePoints(blocks);
+    const stops = [];
+    blocks.forEach((b, i) => { const pt = blockPoint(b); if (pt) stops.push({ b, i, pt }); });
+    const legs = [];
+    for (let k = 0; k < stops.length - 1; k++) {
+      const a = pts.findIndex(p => p.stop === stops[k].i);
+      const z = pts.findIndex(p => p.stop === stops[k + 1].i);
+      if (a < 0 || z < 0 || z <= a) continue;
+      const path = pts.slice(a, z + 1).map(p => ({ lat: p.lat, lng: p.lng }));
+      const leg = legOf(stops[k].pt, stops[k + 1].pt);
+      legs.push({ path, leg, dur: Math.min(2100, 750 + (leg ? leg.m : 600) / 6) });
+    }
+    return { stops, legs };
+  }
+
+  function ensurePlayLayer() {
+    if (!PLAY.line) {
+      PLAY.line = new google.maps.Polyline({ map, strokeColor: '#111111', strokeWeight: 6, strokeOpacity: 1, zIndex: 6, clickable: false });
+    }
+    if (!PLAY.marker) {
+      PLAY.marker = new HtmlMarker(new google.maps.LatLng(0, 0),
+        `<div class="rmark play"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20l7-16 9 4-4 9-12 3z"/></svg></div>`,
+        () => { }, '이동 중', 30);
+      PLAY.marker.setMap(map);
+    }
+    PLAY.line.setMap(map);
+    PLAY.marker.setMap(map);
+  }
+
+  function playStart() {
+    if (PLAY.busy) return;               // 두 번 눌러도 한 번만 시작
+    PLAY.busy = true;
+    initMap().then(() => {
+      if (window.innerWidth < 900 && state.view !== 'map') setView('map');
+      const { stops, legs } = buildLegs();
+      if (stops.length < 2 || !legs.length) {
+        toast('이 날은 아직 이을 일정이 없어요 — 지역을 2곳 이상 담아 주세요');
+        return;
+      }
+      PLAY.stops = stops; PLAY.legs = legs;
+      PLAY.seg = 0; PLAY.p = 0; PLAY.done = false;
+      PLAY.base = [legs[0].path[0]];
+      drawPlanRoute();
+      ensurePlayLayer();
+      PLAY.line.setPath(PLAY.base);
+      map.setZoom(14);
+      map.panTo(stops[0].pt);
+      PLAY.marker.setPos(new google.maps.LatLng(stops[0].pt.lat, stops[0].pt.lng));
+      PLAY.on = true; PLAY.last = 0; PLAY.lastPan = 0;
+      $('#routeHud').hidden = false;
+      markStop(0);
+      updateBanner(0);
+      syncPlayButtons();
+      cancelAnimationFrame(PLAY.raf);
+      PLAY.raf = requestAnimationFrame(tick);
+    }).catch(() => toast('지도를 불러오지 못했어요')).finally(() => { PLAY.busy = false; });
+  }
+
+  function tick(ts) {
+    if (!PLAY.on) return;
+    if (!PLAY.last) PLAY.last = ts;
+    const dt = Math.min(120, ts - PLAY.last);
+    PLAY.last = ts;
+    const lg = PLAY.legs[PLAY.seg];
+    if (!lg) return finishPlay();
+    PLAY.p = Math.min(1, PLAY.p + dt / lg.dur);
+    const cur = pointAlong(lg.path, PLAY.p);
+    PLAY.line.setPath(PLAY.base.concat([cur]));
+    PLAY.marker.setPos(new google.maps.LatLng(cur.lat, cur.lng));
+    if (ts - PLAY.lastPan > 700) { PLAY.lastPan = ts; followCamera(cur); }
+    if (PLAY.p >= 1) {
+      PLAY.base = lg.path.slice();
+      PLAY.line.setPath(PLAY.base);
+      PLAY.marker.setPos(new google.maps.LatLng(lg.path[lg.path.length - 1].lat, lg.path[lg.path.length - 1].lng));
+      PLAY.seg++;
+      PLAY.p = 0;
+      if (PLAY.seg >= PLAY.legs.length) return finishPlay();
+      markStop(PLAY.seg);
+      updateBanner(PLAY.seg);
+      map.panTo(PLAY.stops[PLAY.seg].pt);
+      PLAY.last = 0;
+      PLAY.raf = requestAnimationFrame(tick);
+      return;
+    }
+    PLAY.raf = requestAnimationFrame(tick);
+  }
+
+  function followCamera(pos) {
+    const b = map.getBounds();
+    if (!b) return;
+    const ne = b.getNorthEast(), sw = b.getSouthWest();
+    const latPad = (ne.lat() - sw.lat()) * 0.2, lngPad = (ne.lng() - sw.lng()) * 0.2;
+    const inside = pos.lat > sw.lat() + latPad && pos.lat < ne.lat() - latPad &&
+      pos.lng > sw.lng() + lngPad && pos.lng < ne.lng() - lngPad;
+    if (!inside) map.panTo({ lat: pos.lat, lng: pos.lng });
+  }
+
+  function updateBanner(k) {
+    const lg = PLAY.legs[k], a = PLAY.stops[k].b, b = PLAY.stops[k + 1].b;
+    if (!lg || !a || !b) return;
+    const banner = $('#routeBanner');
+    const w = lg.leg && lg.leg.mode === 'walk';
+    banner.innerHTML = `<b>${k + 1} ${esc(a.name)}</b><i>→</i><b>${k + 2} ${esc(b.name)}</b>` +
+      `<span>${lg.leg ? `${w ? '🚶 도보' : '🚇 전철'} 약 ${w ? lg.leg.walk : lg.leg.train}분 · ${kmText(lg.leg.m)}` : '이동 정보 없음'}</span>`;
+    banner.classList.add('on');
+  }
+
+  function markStop(si) {
+    const prev = PLAY.stops[si - 1], cur = PLAY.stops[si];
+    document.querySelectorAll('.pblock.on, .pblock.was').forEach(n => n.classList.remove('on', 'was'));
+    if (prev) document.querySelector(`.pblock[data-bidx="${prev.i}"]`)?.classList.add('was');
+    const c = cur && document.querySelector(`.pblock[data-bidx="${cur.i}"]`);
+    if (c) { c.classList.add('on'); c.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  }
+
+  function finishPlay() {
+    PLAY.on = false; PLAY.done = true;
+    cancelAnimationFrame(PLAY.raf);
+    const banner = $('#routeBanner');
+    banner.innerHTML = `<b>도착</b><span>지역 ${PLAY.stops.length}곳 · 루트 재생 끝</span>`;
+    banner.classList.add('on');
+    syncPlayButtons();
+  }
+
+  function pausePlay() {
+    PLAY.on = false;
+    cancelAnimationFrame(PLAY.raf);
+    syncPlayButtons();
+  }
+
+  function stopPlayback(clear) {
+    PLAY.on = false; PLAY.done = false; PLAY.seg = 0; PLAY.p = 0; PLAY.base = null; PLAY.stops = []; PLAY.legs = [];
+    cancelAnimationFrame(PLAY.raf);
+    if (clear !== false) {
+      if (PLAY.line) { PLAY.line.setMap(null); PLAY.line = null; }
+      if (PLAY.marker) { PLAY.marker.setMap(null); PLAY.marker = null; }
+      const b = $('#routeBanner');
+      if (b) { b.classList.remove('on'); b.innerHTML = ''; }
+    }
+    document.querySelectorAll('.pblock.on, .pblock.was').forEach(n => n.classList.remove('on', 'was'));
+    syncPlayButtons();
+  }
+
+  function playToggle() {
+    if (PLAY.on) return pausePlay();
+    if (PLAY.busy) return;
+    if (PLAY.done) { stopPlayback(true); return playStart(); }
+    if (PLAY.stops.length > 1 && PLAY.seg < PLAY.legs.length) {
+      PLAY.on = true; PLAY.last = 0;
+      $('#routeHud').hidden = false;
+      syncPlayButtons();
+      PLAY.raf = requestAnimationFrame(tick);
+      return;
+    }
+    playStart();
+  }
+
+  function syncPlayButtons() {
+    const label = PLAY.on ? '⏸ 일시정지' : (PLAY.done ? '▶ 다시 재생' : '▶ 루트 재생');
+    ['planPlay', 'mapPlay'].forEach(id => { const b = document.getElementById(id); if (b) b.textContent = label; });
+    // 재생이 한 번이라도 시작했으면 처음부터 다시 돌릴 수 있게 둔다
+    const showReplay = PLAY.on || PLAY.done || PLAY.seg > 0;
+    ['planReplay', 'mapReplay'].forEach(id => { const b = document.getElementById(id); if (b) b.hidden = !showReplay; });
+  }
+
+  function replayRoute() { stopPlayback(true); playStart(); }
+
   /* ---------- 뷰 전환 ---------- */
   function setView(v) {
     state.view = v;
@@ -594,12 +1351,14 @@
     document.body.classList.toggle('liked-view', v === 'liked');
     document.querySelectorAll('#tabbar button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
     renderList();
+    syncMapCats();
     if (v === 'map') initMap().then(syncMap).catch(() => { });
   }
 
   /* ---------- 전체 렌더 ---------- */
   function renderAll() {
     renderList();
+    syncMapCats();
     syncMap();
   }
 
@@ -616,12 +1375,34 @@
 
   /* ---------- 시작 ---------- */
   function boot() {
+    $('#planPlay').onclick = playToggle;
+    $('#planReplay').onclick = replayRoute;
+    $('#mapPlay').onclick = playToggle;
+    $('#mapReplay').onclick = replayRoute;
+    $('#planReset').onclick = () => {
+      stopPlayback(true);
+      delete planStore[state.day];
+      savePlanStore();
+      renderPlan(); renderDates(); syncMapCats(); syncMap();
+      toast('이 날 일정을 처음 값으로 되돌렸어요');
+    };
+    $('#pickClose').onclick = closePicker;
+    $('#pick').addEventListener('click', e => { if (e.target.id === 'pick') closePicker(); });
+    $('#pickQ').addEventListener('input', e => { pick.q = e.target.value; renderPicker(); });
+
     renderDates(); renderCats(); renderMapCats(); renderAll();
 
     document.querySelectorAll('#tabbar button').forEach(b => b.onclick = () => setView(b.dataset.view));
     $('#mapFit').onclick = () => fitAll();
     $('#scrim').onclick = closeSheet;
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closeSheet(); if (!$('#pick').hidden) closePicker(); return; }
+      // 일정 화면에서 스페이스 = 재생/일시정지 (입력 중이 아닐 때만)
+      if (e.code === 'Space' && planMode() && $('#pick').hidden && $('#sheet').hidden
+        && !/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || '')) {
+        e.preventDefault(); playToggle();
+      }
+    });
 
     // 데스크톱에서는 지도가 늘 보임
     if (window.matchMedia('(min-width:900px)').matches) {

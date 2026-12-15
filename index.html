@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#EDE7DE">
-<title>도쿄 IRL · 12/27–29 맛집·행사 지도</title>
-<meta name="description" content="도쿄 12월 말 5인 여행 — 검증 맛집 97곳(하이엔드 22곳), 12/27~29 실제 행사 13곳, 숙소·사우나·공항 3곳을 사진과 함께 보는 지도.">
+<title>도쿄 IRL · 날짜별 동선 플래너 · 12/26–31</title>
+<meta name="description" content="도쿄 12월 말 5인 여행 — 날짜를 고르면 지역별 일정이 순서대로 서고, 드래그로 바꾸면 이동시간과 지도 루트가 다시 계산됩니다. 검증 맛집 97곳(하이엔드 22곳)·행사 13곳·숙소 3곳.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=20261215g">
+<link rel="stylesheet" href="style.css?v=20261215h">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23F4633A'/><text x='50' y='68' font-family='Helvetica,Arial' font-size='46' font-weight='700' text-anchor='middle' fill='%23111'>IRL</text></svg>">
 </head>
 <body data-view="list">
@@ -27,6 +27,12 @@
       <span class="listhint" id="listHint"></span>
     </div>
 
+    <div class="planactions" id="planActions" hidden>
+      <button class="pa" id="planPlay">▶ 루트 재생</button>
+      <button class="pa ghost" id="planReplay" hidden>↻ 처음부터</button>
+      <button class="pa ghost" id="planReset">초기화</button>
+    </div>
+
     <main class="list" id="list" aria-live="polite"></main>
   </aside>
 
@@ -38,6 +44,13 @@
         전체 보기
       </button>
       <div class="maplegend" id="mapCats" aria-label="지도에 보일 종류"></div>
+    </div>
+    <div class="route-hud" id="routeHud" hidden>
+      <div class="route-banner" id="routeBanner"></div>
+      <div class="route-ctrl">
+        <button class="mappill" id="mapPlay">▶ 루트 재생</button>
+        <button class="mappill ghost" id="mapReplay" hidden>↻ 처음부터</button>
+      </div>
     </div>
   </section>
 
@@ -86,7 +99,25 @@
 
 
 
-<script src="data.js?v=20261215g"></script>
-<script src="app.js?v=20261215g"></script>
+<!-- 장소·지역 고르기 -->
+<div class="pick" id="pick" hidden>
+  <div class="pick-card" role="dialog" aria-modal="true" aria-label="장소 추가">
+    <div class="pick-head">
+      <div><b id="pickTitle">장소 추가</b><span id="pickSub"></span></div>
+      <button class="pick-x" id="pickClose" aria-label="닫기">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>
+      </button>
+    </div>
+    <div class="pick-search">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input id="pickQ" type="search" placeholder="가게 이름·지역으로 찾기" autocomplete="off">
+    </div>
+    <div class="pick-chips" id="pickChips"></div>
+    <div class="pick-list" id="pickList"></div>
+  </div>
+</div>
+
+<script src="data.js?v=20261215h"></script>
+<script src="app.js?v=20261215h"></script>
 </body>
 </html>
