@@ -893,7 +893,7 @@
     writePlan(state.day, blocks);
     stopPlayback(true);
     renderPlan(); renderDates(); syncMap(); syncMapCats();
-    toast(`${gone.name} 블록을 뺐어요 · 초기화로 되돌릴 수 있어요`);
+    toast(`${gone.name} 블록을 뺐어요`);
   }
   function removePlace(bi, pid) {
     const blocks = planBlocks(state.day);
@@ -1424,13 +1424,6 @@
     $('#planReplay').onclick = replayRoute;
     $('#mapPlay').onclick = playToggle;
     $('#mapReplay').onclick = replayRoute;
-    $('#planReset').onclick = () => {
-      stopPlayback(true);
-      delete planStore[state.day];
-      savePlanStore();
-      renderPlan(); renderDates(); syncMapCats(); syncMap();
-      toast('이 날 일정을 처음 값으로 되돌렸어요');
-    };
     $('#pickClose').onclick = closePicker;
     $('#pick').addEventListener('click', e => { if (e.target.id === 'pick') closePicker(); });
     $('#pickQ').addEventListener('input', e => { pick.q = e.target.value; renderPicker(); });
