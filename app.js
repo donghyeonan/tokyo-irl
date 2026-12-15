@@ -116,6 +116,12 @@
       stopPlayback(true);
       state.day = v === 'all' ? null : +v;
       state.planTab = 'plan';
+      fitPending = true;             // 날짜를 고를 때만 루트에 맞춘다
+      if (state.view !== 'list') {   // 가고싶음 탭에 있었어도 날짜를 고르면 그 날 일정으로
+        state.view = 'list';
+        document.body.classList.remove('liked-view');
+        document.querySelectorAll('#tabbar button').forEach(x => x.classList.toggle('on', x.dataset.view === 'list'));
+      }
       renderDates(); renderAll();
       if (+v === state.day) syncMapCats();
     });
@@ -197,8 +203,9 @@
   function renderList(keepScroll) {
     const el = $('#list');
     const isLiked = state.view === 'liked';
-    document.body.classList.toggle('plan-view', planMode());
-    if (planMode()) { renderPlan(keepScroll); return; }
+    document.body.classList.toggle('plan-view', planMode() && !isLiked);
+    // 가고싶음 탭은 날짜를 골라 둔 상태에서도 담은 목록을 보여 줘야 한다
+    if (planMode() && !isLiked) { renderPlan(keepScroll); return; }
     $('#planActions').hidden = true;
     const list = results();
 
@@ -238,7 +245,7 @@
     if (!keepScroll) el.scrollTop = 0;
 
     const back = $('#backPlan');
-    if (back) back.onclick = () => { state.planTab = 'plan'; renderAll(); };
+    if (back) back.onclick = () => { state.planTab = 'plan'; fitPending = true; renderAll(); };
 
     el.querySelectorAll('.card').forEach(c => {
       c.addEventListener('click', e => {
@@ -394,7 +401,13 @@
   function drawMarkers() {
     if (!map) return;
     if (PLAY.on) return;              // 재생 중에는 카메라를 따라가는 중이라 다시 그리지 않는다
-    if (planMode()) return drawPlanRoute();
+    // 일정(루트)이 있는 날만 루트 화면. 빈 날(26·30·31)은 전체 핀을 그대로 보여 준다
+    if (planMode() && routePoints(planBlocks(state.day)).length) {
+      const fit = fitPending;
+      fitPending = false;
+      return drawPlanRoute(fit);
+    }
+    fitPending = false;
     clearRoute();
     markers.forEach(m => m.setMap(null));
     markers = [];
@@ -473,18 +486,44 @@
     return w <= el.clientWidth - 80 && h <= el.clientHeight - 260;
   }
 
-  function fitTo(list, pad, maxZoom) {
-    if (!map || !list.length) return;
-    const b = new google.maps.LatLngBounds();
-    list.forEach(p => b.extend({ lat: p.lat, lng: p.lng }));
-    google.maps.event.addListenerOnce(map, 'idle', () => { if (map.getZoom() > maxZoom) map.setZoom(maxZoom); });
-    map.fitBounds(b, pad);
+  // 위 칩 줄·아래 탭 막대 자리는 비우고, 좌우는 핀 반쯤만 남겨 한 단계라도 더 당긴다
+  const PAD_LIST = { top: 120, bottom: 110, left: 24, right: 24 };
+  const PAD_ROUTE = { top: 96, bottom: 150, left: 36, right: 36 };
+
+  function boundsOf(list) {
+    let minLat = Infinity, maxLat = -Infinity, minLng = Infinity, maxLng = -Infinity;
+    list.forEach(p => {
+      minLat = Math.min(minLat, p.lat); maxLat = Math.max(maxLat, p.lat);
+      minLng = Math.min(minLng, p.lng); maxLng = Math.max(maxLng, p.lng);
+    });
+    return { minLat, maxLat, minLng, maxLng };
   }
 
-  // 위 칩 줄·아래 탭 막대 자리는 비우고, 좌우는 핀 반쯤만 남겨 한 단계라도 더 당긴다
+  // 지도 크기·패딩에 맞는 줌을 직접 계산해 setZoom으로 한 번에 맞춘다.
+  // fitBounds + idle 리스너로 줌을 깎으면, 앞선 렌더의 idle이 그 리스너를 먼저 먹어
+  // 최대 줌(19)까지 튀는 일이 있었다(블록 대표점과 장소가 10m 차이일 때 실제로 발생).
+  function zoomToFit(list, pad, maxZoom) {
+    if (!map || !list || !list.length) return;
+    const el = map.getDiv();
+    const w = Math.max(140, el.clientWidth - pad.left - pad.right);
+    const h = Math.max(140, el.clientHeight - pad.top - pad.bottom);
+    const b = boundsOf(list);
+    const c = { lat: (b.minLat + b.maxLat) / 2, lng: (b.minLng + b.maxLng) / 2 };
+    let z = maxZoom;
+    for (; z > 10; z--) {
+      const p1 = px({ lat: b.minLat, lng: b.minLng }, z);
+      const p2 = px({ lat: b.maxLat, lng: b.maxLng }, z);
+      if (Math.abs(p2.x - p1.x) <= w && Math.abs(p2.y - p1.y) <= h) break;
+    }
+    map.setZoom(Math.min(maxZoom, Math.max(10, z)));
+    map.setCenter(c);
+  }
+
   function fitAll() {
-    if (planMode()) { fitRoute(routePoints(planBlocks(state.day))); return; }
-    fitTo(mapResults(), { top: 120, bottom: 110, left: 24, right: 24 }, 15);
+    if (!map) return;
+    const rt = planMode() ? routePoints(planBlocks(state.day)) : [];
+    if (rt.length) { fitRoute(rt); return; }
+    zoomToFit(mapResults(), PAD_LIST, 15);
   }
 
   function syncMap() { drawMarkers(); }
@@ -516,13 +555,14 @@
   // 일정(루트) 화면에서는 카테고리 칩 대신 재생 바를 쓴다
   function syncMapCats() {
     const on = planMode();
+    const rt = on ? routePoints(planBlocks(state.day)) : [];
     const pts = on ? planBlocks(state.day).filter(b => blockPoint(b)).length : 0;
     // 이을 스톱이 2곳 이상일 때만 재생 바를, 1곳이라도 있으면 '루트 전체'를 보여 준다
     const playable = pts >= 2;
     $('#mapCats').hidden = on;
     $('#routeHud').hidden = !playable;
-    $('#mapFit').hidden = on && pts === 0;
-    $('#mapFit').innerHTML = on
+    $('#mapFit').hidden = false;      // 빈 날에도 전체 핀으로 돌아올 길을 남긴다
+    $('#mapFit').innerHTML = rt.length
       ? `<svg class="ic" viewBox="0 0 24 24"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg>루트 전체`
       : `<svg class="ic" viewBox="0 0 24 24"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg>전체 보기`;
     syncPlayButtons();
@@ -628,10 +668,13 @@
   }
 
   function closeSheet() {
+    const id = $('#sheet').dataset.id;
     $('#sheet').hidden = true;
     $('#scrim').hidden = true;
     document.body.style.overflow = '';
     $('#sheet').removeAttribute('data-id');
+    // 닫은 뒤엔 핀 강조를 풀어 둔다 (줌·중심은 그대로)
+    if (id && activeId === id && planMode() && map) { activeId = null; drawPlanRoute(false); }
   }
 
   /* ============================================================
@@ -707,7 +750,7 @@
     const el = $('#list');
     const scroll = keepScroll ? el.scrollTop : 0;
 
-    $('#planActions').hidden = false;
+    $('#planActions').hidden = blocks.length < 2;
     $('#listTitle').textContent = `12/${day} (${DOW[day] || ''})${cfg.tag ? ' · ' + cfg.tag : ''}`;
     $('#listHint').textContent = blocks.length ? `지역 ${blocks.length}곳` : '일정 없음';
 
@@ -1028,6 +1071,7 @@
     const blocks = planBlocks(state.day);
     const q = pick.q.trim().toLowerCase();
     const list = $('#pickList');
+    $('#pickChips').innerHTML = '';   // 지역 고르기에서는 장소 칩이 남지 않게
 
     if (pick.mode === 'area') {
       const items = areaPresets().filter(a => !q || (a.name + a.ja).toLowerCase().includes(q));
@@ -1095,12 +1139,13 @@
 
   /* ---------- 지도: 번호 마커 + 루트 선 ---------- */
   let routeLines = [];
+  let fitPending = false;   // 날짜를 바꿨을 때만 루트에 딱 맞춘다 (핀 클릭·드래그로는 줌을 건드리지 않는다)
   function clearRoute() {
     routeLines.forEach(l => l.setMap(null));
     routeLines = [];
   }
 
-  function drawPlanRoute() {
+  function drawPlanRoute(fit) {
     clearRoute();
     markers.forEach(m => m.setMap(null));
     markers = [];
@@ -1128,8 +1173,13 @@
       const key = pt.lat.toFixed(5) + ',' + pt.lng.toFixed(5);
       const n = dup.get(key) || 0;
       dup.set(key, n + 1);
+      // 같은 자리에 담아 둔 장소가 있으면 번호가 그 핀을 덮어 눌리지 않는다 — 번호를 살짝 비켜 그린다
+      const near = (b.places || []).some(id => {
+        const p = byId[id]; const d = p ? distM(pt, p) : null;
+        return d != null && d < 45;
+      });
       addMarker(pt.lat, pt.lng,
-        `<div class="rmark ${n ? 'dup' + ((n - 1) % 3 + 1) : ''}" data-stop="${i}">${i + 1}</div>`,
+        `<div class="rmark ${!near && n ? 'dup' + ((n - 1) % 3 + 1) : ''} ${near ? 'near' : ''}" data-stop="${i}">${i + 1}</div>`,
         () => focusBlock(i), `${i + 1}. ${b.name}`, 12);
     });
     blocks.forEach(b => (b.places || []).forEach(id => {
@@ -1138,19 +1188,16 @@
       const on = activeId === p.id;
       addMarker(p.lat, p.lng,
         `<div class="pin-wrap ${on ? 'on' : ''}"><div class="pin mini ${on ? 'on' : ''}" style="--c:${CAT_COLOR[p.cat]}">${emojiOf(p)}</div></div>`,
-        () => { activeId = p.id; openSheet(p); drawPlanRoute(); }, p.name, 4);
+        () => { activeId = p.id; openSheet(p); drawPlanRoute(false); }, p.name, 4);
     }));
 
-    fitRoute(pts);
+    if (fit) fitRoute(pts);
   }
 
   function fitRoute(pts) {
     if (!map || !pts || !pts.length) return;
-    if (pts.length === 1) { map.setCenter({ lat: pts[0].lat, lng: pts[0].lng }); map.setZoom(15); return; }
-    const b = new google.maps.LatLngBounds();
-    pts.forEach(p => b.extend({ lat: p.lat, lng: p.lng }));
-    google.maps.event.addListenerOnce(map, 'idle', () => { if (map.getZoom() > 14) map.setZoom(14); });
-    map.fitBounds(b, { top: 96, bottom: 150, left: 36, right: 36 });
+    if (pts.length === 1) { map.setZoom(15); map.setCenter({ lat: pts[0].lat, lng: pts[0].lng }); return; }
+    zoomToFit(pts, PAD_ROUTE, 14);
   }
 
   function focusBlock(i) {
@@ -1230,7 +1277,7 @@
       PLAY.stops = stops; PLAY.legs = legs;
       PLAY.seg = 0; PLAY.p = 0; PLAY.done = false;
       PLAY.base = [legs[0].path[0]];
-      drawPlanRoute();
+      drawPlanRoute(false);            // 여기서 fitRoute가 돌면 시작 카메라가 덮어쓰인다
       ensurePlayLayer();
       PLAY.line.setPath(PLAY.base);
       // 줌은 재생 내내 고정 — 스톱마다 바뀌면 화면이 튄다
@@ -1397,7 +1444,7 @@
     document.querySelectorAll('#tabbar button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
     renderList();
     syncMapCats();
-    if (v === 'map') initMap().then(syncMap).catch(() => { });
+    if (v === 'map') { fitPending = true; initMap().then(syncMap).catch(() => { }); }
   }
 
   /* ---------- 전체 렌더 ---------- */

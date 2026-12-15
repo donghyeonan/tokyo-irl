@@ -660,6 +660,8 @@ body.sorting{cursor:grabbing}
 .pb-places .ph{margin:0;border-radius:12px;height:50px!important}
 
 /* 같은 자리의 번호 마커는 살짝 비켜 */
+/* 같은 블록에 담은 장소가 블록 좌표와 겹치면 번호가 핀을 덮어 누를 수 없다 — 번호를 비켜 그린다 */
+.rmark.near{margin:-26px 0 0 32px}
 .rmark.dup1{transform:translate(20px,-12px)}
 .rmark.dup2{transform:translate(-20px,-12px)}
 .rmark.dup3{transform:translate(0,16px)}
