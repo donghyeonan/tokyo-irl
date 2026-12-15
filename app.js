@@ -11,13 +11,26 @@
     { key: 'sushi', label: '스시', emoji: '🍣', color: 'var(--cat-sushi)' },
     { key: 'yakiniku', label: '야키니쿠', emoji: '🥩', color: 'var(--cat-yakiniku)' },
     { key: 'tonkatsu', label: '돈카츠', emoji: '🐷', color: 'var(--cat-tonkatsu)' },
-    { key: 'udon', label: '우동·기타', emoji: '🍲', color: 'var(--cat-udon)' },
+    { key: 'udon', label: '우동·소바', emoji: '🍲', color: 'var(--cat-udon)' },
+    { key: 'teppan', label: '철판구이', emoji: '🥩', color: 'var(--cat-teppan)' },
+    { key: 'sukiyaki', label: '스키야키·샤부', emoji: '🍲', color: 'var(--cat-sukiyaki)' },
+    { key: 'yakitori', label: '야키토리', emoji: '🍢', color: 'var(--cat-yakitori)' },
+    { key: 'unagi', label: '장어·텐동', emoji: '🍱', color: 'var(--cat-unagi)' },
+    { key: 'don', label: '덮밥', emoji: '🍚', color: 'var(--cat-don)' },
+    { key: 'curry', label: '카레', emoji: '🍛', color: 'var(--cat-curry)' },
+    { key: 'gyoza', label: '교자·중화', emoji: '🥟', color: 'var(--cat-gyoza)' },
+    { key: 'western', label: '양식·버거', emoji: '🍔', color: 'var(--cat-western)' },
+    { key: 'izakaya', label: '이자카야·모츠', emoji: '🍻', color: 'var(--cat-izakaya)' },
+    { key: 'cafe', label: '카페·디저트', emoji: '☕', color: 'var(--cat-cafe)' },
     { key: 'event', label: '행사', emoji: '🎡', color: 'var(--cat-event)' },
     { key: 'stay', label: '숙소·사우나·공항', emoji: '🏨', color: 'var(--cat-stay)' },
   ];
   const CAT_COLOR = {
     ramen: '#E4593C', sushi: '#3B6FE0', yakiniku: '#A8472F', tonkatsu: '#D9861F',
-    udon: '#5B8C57', event: '#8A5CF0', stay: '#2C9A8A',
+    udon: '#5B8C57', teppan: '#8C3B2E', sukiyaki: '#B0453C', yakitori: '#C2662B',
+    unagi: '#96702F', don: '#6B7F3A', curry: '#B07A1E', gyoza: '#A65A2E',
+    western: '#7A5C3E', izakaya: '#B0503F', cafe: '#6F5A4E',
+    event: '#8A5CF0', stay: '#2C9A8A',
   };
   const STAY_EMOJI = { 's50': '🏨', 's51': '♨️', 's52': '✈️' };
   const DAYS = [26, 27, 28, 29, 30, 31];
@@ -113,17 +126,21 @@
   }
 
   /* ---------- 카드 ---------- */
+  const isHigh = p => (p.badges || []).some(b => /하이엔드/.test(b));
+  const bdCls = b => /하이엔드/.test(b) ? 'high'
+    : /^타베로그/.test(b) ? 'tabelog'
+    : /미슐랭/.test(b) ? 'michelin'
+    : /백명점|TOP5000|Bronze|어워드/.test(b) ? 'hyakumei'
+    : /^구글/.test(b) ? 'google' : '';
+
   function badgeHTML(p) {
     const out = [];
+    // 하이엔드 딱지는 언제나 맨 앞에, 잘리지 않게
+    if (isHigh(p)) out.push(`<span class="bd high">💎 하이엔드</span>`);
     if (p.priceLabel) out.push(`<span class="bd price">${esc(p.priceLabel)}</span>`);
     (p.badges || []).forEach(b => {
-      if (b === '저장') return;
-      let cls = '';
-      if (/^타베로그/.test(b)) cls = 'tabelog';
-      else if (/미슐랭/.test(b)) cls = 'michelin';
-      else if (/백명점|TOP5000/.test(b)) cls = 'hyakumei';
-      else if (/^구글/.test(b)) cls = 'google';
-      out.push(`<span class="bd ${cls}">${esc(b)}</span>`);
+      if (b === '저장' || /하이엔드/.test(b)) return;
+      out.push(`<span class="bd ${bdCls(b)}">${esc(b)}</span>`);
     });
     if (p.saved) out.push(`<span class="bd google">저장</span>`);
     return out.slice(0, 4).join('');
@@ -145,6 +162,7 @@
       <div class="card-media">
         <img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.opacity=0">
         <span class="cat-dot">${emojiOf(p)}</span>
+        ${isHigh(p) ? '<span class="he-mark">💎 하이엔드</span>' : ''}
       </div>
       <div class="card-body">
         <div class="card-top">
@@ -194,9 +212,9 @@
     }
 
     el.insertAdjacentHTML('beforeend', `<div class="foot">
-      <p>도쿄 12월 말 5인 여행 · 2026.12.27–31 · 52곳</p>
+      <p>도쿄 12월 말 5인 여행 · 2026.12.27–31 · ${P.length}곳</p>
       <p class="credits">사진 = Wikimedia Commons (CC BY-SA · CC0 · 퍼블릭도메인). 카드를 열면 작가·라이선스가 나옵니다.<br>지도 © Google</p>
-      <p class="credits">가격·영업시간은 2026-12-13~14에 확인한 값입니다. 방문 전 매장에 한 번 더 확인하세요.</p>
+      <p class="credits">가격·영업시간은 2026-12-13~15에 확인한 값입니다. 방문 전 매장에 한 번 더 확인하세요.</p>
     </div>`);
 
     if (!keepScroll) el.scrollTop = 0;
@@ -447,7 +465,10 @@
     return state.mapCat === 'all' ? P : P.filter(p => p.cat === state.mapCat);
   }
 
-  const MAP_CAT_SHORT = { udon: '우동', stay: '숙소' };
+  const MAP_CAT_SHORT = {
+    udon: '우동', stay: '숙소', sukiyaki: '스키야키', yakitori: '꼬치', izakaya: '술집',
+    unagi: '장어', western: '양식', gyoza: '교자',
+  };
   function renderMapCats() {
     const row = $('#mapCats');
     row.innerHTML = CATS.map(c => `<button class="mcat ${state.mapCat === c.key ? 'on' : ''}" data-mcat="${c.key}"
@@ -495,11 +516,11 @@
         <div class="sh-ja">${esc(p.nameJa)}</div>
         <div class="sh-meta">
           ${hoursOf(p) ? `<span><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>${esc(hoursOf(p))}</span>` : ''}
-          ${p.priceLabel ? `<span><svg class="ic" viewBox="0 0 24 24"><path d="M7 5l5 7 5-7M7 13h10M7 17h10"/></svg>${esc(p.priceLabel)}</span>` : ''}
+          ${p.priceLabel ? `<span><svg class="ic" viewBox="0 0 24 24"><path d="M7 5l5 7 5-7M7 13h10M7 17h10"/></svg>${esc(p.priceText || p.priceLabel)}</span>` : ''}
           ${evDays ? `<span><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16"/></svg>${evDays}</span>` : ''}
         </div>
         ${(p.badges && p.badges.length) ? `<div class="badges" style="margin-top:10px">${p.badges.map(b =>
-          `<span class="bd ${/타베로그/.test(b) ? 'tabelog' : /미슐랭/.test(b) ? 'michelin' : /백명점|TOP5000/.test(b) ? 'hyakumei' : 'google'}">${esc(b)}</span>`).join('')}</div>` : ''}
+          `<span class="bd ${bdCls(b)}">${esc(b)}</span>`).join('')}</div>` : ''}
 
         <div class="sh-cards">
           ${p.cat === 'event'

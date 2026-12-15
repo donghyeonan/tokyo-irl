@@ -26,6 +26,16 @@
   --cat-yakiniku:#A8472F;
   --cat-tonkatsu:#D9861F;
   --cat-udon:#5B8C57;
+  --cat-teppan:#8C3B2E;
+  --cat-sukiyaki:#B0453C;
+  --cat-yakitori:#C2662B;
+  --cat-unagi:#96702F;
+  --cat-don:#6B7F3A;
+  --cat-curry:#B07A1E;
+  --cat-gyoza:#A65A2E;
+  --cat-western:#7A5C3E;
+  --cat-izakaya:#B0503F;
+  --cat-cafe:#6F5A4E;
   --cat-event:#8A5CF0;
   --cat-stay:#2C9A8A;
   --sans:"Inter","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
@@ -170,6 +180,17 @@ img{display:block}
 .bd.hyakumei{background:#F1F5FF;color:#2F5BC0}
 .bd.google{background:#F3F3F1;color:#57534E}
 .bd.price{background:#111;color:#fff;font-weight:650}
+/* 💎 하이엔드: 금색 띠지를 눈에 띄게 */
+.bd.high{
+  background:linear-gradient(135deg,#F6E3A8,#E0B94F 55%,#C89A2A);color:#3B2A06;font-weight:750;
+  box-shadow:0 0 0 1px rgba(160,120,20,.28) inset;
+}
+.he-mark{
+  position:absolute;left:6px;top:6px;font-size:9.5px;font-weight:750;letter-spacing:-.01em;
+  padding:2px 6px;border-radius:7px;color:#3B2A06;
+  background:linear-gradient(135deg,#F8E9B8,#DFB84C 60%,#C2932A);
+  box-shadow:0 1px 5px rgba(0,0,0,.22);
+}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;font-size:11.5px;color:var(--ink-2);font-weight:500}
 .meta span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
 .meta .ic{width:12.5px;height:12.5px;stroke-width:1.9;color:var(--ink-3)}
