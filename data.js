@@ -4185,11 +4185,11 @@ window.PLACES = [
 "area": "오카치마치",
 "tags": [],
 "tier": "low",
-"photo": "assets/photos/maruwa-yakiton.jpg",
+"photo": "assets/photos/maruwa-yakiton-beer.jpg",
 "photoCredit": {
 "artist": "経済特区",
 "license": "CC0",
-"source": "https://commons.wikimedia.org/wiki/File:%E3%82%82%E3%81%A4%E7%84%BC%E3%81%8D%E5%A4%A7%E8%A1%86%E9%85%92%E5%A0%B4_%E3%81%A4%E3%81%BF%E3%81%8DIMG_20230109_175417_03.jpg"
+"source": "https://commons.wikimedia.org/wiki/File:%E3%82%82%E3%81%A4%E7%84%BC%E3%81%8D%E5%A4%A7%E8%A1%86%E9%85%92%E5%A0%B4_%E3%81%A4%E3%81%BF%E3%81%8DIMG_20230109_175417_05.jpg"
 }
 },
 {
