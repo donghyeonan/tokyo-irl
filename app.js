@@ -1198,7 +1198,7 @@
       if (a < 0 || z < 0 || z <= a) continue;
       const path = pts.slice(a, z + 1).map(p => ({ lat: p.lat, lng: p.lng }));
       const leg = legOf(stops[k].pt, stops[k + 1].pt);
-      legs.push({ path, leg, dur: Math.min(3200, Math.max(1800, 800 + (leg ? leg.m : 600) / 8)) });
+      legs.push({ path, leg, dur: Math.min(3400, Math.max(1800, 800 + (leg ? leg.m : 600) / 6)) });
     }
     return { stops, legs };
   }
