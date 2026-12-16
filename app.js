@@ -9,16 +9,15 @@
   const TOKYO_PLACES = window.PLACES || [];
   const KR_PLACES = window.KR_PLACES || [];
   const KR_META = window.KR_META || { cats: [], regions: [] };
-  const ED_KEY = 'tokyo-irl.edition.v1';
-
+  // 주소에 ?edition=kr이 없으면 늘 도쿄로 연다. 도시를 바꾸면 주소만 고쳐 두어 새로고침은 그 도시를 유지한다.
   function editionFromLocation() {
     try {
       const q = new URLSearchParams(location.search);
       const e = (q.get('edition') || q.get('region') || '').toLowerCase();
       if (e === 'kr' || e === 'seoul') return 'kr';
       if (e === 'jp' || e === 'tokyo') return 'jp';
-      return localStorage.getItem(ED_KEY) === 'kr' ? 'kr' : 'jp';
-    } catch (e) { return 'jp'; }
+    } catch (e) { }
+    return 'jp';
   }
   let edition = editionFromLocation();
 
@@ -131,7 +130,12 @@
 
   function applyEdition(key) {
     edition = key === 'kr' ? 'kr' : 'jp';
-    try { localStorage.setItem(ED_KEY, edition); } catch (e) { }
+    try {
+      const u = new URL(location.href);
+      u.searchParams.delete('region');
+      if (edition === 'kr') u.searchParams.set('edition', 'kr'); else u.searchParams.delete('edition');
+      if (u.href !== location.href) history.replaceState(history.state, '', u);
+    } catch (e) { }
     if (edition === 'kr') {
       P = KR_PLACES;
       CATS = KR_CATS;
@@ -1433,7 +1437,8 @@
     $('#pick').hidden = false;
     document.body.style.overflow = 'hidden';
     renderPicker();
-    setTimeout(() => $('#pickQ').focus(), 60);
+    // 마우스로 쓸 때만 검색창에 바로 커서를 둔다. 휴대폰에서는 키보드가 목록을 가리고, 사파리가 화면을 확대한다.
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) setTimeout(() => $('#pickQ').focus(), 60);
   }
   function openAreaPicker() {
     pick = { mode: 'area', bidx: -1, area: 'all', q: '' };
@@ -1896,11 +1901,6 @@
       if (like) { e.stopPropagation(); toggleLike(like.dataset.like); return; }
       openSheet(byId[card.dataset.id]);
     });
-    // ?edition=kr 같은 주소로 들어오면 그 도시로 바로
-    const q = new URLSearchParams(location.search);
-    const want = (q.get('edition') || q.get('region') || '').toLowerCase();
-    if ((want === 'kr' || want === 'seoul') && edition !== 'kr') switchEdition('kr');
-    if ((want === 'jp' || want === 'tokyo') && edition !== 'jp') switchEdition('jp');
     // 첫 화면 사진·글꼴을 먼저 받고 나서
     if (document.readyState === 'complete') preloadGlyphs();
     else window.addEventListener('load', preloadGlyphs, { once: true });

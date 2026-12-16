@@ -619,8 +619,10 @@ body.sorting{cursor:grabbing}
 .pick-card{
   width:min(560px,100%);max-height:86dvh;background:var(--cream);border-radius:var(--r-xl) var(--r-xl) 0 0;
   box-shadow:var(--sh-2);display:flex;flex-direction:column;overflow:hidden;
-  animation:up .26s cubic-bezier(.16,.9,.24,1);padding-bottom:env(safe-area-inset-bottom);
+  animation:pickup .26s cubic-bezier(.16,.9,.24,1);padding-bottom:env(safe-area-inset-bottom);
 }
+/* 시트의 up은 left:50% 기준(translate -50%)이라 가운데 정렬된 이 카드에 쓰면 반 칸 밀렸다 튄다 */
+@keyframes pickup{from{transform:translateY(12%);opacity:.4}to{transform:none;opacity:1}}
 @media (min-width:900px){
   .pick{align-items:center}
   .pick-card{border-radius:var(--r-xl);max-height:78dvh;padding-bottom:0}
@@ -641,6 +643,8 @@ body.sorting{cursor:grabbing}
   flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:13.5px;font-weight:600;
   color:var(--ink);letter-spacing:inherit;
 }
+/* 아이폰 사파리는 16px보다 작은 입력칸을 누르면 화면을 확대한 채로 둔다 */
+@media (hover:none),(pointer:coarse){.pick-search input{font-size:16px}}
 .pick-chips{display:flex;gap:6px;padding:10px 16px 6px;overflow-x:auto;scrollbar-width:none}
 .pick-chips::-webkit-scrollbar{display:none}
 .pchip{flex:none;height:30px;padding:0 11px;border-radius:999px;font-size:12px;font-weight:650;
