@@ -103,6 +103,10 @@
   /* 날짜는 data.js의 TRIP_DAYS가 정한다 — 한 줄 더 넣으면 캘린더와 일정 화면이 함께 늘어난다 */
   const TRIP_DAYS = (window.TRIP_DAYS || [{ d: 27, dow: '일' }]).slice().sort((a, b) => a.d - b.d);
   const TRIP_PLAN = window.TRIP_PLAN || {};
+  /* 실제 역 좌표·노선 색·블록 간 이동 세그먼트 (data.js) */
+  const TRIP_STATIONS = window.TRIP_STATIONS || {};
+  const TRIP_LINES = window.TRIP_LINES || {};
+  const TRIP_TRANSIT = window.TRIP_TRANSIT || {};
   const DAY_CFG = Object.fromEntries(TRIP_DAYS.map(d => [d.d, d]));
   const DAYS = TRIP_DAYS.map(d => d.d);
   const DOW = Object.fromEntries(TRIP_DAYS.map(d => [d.d, d.dow]));
@@ -740,6 +744,9 @@
         clickableIcons: false, // 구글 장소 아이콘이 탭을 가로채지 않게
       });
       window.__map = map;
+      // 축소 상태(줌 14 미만)에서는 역 배지의 이름을 점만 남겨 지도가 지저분해지지 않게
+      const syncFar = () => { const el = $('#map'); if (el) el.classList.toggle('zoom-far', map.getZoom() < 14); };
+      map.addListener('zoom_changed', syncFar); syncFar();
       // 핀은 화면 둘레만 그리므로, 확대·축소했거나 그려 둔 범위 밖으로 옮겨 갔을 때 다시 맞춘다
       map.addListener('idle', () => { if (!planMode() && (map.getZoom() !== lastZoom || !viewInside(pinRect))) drawMarkers(); });
     });
@@ -1066,7 +1073,7 @@
   /* ============================================================
      날짜별 일정 플래너
      ============================================================ */
-  const PLAN_KEY = 'tokyo-irl.plan.v6';
+  const PLAN_KEY = 'tokyo-irl.plan.v7';
   let planStore = (() => { try { return JSON.parse(localStorage.getItem(PLAN_KEY) || '{}') || {}; } catch (e) { return {}; } })();
   function savePlanStore() { try { localStorage.setItem(PLAN_KEY, JSON.stringify(planStore)); } catch (e) { } }
 
@@ -1525,11 +1532,226 @@
   }
 
   /* ---------- 지도: 번호 마커 + 루트 선 ---------- */
+  const WALK_COLOR = '#0F766E';     // 도보: 청록 점선
+  const CAR_COLOR = '#1E293B';      // 차량: 다크 네이비 실선
+  const WITHIN_COLOR = '#F4633A';   // 블록 안 장소 이동(기존 오렌지)
   let routeLines = [];
   let fitPending = false;   // 날짜를 바꿨을 때만 루트에 딱 맞춘다 (핀 클릭·드래그로는 줌을 건드리지 않는다)
   function clearRoute() {
     routeLines.forEach(l => l.setMap(null));
     routeLines = [];
+    const lg = $('#routeLegend');
+    if (lg) { lg.hidden = true; lg.innerHTML = ''; }
+  }
+
+  function stationPt(name) {
+    const s = TRIP_STATIONS[name];
+    return s ? { lat: s[0], lng: s[1] } : null;
+  }
+
+  function findTransitLeg(day, blocks, i) {
+    const list = TRIP_TRANSIT[day] || [];
+    const a = blocks[i], b = blocks[i + 1];
+    if (!a || !b) return null;
+    return list.find(x => x.from === a.name && x.to === b.name) || null;
+  }
+
+  // 블록 A → 블록 B 구간의 세그먼트를 실제 좌표 경로로 풀어 놓는다.
+  function resolveLeg(def, startPt, endPt) {
+    const out = [];
+    let cur = startPt, curName = def.from;
+    (def.segments || []).forEach(seg => {
+      if (seg.kind === 'transit') {
+        const line = TRIP_LINES[seg.line];
+        if (!line) return;
+        const names = line.stations || [];
+        const ia = names.indexOf(seg.from), ib = names.indexOf(seg.to);
+        if (ia < 0 || ib < 0) return;
+        const seq = ia <= ib ? names.slice(ia, ib + 1) : names.slice(ib, ia + 1).reverse();
+        const path = seq.map(n => { const p = stationPt(n); return p ? Object.assign({ name: n }, p) : null; }).filter(Boolean);
+        if (path.length < 2) return;
+        const short = line.short || line.name;
+        out.push({
+          kind: 'transit', line: seg.line, color: line.color, dash: false, path,
+          fromName: seg.from, toName: seg.to, icon: '🚇', min: seg.min || 0,
+          bannerText: `🚇 ${short}${seg.min ? ' · ' + seg.min + '분' : ''}`,
+          tag: `${short}${seg.min ? ' · ' + seg.min + '분' : ''}`,
+        });
+        cur = path[path.length - 1]; curName = seg.to;
+      } else if (seg.kind === 'walk') {
+        let end = null;
+        if (typeof seg.to === 'string') end = stationPt(seg.to);
+        else if (Array.isArray(seg.to)) end = { lat: seg.to[0], lng: seg.to[1] };
+        else end = endPt;
+        if (!end) return;
+        const d = distM(cur, end) || 0;
+        if (d < 3) { cur = end; curName = typeof seg.to === 'string' ? seg.to : (seg.toName || def.to); return; }
+        const toName = seg.toName || (typeof seg.to === 'string' ? seg.to : def.to);
+        const min = seg.min || Math.max(1, Math.round(d / 80));
+        out.push({
+          kind: 'walk', color: WALK_COLOR, dash: true, path: [cur, end],
+          fromName: curName || def.from, toName, icon: '🚶', min,
+          bannerText: `🚶 ${seg.label || '도보'}${seg.min ? ' · ' + seg.min + '분' : ''}`,
+          tag: `${seg.label || '도보'} · ${min}분`,
+        });
+        cur = end; curName = toName;
+      } else if (seg.kind === 'car') {
+        const path = (seg.pts || []).map(p => ({ lat: p[0], lng: p[1] }));
+        if (path.length < 2) return;
+        const lab = seg.label || '차량';
+        out.push({
+          kind: 'car', color: CAR_COLOR, dash: false, path,
+          fromName: def.from, toName: def.to, icon: '🚐', min: seg.min || 0,
+          bannerText: `🚐 ${lab}${seg.min ? ' · ' + seg.min + '분' : ''}`,
+          tag: `${lab}${seg.min ? ' · ' + seg.min + '분' : ''}`,
+        });
+        cur = path[path.length - 1]; curName = def.to;
+      }
+    });
+    // 마지막 세그먼트가 도착 블록에 닿지 않았으면 도보로 이어 준다
+    const lastPath = out.length ? out[out.length - 1].path : [startPt];
+    const last = lastPath[lastPath.length - 1];
+    if (endPt && (distM(last, endPt) || 0) > 5) {
+      const d = distM(last, endPt);
+      const min = Math.max(1, Math.round(d / 80));
+      out.push({
+        kind: 'walk', color: WALK_COLOR, dash: true, path: [last, endPt],
+        fromName: curName || def.to, toName: def.to, icon: '🚶', min,
+        bannerText: `🚶 도보 · ${min}분`, tag: `도보 · ${min}분`,
+      });
+    }
+    return out;
+  }
+
+  // 그 날의 루트 전체: 블록 안 장소 이동 + 블록 간 실제 노선/도보/차량 세그먼트.
+  function buildRouteModel(day) {
+    const blocks = planBlocks(day);
+    const items = [];
+    const stations = new Map();
+    const usedLines = [], seenLine = new Set();
+    const blockPts = blocks.map(blockPoint);
+    const lastPts = [];
+    blocks.forEach((b, i) => {
+      const bp = blockPts[i];
+      if (!bp) { lastPts[i] = null; return; }
+      let cur = { lat: bp.lat, lng: bp.lng }, curName = b.name;
+      (b.places || []).forEach(id => {
+        const p = byId[id]; if (!p) return;
+        const pt = { lat: p.lat, lng: p.lng };
+        const d = distM(cur, pt) || 0;
+        if (d > 1) {
+          const min = Math.max(1, Math.round(d / 80));
+          items.push({
+            kind: 'within', blockIdx: i, color: WITHIN_COLOR, dash: false,
+            path: [cur, pt], fromName: curName, toName: p.name, icon: '🚶', min,
+            bannerText: `🚶 ${b.name} 안 도보 · ${min}분`, tag: `도보 · ${min}분`,
+          });
+        }
+        cur = pt; curName = p.name;
+      });
+      lastPts[i] = cur;
+    });
+    for (let i = 0; i < blocks.length - 1; i++) {
+      const a = blockPts[i], b = blockPts[i + 1];
+      if (!a || !b) continue;
+      const start = lastPts[i] || a;
+      const def = findTransitLeg(day, blocks, i);
+      const segs = def ? resolveLeg(def, start, b) : null;
+      if (!segs || !segs.length) {
+        const leg = legOf(a, b);
+        const min = leg ? leg.train : 10;
+        items.push({
+          kind: 'fallback', color: WITHIN_COLOR, dash: false, path: [start, b],
+          fromName: blocks[i].name, toName: blocks[i + 1].name, icon: '🚇', min, stopIdx: i + 1,
+          bannerText: `🚇 ${leg && leg.mode === 'walk' ? '도보' : '이동'} 약 ${min}분`,
+          tag: `이동 · ${min}분`,
+        });
+        continue;
+      }
+      segs.forEach((s, si) => {
+        s.stopIdx = si === segs.length - 1 ? i + 1 : i;
+        items.push(s);
+        if (s.kind !== 'transit') return;
+        const line = TRIP_LINES[s.line];
+        if (line && !seenLine.has(s.line)) { seenLine.add(s.line); usedLines.push(line); }
+        [s.fromName, s.toName].forEach(nm => {
+          const sp = stationPt(nm); if (!sp) return;
+          let st = stations.get(nm);
+          if (!st) { st = { name: nm, lat: sp.lat, lng: sp.lng, lines: new Set(), color: s.color }; stations.set(nm, st); }
+          if (line) st.lines.add(line.short || line.name);
+          if (s.color) st.color = s.color;
+        });
+      });
+    }
+    items.forEach(it => {
+      if (it.stopIdx == null) it.stopIdx = it.blockIdx != null ? it.blockIdx : 0;
+    });
+    return { blocks, items, stations, usedLines, blockPts };
+  }
+
+  function addRouteSegment(path, opt) {
+    const isWithin = opt.kind === 'within';
+    const casingW = isWithin ? 5 : (opt.dash ? 6 : 9);
+    const casingOp = isWithin ? .45 : .92;
+    const casing = new google.maps.Polyline({
+      path, map, strokeColor: '#ffffff', strokeWeight: casingW,
+      strokeOpacity: casingOp, zIndex: 2, clickable: false,
+    });
+    casing.__base = { dash: false, opacity: casingOp };
+    routeLines.push(casing);
+    const mo = { path, map, zIndex: 3, clickable: false };
+    if (opt.dash) {
+      mo.strokeOpacity = 0;
+      mo.strokeWeight = 4;
+      mo.icons = [{
+        icon: { path: 'M 0,-1 0,1', strokeColor: opt.color, strokeOpacity: 1, scale: 3 },
+        offset: '0', repeat: '10px',
+      }];
+      const main = new google.maps.Polyline(mo);
+      main.__base = { dash: true, opacity: 1 };
+      routeLines.push(main);
+    } else {
+      mo.strokeColor = opt.color;
+      mo.strokeOpacity = opt.opacity == null ? .95 : opt.opacity;
+      mo.strokeWeight = opt.weight || (isWithin ? 3.5 : 5);
+      if (opt.kind === 'fallback') {
+        mo.icons = [{
+          icon: { path: google.maps.SymbolPath.FORWARD_CLOSED_ARROW, scale: 2.2, fillColor: '#ffffff', fillOpacity: 1, strokeColor: opt.color, strokeWeight: 1.2 },
+          offset: '50%', repeat: '110px',
+        }];
+      }
+      const main = new google.maps.Polyline(mo);
+      main.__base = { dash: false, opacity: mo.strokeOpacity };
+      routeLines.push(main);
+    }
+  }
+
+  function dimRoute(on) {
+    const k = on ? 0.26 : 1;
+    routeLines.forEach(p => {
+      const b = p.__base; if (!b) return;
+      if (b.dash) {
+        const ic = (p.get('icons') || []).map(i => ({ ...i, icon: { ...i.icon, strokeOpacity: Math.max(0.2, k) } }));
+        p.setOptions({ icons: ic });
+      } else {
+        p.setOptions({ strokeOpacity: b.opacity * k });
+      }
+    });
+  }
+
+  function renderRouteLegend(model) {
+    const el = $('#routeLegend');
+    if (!el) return;
+    const chips = [];
+    model.usedLines.forEach(l => {
+      chips.push(`<span class="rl-chip"><i class="rl-line" style="--c:${l.color}"></i>${esc(l.short || l.name)}</span>`);
+    });
+    const hasWalk = model.items.some(it => it.kind === 'walk');
+    const hasCar = model.items.some(it => it.kind === 'car');
+    if (hasWalk) chips.push(`<span class="rl-chip"><i class="rl-line dash" style="--c:${WALK_COLOR}"></i>도보</span>`);
+    if (hasCar) chips.push(`<span class="rl-chip"><i class="rl-line" style="--c:${CAR_COLOR}"></i>차량</span>`);
+    el.innerHTML = chips.join('');
+    el.hidden = !chips.length;
   }
 
   function drawPlanRoute(fit) {
@@ -1539,19 +1761,25 @@
     markers = [];
     syncMapCats();
     if (!HtmlMarker || !map) return;
-    const blocks = planBlocks(state.day);
+    const model = buildRouteModel(state.day);
+    const blocks = model.blocks;
     const pts = routePoints(blocks);
     if (!pts.length) return;
 
-    const path = pts.map(p => ({ lat: p.lat, lng: p.lng }));
-    routeLines.push(new google.maps.Polyline({ path, map, strokeColor: '#ffffff', strokeWeight: 9, strokeOpacity: .95, zIndex: 2, clickable: false }));
-    routeLines.push(new google.maps.Polyline({
-      path, map, strokeColor: '#F4633A', strokeWeight: 5, strokeOpacity: .95, zIndex: 3, clickable: false,
-      icons: [{
-        icon: { path: google.maps.SymbolPath.FORWARD_CLOSED_ARROW, scale: 2.2, fillColor: '#ffffff', fillOpacity: 1, strokeColor: '#F4633A', strokeWeight: 1.2 },
-        offset: '50%', repeat: '110px',
-      }],
-    }));
+    // 블록 안 장소 이동(기존처럼 부드럽게) + 블록 간 실제 노선 실선 / 도보 점선 / 차량 실선
+    model.items.forEach(it => {
+      if (!it.path || it.path.length < 2) return;
+      addRouteSegment(it.path, it);
+    });
+
+    // 역 배지: 노선 승하차·환승역만 작게 (번호 마커와 겹치지 않게 작고 깔끔하게)
+    model.stations.forEach(st => {
+      const title = `${st.name} · ${[...st.lines].join(' / ')}`;
+      addMarker(st.lat, st.lng,
+        `<div class="stn-badge" style="--c:${st.color || '#111'}"><i></i><b>${esc(st.name)}</b></div>`,
+        () => toast(`${st.name}${st.lines.size ? ' · ' + [...st.lines].join(' / ') : ''}`),
+        title, 5, 0, -13);
+    });
 
     // 같은 자리에 두 번 서는 날(예: 아사쿠사 → … → 아사쿠사 복귀)은 번호를 살짝 비켜 그린다
     const dup = new Map();
@@ -1561,7 +1789,6 @@
       const key = pt.lat.toFixed(5) + ',' + pt.lng.toFixed(5);
       const n = dup.get(key) || 0;
       dup.set(key, n + 1);
-      // 같은 자리에 담아 둔 장소가 있으면 번호가 그 핀을 덮어 눌리지 않는다 — 번호를 살짝 비켜 그린다
       const near = (b.places || []).some(id => {
         const p = byId[id]; const d = p ? distM(pt, p) : null;
         return d != null && d < 45;
@@ -1579,7 +1806,11 @@
         () => { activeId = p.id; openSheet(p); drawPlanRoute(false); }, p.name, 4);
     }));
 
-    if (fit) fitRoute(pts);
+    renderRouteLegend(model);
+    if (fit) {
+      const all = pts.concat([...model.stations.values()].map(s => ({ lat: s.lat, lng: s.lng })));
+      fitRoute(all);
+    }
   }
 
   function fitRoute(pts) {
@@ -1598,7 +1829,7 @@
   }
 
   /* ---------- 루트 재생 ---------- */
-  const PLAY = { on: false, busy: false, done: false, seg: 0, p: 0, raf: 0, last: 0, lastPan: 0, marker: null, line: null, base: null, stops: [], legs: [] };
+  const PLAY = { on: false, busy: false, done: false, seg: 0, p: 0, raf: 0, last: 0, holdUntil: 0, marker: null, doneLines: [], steps: [], blocks: [], zoom: 14 };
 
   function pointAlong(path, t) {
     if (!path || !path.length) return { lat: 0, lng: 0 };
@@ -1621,35 +1852,87 @@
     return path[path.length - 1];
   }
 
-  function buildLegs() {
-    const blocks = planBlocks(state.day);
-    const pts = routePoints(blocks);
-    const stops = [];
-    blocks.forEach((b, i) => { const pt = blockPoint(b); if (pt) stops.push({ b, i, pt }); });
-    const legs = [];
-    for (let k = 0; k < stops.length - 1; k++) {
-      const a = pts.findIndex(p => p.stop === stops[k].i);
-      const z = pts.findIndex(p => p.stop === stops[k + 1].i);
-      if (a < 0 || z < 0 || z <= a) continue;
-      const path = pts.slice(a, z + 1).map(p => ({ lat: p.lat, lng: p.lng }));
-      const leg = legOf(stops[k].pt, stops[k + 1].pt);
-      legs.push({ path, leg, dur: Math.min(1500, Math.max(850, 400 + (leg ? leg.m : 600) / 14)) });
+  // 경로 위 t(0~1, 거리 비율) 지점까지의 앞부분 폴리라인 좌표
+  function partialPath(path, t) {
+    if (!path || path.length < 2) return path || [];
+    if (t >= 1) return path;
+    const segs = [];
+    let total = 0;
+    for (let i = 1; i < path.length; i++) { const d = distM(path[i - 1], path[i]) || 0; segs.push(d); total += d; }
+    if (!total) return [path[0]];
+    let target = total * t;
+    const out = [path[0]];
+    for (let i = 1; i < path.length; i++) {
+      const d = segs[i - 1];
+      if (target >= d) { out.push(path[i]); target -= d; }
+      else {
+        const r = d ? target / d : 0;
+        out.push({
+          lat: path[i - 1].lat + (path[i].lat - path[i - 1].lat) * r,
+          lng: path[i - 1].lng + (path[i].lng - path[i - 1].lng) * r,
+        });
+        break;
+      }
     }
-    return { stops, legs };
+    return out;
+  }
+
+  function pathLength(path) {
+    let m = 0;
+    for (let i = 1; i < (path || []).length; i++) m += distM(path[i - 1], path[i]) || 0;
+    return m;
+  }
+
+  function buildPlaySteps() {
+    const model = buildRouteModel(state.day);
+    const steps = [];
+    model.items.forEach(it => {
+      if (!it.path || it.path.length < 2) return;
+      const m = pathLength(it.path);
+      steps.push({ ...it, dur: Math.min(1500, Math.max(650, 350 + m / 18)), _line: null });
+    });
+    return { blocks: model.blocks, steps };
+  }
+
+  function playLineOpts(st) {
+    const o = { map, zIndex: 6, clickable: false };
+    if (st.kind === 'walk') {
+      o.strokeOpacity = 0;
+      o.strokeWeight = 5;
+      o.icons = [{
+        icon: { path: 'M 0,-1 0,1', strokeColor: st.color || WALK_COLOR, strokeOpacity: 1, scale: 3.4 },
+        offset: '0', repeat: '10px',
+      }];
+    } else {
+      o.strokeColor = st.color || WITHIN_COLOR;
+      o.strokeOpacity = 1;
+      o.strokeWeight = st.kind === 'within' ? 4 : 6;
+    }
+    return o;
   }
 
   function ensurePlayLayer() {
-    if (!PLAY.line) {
-      PLAY.line = new google.maps.Polyline({ map, strokeColor: '#111111', strokeWeight: 6, strokeOpacity: 1, zIndex: 6, clickable: false });
-    }
     if (!PLAY.marker) {
       PLAY.marker = new HtmlMarker(new google.maps.LatLng(0, 0),
-        `<div class="rmark play"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20l7-16 9 4-4 9-12 3z"/></svg></div>`,
+        `<div class="rmark play"><span class="play-emoji">🚶</span><small class="play-tag"></small></div>`,
         () => { }, '이동 중', 30);
       PLAY.marker.setMap(map);
     }
-    PLAY.line.setMap(map);
     PLAY.marker.setMap(map);
+  }
+
+  function setPlayMarker(st) {
+    if (!PLAY.marker) return;
+    const el = PLAY.marker.el;
+    if (!el) return;
+    const em = el.querySelector('.play-emoji'); if (em) em.textContent = st.icon || '🚶';
+    const tg = el.querySelector('.play-tag'); if (tg) tg.textContent = st.tag || '';
+    el.title = `${st.fromName || ''} → ${st.toName || ''} · ${st.bannerText || ''}`;
+  }
+
+  function clearPlayLines() {
+    PLAY.doneLines.forEach(l => l.setMap(null));
+    PLAY.doneLines = [];
   }
 
   function playStart() {
@@ -1657,26 +1940,28 @@
     PLAY.busy = true;
     initMap().then(() => {
       if (window.innerWidth < 900 && state.view !== 'map') setView('map');
-      const { stops, legs } = buildLegs();
-      if (stops.length < 2 || !legs.length) {
+      const { blocks, steps } = buildPlaySteps();
+      if (blocks.length < 2 || !steps.length) {
         toast('이 날은 아직 이을 일정이 없어요 — 지역을 2곳 이상 담아 주세요');
         return;
       }
-      PLAY.stops = stops; PLAY.legs = legs;
-      PLAY.seg = 0; PLAY.p = 0; PLAY.done = false;
-      PLAY.base = [legs[0].path[0]];
-      drawPlanRoute(false);            // 여기서 fitRoute가 돌면 시작 카메라가 덮어쓰인다
+      clearPlayLines();
+      PLAY.blocks = blocks; PLAY.steps = steps;
+      PLAY.seg = 0; PLAY.p = 0; PLAY.done = false; PLAY.holdUntil = 0;
+      drawPlanRoute(false);            // 여기서 fitRoute가 돌면 시작 카메라가 덮어쓴다
+      dimRoute(true);                  // 전체 루트는 흐리게, 지나온 구간이 노선 색·도보 점선으로 차오른다
       ensurePlayLayer();
-      PLAY.line.setPath(PLAY.base);
+      const first = steps[0].path[0];
+      const sp = blocks.map(blockPoint).find(Boolean) || first;
       // 줌은 재생 내내 고정 — 스톱마다 바뀌면 화면이 튄다
-      PLAY.zoom = pickPlayZoom(legs);
+      PLAY.zoom = pickPlayZoom(steps);
       map.setZoom(PLAY.zoom);
-      map.setCenter(stops[0].pt);
-      PLAY.marker.setPos(new google.maps.LatLng(stops[0].pt.lat, stops[0].pt.lng));
-      PLAY.on = true; PLAY.last = 0; PLAY.lastPan = 0;
+      map.setCenter(sp);
+      PLAY.marker.setPos(new google.maps.LatLng(first.lat, first.lng));
+      PLAY.on = true; PLAY.last = 0;
       $('#routeHud').hidden = false;
-      markStop(0);
       updateBanner(0);
+      markStop(steps[0].stopIdx || 0);
       syncPlayButtons();
       cancelAnimationFrame(PLAY.raf);
       PLAY.raf = requestAnimationFrame(tick);
@@ -1684,8 +1969,8 @@
   }
 
   // 구간 거리에 맞춘 고정 줌 (재생 중에는 바뀌지 않는다)
-  function pickPlayZoom(legs) {
-    const maxM = legs.reduce((m, l) => Math.max(m, l.leg ? l.leg.m : 0), 0);
+  function pickPlayZoom(steps) {
+    const maxM = steps.reduce((m, s) => Math.max(m, distM(s.path[0], s.path[s.path.length - 1]) || 0), 0);
     if (maxM > 12000) return 12;
     if (maxM > 6000) return 13;
     return 14;
@@ -1700,27 +1985,30 @@
     // 스톱에 닿은 뒤 잠깐 쉬어 카메라가 가라앉을 시간을 준다
     if (PLAY.holdUntil && ts < PLAY.holdUntil) { PLAY.raf = requestAnimationFrame(tick); return; }
 
-    const lg = PLAY.legs[PLAY.seg];
-    if (!lg) return finishPlay();
-    if (!lg.started) { lg.started = true; markStop(PLAY.seg); updateBanner(PLAY.seg); }
+    const st = PLAY.steps[PLAY.seg];
+    if (!st) return finishPlay();
+    if (!st._line) {
+      st._line = new google.maps.Polyline({ ...playLineOpts(st), path: [st.path[0]] });
+      PLAY.doneLines.push(st._line);
+      setPlayMarker(st);
+      updateBanner(PLAY.seg);
+      markStop(st.stopIdx || 0);
+    }
 
-    PLAY.p = Math.min(1, PLAY.p + dt / lg.dur);
-    const cur = pointAlong(lg.path, PLAY.p);
-    PLAY.line.setPath(PLAY.base.concat([cur]));
+    PLAY.p = Math.min(1, PLAY.p + dt / st.dur);
+    const cur = pointAlong(st.path, PLAY.p);
+    st._line.setPath(partialPath(st.path, PLAY.p));
     PLAY.marker.setPos(new google.maps.LatLng(cur.lat, cur.lng));
     followCamera(cur, dt);
 
     if (PLAY.p >= 1) {
-      PLAY.base = PLAY.base.concat(lg.path.slice(1));
-      PLAY.line.setPath(PLAY.base);
-      const end = lg.path[lg.path.length - 1];
+      st._line.setPath(st.path);
+      const end = st.path[st.path.length - 1];
       PLAY.marker.setPos(new google.maps.LatLng(end.lat, end.lng));
       PLAY.seg++;
       PLAY.p = 0;
-      if (PLAY.seg >= PLAY.legs.length) return finishPlay();
-      PLAY.holdUntil = ts + 160;
-      markStop(PLAY.seg);
-      updateBanner(PLAY.seg);
+      if (PLAY.seg >= PLAY.steps.length) return finishPlay();
+      PLAY.holdUntil = ts + 120;
       PLAY.raf = requestAnimationFrame(tick);
       return;
     }
@@ -1749,22 +2037,20 @@
   }
 
   function updateBanner(k) {
-    const lg = PLAY.legs[k], a = PLAY.stops[k].b, b = PLAY.stops[k + 1].b;
-    if (!lg || !a || !b) return;
+    const st = PLAY.steps[k];
+    if (!st) return;
     const banner = $('#routeBanner');
-    const w = lg.leg && lg.leg.mode === 'walk';
-    banner.innerHTML = `<b>${k + 1} ${esc(a.name)}</b><i>→</i><b>${k + 2} ${esc(b.name)}</b>` +
-      `<span>${lg.leg ? `${w ? '🚶 도보' : '🚇 전철'} 약 ${w ? lg.leg.walk : lg.leg.train}분 · ${kmText(lg.leg.m)}` : '이동 정보 없음'}</span>`;
+    banner.innerHTML = `<b>${esc(st.fromName || '')}</b><i>→</i><b>${esc(st.toName || '')}</b>` +
+      `<span>${esc(st.bannerText || '')}</span>`;
     banner.classList.add('on');
   }
 
-  function markStop(si) {
-    const prev = PLAY.stops[si - 1], cur = PLAY.stops[si];
+  function markStop(bi) {
     document.querySelectorAll('.pblock.on, .pblock.was').forEach(n => n.classList.remove('on', 'was'));
-    if (prev) document.querySelector(`.pblock[data-bidx="${prev.i}"]`)?.classList.add('was');
-    const c = cur && document.querySelector(`.pblock[data-bidx="${cur.i}"]`);
+    const c = document.querySelector(`.pblock[data-bidx="${bi}"]`);
     if (c) {
       c.classList.add('on');
+      document.querySelectorAll('.pblock').forEach(n => { if (n !== c && +n.dataset.bidx < bi) n.classList.add('was'); });
       // 목록이 보일 때만, 화면 밖으로 나갔을 때만 조용히 따라간다
       const box = c.getBoundingClientRect();
       if (box.top < 80 || box.bottom > window.innerHeight - 150) c.scrollIntoView({ block: 'center', behavior: 'auto' });
@@ -1775,7 +2061,7 @@
     PLAY.on = false; PLAY.done = true;
     cancelAnimationFrame(PLAY.raf);
     const banner = $('#routeBanner');
-    banner.innerHTML = `<b>도착</b><span>지역 ${PLAY.stops.length}곳 · 루트 재생 끝</span>`;
+    banner.innerHTML = `<b>도착</b><span>지역 ${PLAY.blocks.length}곳 · 루트 재생 끝</span>`;
     banner.classList.add('on');
     syncPlayButtons();
   }
@@ -1787,11 +2073,12 @@
   }
 
   function stopPlayback(clear) {
-    PLAY.on = false; PLAY.done = false; PLAY.seg = 0; PLAY.p = 0; PLAY.base = null; PLAY.stops = []; PLAY.legs = []; PLAY.holdUntil = 0;
+    PLAY.on = false; PLAY.done = false; PLAY.seg = 0; PLAY.p = 0; PLAY.steps = []; PLAY.blocks = []; PLAY.holdUntil = 0;
     cancelAnimationFrame(PLAY.raf);
     if (clear !== false) {
-      if (PLAY.line) { PLAY.line.setMap(null); PLAY.line = null; }
+      clearPlayLines();
       if (PLAY.marker) { PLAY.marker.setMap(null); PLAY.marker = null; }
+      dimRoute(false);
       const b = $('#routeBanner');
       if (b) { b.classList.remove('on'); b.innerHTML = ''; }
     }
@@ -1803,7 +2090,7 @@
     if (PLAY.on) return pausePlay();
     if (PLAY.busy) return;
     if (PLAY.done) { stopPlayback(true); return playStart(); }
-    if (PLAY.stops.length > 1 && PLAY.seg < PLAY.legs.length) {
+    if (PLAY.steps.length > 0 && PLAY.seg < PLAY.steps.length) {
       PLAY.on = true; PLAY.last = 0;
       $('#routeHud').hidden = false;
       syncPlayButtons();
@@ -1814,7 +2101,7 @@
   }
 
   function syncPlayButtons() {
-    const mid = !PLAY.on && !PLAY.done && PLAY.legs.length > 0 && (PLAY.seg > 0 || PLAY.p > 0);
+    const mid = !PLAY.on && !PLAY.done && PLAY.steps.length > 0 && (PLAY.seg > 0 || PLAY.p > 0);
     const label = PLAY.on ? '⏸ 일시정지' : PLAY.done ? '▶ 다시 재생' : mid ? '▶ 이어서' : '▶ 루트 재생';
     ['planPlay', 'mapPlay'].forEach(id => { const b = document.getElementById(id); if (b) b.textContent = label; });
     // 재생이 한 번이라도 시작했으면 처음부터 다시 돌릴 수 있게 둔다

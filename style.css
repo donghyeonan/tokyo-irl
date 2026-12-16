@@ -759,3 +759,39 @@ body[data-edition="kr"] .listhint{color:var(--ink-3)}
   .edbtn{padding:0 10px;font-size:12px}
   .edsw{padding:3px}
 }
+
+/* ---------- 일정 루트: 역 배지 · 노선 범례 · 재생 마커 ---------- */
+.stn-badge{
+  position:relative;display:flex;align-items:center;gap:3px;height:16px;padding:0 5px 0 4px;border-radius:999px;
+  background:rgba(255,255,255,.95);color:#111;font-size:9.5px;font-weight:750;letter-spacing:-.01em;white-space:nowrap;
+  box-shadow:0 1px 4px rgba(0,0,0,.24), inset 0 0 0 1.5px var(--c,#111);
+}
+.stn-badge i{width:6px;height:6px;border-radius:50%;background:var(--c,#111);flex:none}
+.stn-badge b{font-weight:750}
+.gm-marker:hover .stn-badge{transform:scale(1.08)}
+#map.zoom-far .stn-badge b{display:none}
+#map.zoom-far .stn-badge{padding:2px 3px}
+
+.route-legend{
+  position:absolute;z-index:510;left:10px;top:calc(58px + env(safe-area-inset-top));
+  display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;max-width:calc(100% - 20px);
+  padding:5px 9px;border-radius:11px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);
+  box-shadow:var(--sh-1);pointer-events:none;
+}
+.route-legend[hidden]{display:none}
+.rl-chip{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:650;color:var(--ink);white-space:nowrap}
+.rl-line{width:15px;height:4px;border-radius:2px;background:var(--c);display:block;flex:none}
+.rl-line.dash{height:0;border-top:2px dotted var(--c);background:none}
+
+.rmark.play{position:relative;overflow:visible}
+.rmark.play .play-emoji{font-size:17px;line-height:1}
+.rmark.play .play-tag{
+  position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);
+  display:block;padding:2px 7px;border-radius:999px;background:#111;color:#fff;
+  font-size:10px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
+  box-shadow:0 2px 8px rgba(0,0,0,.28);pointer-events:none;
+}
+.rmark.play .play-tag:empty{display:none}
+@media (min-width:900px){
+  .route-legend{left:24px;top:auto;bottom:24px;max-width:min(420px,calc(100% - 48px))}
+}
