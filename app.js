@@ -784,7 +784,7 @@
   /* ============================================================
      날짜별 일정 플래너
      ============================================================ */
-  const PLAN_KEY = 'tokyo-irl.plan.v3';
+  const PLAN_KEY = 'tokyo-irl.plan.v4';
   let planStore = (() => { try { return JSON.parse(localStorage.getItem(PLAN_KEY) || '{}') || {}; } catch (e) { return {}; } })();
   function savePlanStore() { try { localStorage.setItem(PLAN_KEY, JSON.stringify(planStore)); } catch (e) { } }
 
