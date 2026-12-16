@@ -17,7 +17,7 @@
   const ed = q.get('edition') || 'jp';
   const f = document.getElementById('f');
   f.width = w; f.height = h;
-  f.src = `index.html?edition=${ed}&qaframe=1`;
+  f.src = `index.html?edition=${ed}&qaframe=1&cb=${Date.now()}`;
 </script>
 </body>
 </html>
