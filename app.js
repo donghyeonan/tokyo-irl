@@ -123,7 +123,8 @@
 
   function results() {
     let list = P.filter(matches);
-    if (state.tier === 'region') {
+    // 장소·지역 모드에서는 행사 → 볼거리·명소 → 사우나·숙소 → 음식 순으로 줄을 세운다
+    if (state.tier === 'region' || state.tier === 'place') {
       const dayRank = p => (state.day && p.cat === 'event' && (p.days || []).includes(state.day)) ? 0 : 1;
       list = list.slice().sort((a, b) => dayRank(a) - dayRank(b) || typeRank(a) - typeRank(b) || a.n - b.n);
     } else if (state.day) {
