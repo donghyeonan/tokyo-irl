@@ -211,15 +211,14 @@
     syncMapCats();
     if (map && !planMode()) {
       drawMarkers();
-      if (state.tier === 'all') resetView();
-      else if (fit) fitAll();
+      if (fit) fitAll();
     }
   }
   function setTier(k) {
     state.tier = k;
     state.cat = null;
     state.region = null;
-    afterFilterChange(k !== 'all');
+    afterFilterChange(true);
   }
   function setSub(k) {
     if (state.tier === 'region') state.region = k || null;
@@ -528,6 +527,7 @@
       fitPending = false;
       return drawPlanRoute(fit);
     }
+    const shouldFit = fitPending;
     fitPending = false;
     clearRoute();
     markers.forEach(m => m.setMap(null));
@@ -576,6 +576,7 @@
           () => openCluster(list), list.map(p => p.name).join(' · '), 2);
       }
     });
+      if (shouldFit) fitAll();
   }
 
   // 묶음을 누르면 그 핀들이 따로 누를 수 있을 만큼 당긴다. 단, 묶음 전체가 화면에 들어오는 데까지만.
