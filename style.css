@@ -150,10 +150,12 @@ img{display:block}
     border-radius:var(--r-lg);margin:0 4px 8px;padding:10px;box-shadow:0 1px 2px rgba(17,17,17,.04);
   }
 }
-.card:hover{background:#FCFAF6}
+/* 스크롤하는 동안(.scrolling)은 커서 밑을 지나가는 카드마다 hover가 바뀌지 않게 한다 */
+.list:not(.scrolling) .card:hover{background:#FCFAF6}
+.more{height:1px}
 .card-media{position:relative;width:100%;aspect-ratio:1;border-radius:var(--r-md);overflow:hidden;background:var(--cream-2)}
 .card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.card:hover .card-media img{transform:scale(1.04)}
+.list:not(.scrolling) .card:hover .card-media img{transform:scale(1.04)}
 .cat-dot{
   position:absolute;left:6px;bottom:6px;width:22px;height:22px;border-radius:50%;
   display:grid;place-items:center;font-size:11px;background:rgba(255,255,255,.94);
@@ -243,7 +245,7 @@ img{display:block}
 .maplegend::-webkit-scrollbar{display:none}
 .mcat{
   flex:none;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px 0 7px;border-radius:999px;
-  background:rgba(255,255,255,.94);backdrop-filter:blur(8px);box-shadow:var(--sh-1);
+  background:rgba(255,255,255,.96);box-shadow:var(--sh-1);
   font-size:12.5px;font-weight:650;color:var(--ink);white-space:nowrap;
 }
 .mcat[data-mcat="all"]{padding:0 13px}

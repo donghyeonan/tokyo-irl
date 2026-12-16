@@ -1,0 +1,40 @@
+# main에 올라오면 카드·지도 핀용 작은 사진(assets/thumbs)을 만들어 GitHub Pages에 올린다.
+# 썸네일은 사진에서 만들어지는 파일이라 저장소에 넣지 않는다. 새 사진을 넣고 push만 하면 된다.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Thumbnails
+        run: |
+          npm i --no-save --no-package-lock sharp@0.35
+          node tools/thumbs.mjs
+          rm -rf node_modules package.json package-lock.json
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -174,10 +174,22 @@
     document.body.classList.remove('liked-view');
   }
 
+  // 한글 글꼴(Pretendard)은 글자 묶음별 파일 92개로 나뉘어, 처음 보는 글자가 화면에 나올 때마다
+  // 그 파일을 받고 문서 전체를 다시 배치한다(사파리에서 스크롤 중 70~180ms 멈춤). 데이터에 쓰인 글자를
+  // 처음에 한꺼번에 받아 두면, 다시 배치는 카드가 적은 첫 화면에서 한 번으로 끝난다.
+  const glyphsDone = {};
+  function preloadGlyphs() {
+    if (glyphsDone[edition] || !document.fonts || !document.fonts.load) return;
+    glyphsDone[edition] = true;
+    const text = [...new Set(JSON.stringify(P).replace(/[\x00-\x7f]/g, ''))].join('');
+    document.fonts.load('16px "Pretendard Variable"', text).catch(() => { });
+  }
+
   function switchEdition(k) {
     stopPlayback(true);
     closeSheet();
     applyEdition(k);
+    preloadGlyphs();
     renderDates();
     renderFilters();
     renderAll();
@@ -206,6 +218,18 @@
   // 구글 지도 앱 아이콘 모양의 4색 핀
   const GMAP_ICON = `<svg class="gm-ic" viewBox="0 0 92.3 132.3" aria-hidden="true"><path fill="#1a73e8" d="M60.2 2.2C55.8.8 51 0 46.1 0 32 0 19.3 6.4 10.8 16.5l21.8 18.3L60.2 2.2z"/><path fill="#ea4335" d="M10.8 16.5C4.1 24.5 0 34.9 0 46.1c0 8.7 1.7 15.7 4.6 22l28-33.3-21.8-18.3z"/><path fill="#4285f4" d="M46.2 28.5c9.8 0 17.7 7.9 17.7 17.7 0 4.3-1.6 8.3-4.2 11.4 0 0 13.9-16.6 27.5-32.7-5.6-10.8-15.3-19-27-22.7L32.6 34.8c3.3-3.8 8.1-6.3 13.6-6.3"/><path fill="#fbbc04" d="M46.2 63.8c-9.8 0-17.7-7.9-17.7-17.7 0-4.3 1.5-8.3 4.1-11.3l-28 33.3c4.8 10.6 12.8 19.2 21 29.9l34.1-40.5c-3.3 3.9-8.1 6.3-13.5 6.3"/><path fill="#34a853" d="M59.1 109.2c15.4-24.1 33.3-35 33.3-63 0-7.7-1.9-14.9-5.2-21.3L25.6 98c2.6 3.4 5.3 7.3 7.9 11.3 9.4 14.5 6.8 23.1 12.8 23.1s3.4-8.7 12.8-23.2"/></svg>`;
   const gmapRoute = p => `https://www.google.com/maps/dir/?api=1&destination=${placeQuery(p)}`;
+
+  // 카드·지도 핀·일정 줄의 사진은 76~96px 정사각형이다. 원본(720~900px, 장당 ~100KB) 대신
+  // tools/thumbs.mjs가 만든 240px WebP(장당 ~10KB)를 쓴다. 아직 썸네일이 없는 새 사진은 원본으로 대신한다.
+  const thumbOf = p => (p.photo || '').replace(/^assets\/photos\/(.+)\.\w+$/, 'assets/thumbs/$1.webp');
+  window.__thumbErr = img => {
+    const full = img.dataset.full;
+    if (full && img.getAttribute('src') !== full) { img.removeAttribute('data-full'); img.src = full; return; }
+    img.style.opacity = 0;
+    if (img.parentNode && img.parentNode.classList.contains('card-media'))
+      img.after(Object.assign(document.createElement('div'), { className: 'imgfallback' }));
+  };
+  const thumbImg = (p, attrs) => `<img src="${esc(thumbOf(p))}" data-full="${esc(p.photo)}" onerror="__thumbErr(this)" decoding="async" ${attrs || 'alt=""'}>`;
 
   function hoursOf(p) {
     if (p.hours) return p.hours;   // data.js가 직접 준 영업시간 (볼거리·명소)
@@ -479,7 +503,7 @@
     const liked = state.liked.has(p.id);
     return `
       <div class="card-media">
-        <img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.opacity=0">
+        ${thumbImg(p, `alt="${esc(p.name)}" loading="lazy"`)}
         <span class="cat-dot">${emojiOf(p)}</span>
         ${isHigh(p) ? '<span class="he-mark">💎 하이엔드</span>' : ''}
       </div>
@@ -501,12 +525,39 @@
       </div>`;
   }
 
+  // 카드는 처음 한두 화면만 그리고, 목록 끝에 가까워지면 이어 붙인다.
+  // 서울 268곳을 한꺼번에 그리면 노드가 6,500개라, 칩을 누를 때·글꼴이 도착할 때·지도가 크기를 재때마다
+  // 문서 전체 레이아웃이 다시 돌아 화면이 멈췄다.
+  const FIRST_CARDS = 12, MORE_CARDS = 12;
+  let moreCards = [], moreObs = null;
+  const cardsHTML = items => items.map(p => `<article class="card" data-id="${p.id}">${cardHTML(p)}</article>`).join('');
+  function cardsStart(items, keep) {
+    const n = Math.max(FIRST_CARDS, keep || 0);
+    moreCards = items.slice(n);
+    return cardsHTML(items.slice(0, n)) + (moreCards.length ? '<div class="more" aria-hidden="true"></div>' : '');
+  }
+  function watchMore(el) {
+    if (moreObs) moreObs.disconnect();
+    const s = el.querySelector(':scope > .more');
+    if (!s) return;
+    moreObs = new IntersectionObserver(ents => {
+      if (!ents.some(e => e.isIntersecting)) return;
+      s.insertAdjacentHTML('beforebegin', cardsHTML(moreCards.splice(0, MORE_CARDS)));
+      moreObs.unobserve(s);
+      if (moreCards.length) moreObs.observe(s); // 아직 끝 근처면 바로 다시 불린다
+      else s.remove();
+    }, { root: el, rootMargin: '0px 0px 1200px 0px' });
+    moreObs.observe(s);
+  }
+
   function renderList(keepScroll) {
     const el = $('#list');
+    const shown = keepScroll ? el.querySelectorAll(':scope > .card').length : 0;
     const isLiked = state.view === 'liked';
     document.body.classList.toggle('plan-view', planMode() && !isLiked);
     // 가고싶음 탭은 날짜를 골라 둔 상태에서도 담은 목록을 보여 줘야 한다
     if (planMode() && !isLiked) { renderPlan(keepScroll); return; }
+    if (!keepScroll) el.scrollTop = 0;   // 새 카드를 넣기 전에 — 넣은 뒤에 읽으면 그 자리에서 배치를 강제한다
     $('#planActions').hidden = true;
     const list = results();
 
@@ -518,8 +569,7 @@
           <b>${items.length}곳${edition === 'kr' ? ' · 서울' : ' · 1인 식비 대략 ' + won(items)}</b>
           <button id="copyLiked">목록 복사</button>
         </div>` : '';
-      el.innerHTML = (items.length ? likedbar : '') + (items.length ? items.map(p =>
-          `<article class="card" data-id="${p.id}">${cardHTML(p)}</article>`).join('')
+      el.innerHTML = (items.length ? likedbar : '') + (items.length ? cardsStart(items, shown)
         : `<div class="empty"><b>아직 담은 곳이 없어요</b><p>카드 오른쪽 하트를 누르면<br>여기에 모입니다.</p></div>`);
       $('#copyLiked') && ($('#copyLiked').onclick = copyLiked);
     } else {
@@ -534,8 +584,7 @@
       el.innerHTML = (state.day !== null ? `<div class="plan-back">
         <button id="backPlan">← 12/${state.day} 일정으로 돌아가기</button>
         <span>12/${state.day}(${DOW[state.day]}) 열리는 행사가 위로</span>
-      </div>` : '') + (list.length ? list.map(p =>
-        `<article class="card" data-id="${p.id}">${cardHTML(p)}</article>`).join('')
+      </div>` : '') + (list.length ? cardsStart(list, shown)
         : `<div class="empty"><b>조건에 맞는 곳이 없어요</b><p>필터를 하나 풀거나<br>검색어를 지워 보세요.</p></div>`);
     }
 
@@ -549,20 +598,11 @@
       <p class="credits">가격·영업시간은 2026-12-13~15에 확인한 값입니다. 방문 전 매장에 한 번 더 확인하세요.</p>
     </div>`);
 
-    if (!keepScroll) el.scrollTop = 0;
 
     const back = $('#backPlan');
     if (back) back.onclick = () => { state.planTab = 'plan'; fitPending = true; renderAll(); };
 
-    el.querySelectorAll('.card').forEach(c => {
-      c.addEventListener('click', e => {
-        if (e.target.closest('.like')) return;
-        openSheet(byId[c.dataset.id]);
-      });
-    });
-    el.querySelectorAll('.like').forEach(b => {
-      b.addEventListener('click', e => { e.stopPropagation(); toggleLike(b.dataset.like); });
-    });
+    watchMore(el);
     syncLikedBadge();
   }
 
@@ -615,7 +655,8 @@
   /* ---------- 지도 (구글 지도) ---------- */
   // 키는 GCP 프로젝트 tokyo-irl 소유: 이 사이트·localhost:5180 리퍼러와 Maps JavaScript API만 허용, 하루 300회 로드 한도.
   const GMAPS_KEY = 'AIzaSyC5_2GxMfPdADiXlpVLd_F7nu8AYafXcuw';
-  let map, markers = [], activeId = null, lastZoom = null, mapLoading = null, HtmlMarker;
+  // markers = 일정(루트) 화면의 번호·장소 마커. pins = 전체 핀 화면의 사진 핀·묶음(키별로 재사용).
+  let map, markers = [], pins = new Map(), pinRect = null, activeId = null, lastZoom = null, mapLoading = null, HtmlMarker;
 
   const PIN_HTML = (p, on) => `<div class="pin ${p.saved ? 'saved' : ''} ${on ? 'on' : ''}" style="--c:${CAT_COLOR[p.cat]}">${emojiOf(p)}</div>`;
   // 주변 가게 아이콘은 숨겨 우리 핀이 묻히지 않게 한다
@@ -695,7 +736,8 @@
         clickableIcons: false, // 구글 장소 아이콘이 탭을 가로채지 않게
       });
       window.__map = map;
-      map.addListener('idle', () => { if (!planMode() && map.getZoom() !== lastZoom) drawMarkers(); });
+      // 핀은 화면 둘레만 그리므로, 확대·축소했거나 그려 둔 범위 밖으로 옮겨 갔을 때 다시 맞춘다
+      map.addListener('idle', () => { if (!planMode() && (map.getZoom() !== lastZoom || !viewInside(pinRect))) drawMarkers(); });
     });
   }
 
@@ -703,6 +745,27 @@
     const m = new HtmlMarker(new google.maps.LatLng(lat, lng), html, onClick, title, z, dx, dy);
     m.setMap(map);
     markers.push(m);
+  }
+
+  function clearPins() {
+    pins.forEach(m => m.setMap(null));
+    pins.clear();
+    pinRect = null;
+  }
+
+  // 지금 보이는 지도 영역(줌 z의 메르카토르 픽셀 좌표). m = 가로·세로 몇 배만큼 둘레를 더 잡을지
+  function viewRect(z, m) {
+    const c = map.getCenter();
+    if (!c) return null;
+    const el = map.getDiv();
+    const w = el.clientWidth, h = el.clientHeight;
+    const o = px({ lat: c.lat(), lng: c.lng() }, z);
+    return { z, x0: o.x - w * (0.5 + m), x1: o.x + w * (0.5 + m), y0: o.y - h * (0.5 + m), y1: o.y + h * (0.5 + m) };
+  }
+  function viewInside(r) {
+    if (!r || !map) return false;
+    const v = viewRect(map.getZoom(), 0);
+    return !!v && v.z === r.z && v.x0 >= r.x0 && v.x1 <= r.x1 && v.y0 >= r.y0 && v.y1 <= r.y1;
   }
 
   function drawMarkers() {
@@ -722,6 +785,11 @@
     const vis = mapResults();
     const zoom = map.getZoom();
     lastZoom = zoom;
+    // 묶음은 전체 핀으로 계산하되, DOM 핀은 화면과 그 둘레(가로·세로 반 화면씩)에 있는 것만 만든다.
+    // 서울 268곳을 줌 16에서 전부 올리면 화면 밖 핀 200여 개까지 매 프레임 칠하고 합성해 지도가 끊겼다.
+    const rect = viewRect(zoom, 0.5);
+    pinRect = rect;
+    const want = new Map();
     const R = overlapPx(zoom);
     const pts = vis.map(p => ({ p, pt: px(p, zoom) }));
     const used = new Array(pts.length).fill(false);
@@ -748,22 +816,37 @@
     }
 
     groups.forEach(g => {
+      const a = g[0].pt;
+      if (rect && (a.x < rect.x0 || a.x > rect.x1 || a.y < rect.y0 || a.y > rect.y1)) return;
       if (g.length === 1) {
         const p = g[0].p;
         const on = activeId === p.id;
         const html = p.photo
-          ? `<div class="pphoto ${zoom < BIG_PHOTO_ZOOM ? 'sm' : ''} ${on ? 'on' : ''}" style="--c:${CAT_COLOR[p.cat]}"><img src="${esc(p.photo)}" alt=""><i>${emojiOf(p)}</i></div>`
+          ? `<div class="pphoto ${zoom < BIG_PHOTO_ZOOM ? 'sm' : ''} ${on ? 'on' : ''}" style="--c:${CAT_COLOR[p.cat]}">${thumbImg(p)}<i>${emojiOf(p)}</i></div>`
           : PIN_HTML(p, on);
-        addMarker(p.lat, p.lng, `<div class="pin-wrap ${on ? 'on' : ''}">${html}</div>`,
-          () => { activeId = p.id; openSheet(p); drawMarkers(); }, p.name, on ? 3 : 1);
+        want.set('p:' + p.id + (zoom < BIG_PHOTO_ZOOM ? ':sm' : '') + (on ? ':on' : ''), {
+          lat: p.lat, lng: p.lng, html: `<div class="pin-wrap ${on ? 'on' : ''}">${html}</div>`,
+          onClick: () => { activeId = p.id; openSheet(p); drawMarkers(); }, title: p.name, z: on ? 3 : 1,
+        });
       } else {
         // 묶음은 실제 핀 자리(첫 핀)에 둔다. 평균 위치에 두면 옆 핀과 겹칠 수 있다.
         const list = g.map(x => x.p);
-        addMarker(list[0].lat, list[0].lng, `<div class="cluster-wrap"><div class="cluster ${g.length > 6 ? 'big' : ''}">${g.length}</div></div>`,
-          () => openCluster(list), list.map(p => p.name).join(' · '), 2);
+        want.set('c:' + list.map(p => p.id).join(','), {
+          lat: list[0].lat, lng: list[0].lng,
+          html: `<div class="cluster-wrap"><div class="cluster ${g.length > 6 ? 'big' : ''}">${g.length}</div></div>`,
+          onClick: () => openCluster(list), title: list.map(p => p.name).join(' · '), z: 2,
+        });
       }
     });
-      if (shouldFit) fitAll();
+    // 그대로인 핀은 그 자리에 두고(사진을 다시 풀지 않게) 바뀐 것만 빼고 더한다
+    pins.forEach((m, k) => { if (!want.has(k)) { m.setMap(null); pins.delete(k); } });
+    want.forEach((w, k) => {
+      if (pins.has(k)) return;
+      const m = new HtmlMarker(new google.maps.LatLng(w.lat, w.lng), w.html, w.onClick, w.title, w.z);
+      m.setMap(map);
+      pins.set(k, m);
+    });
+    if (shouldFit) fitAll();
   }
 
   // 묶음을 누르면 그 핀들이 따로 누를 수 있을 만큼 당긴다. 단, 묶음 전체가 화면에 들어오는 데까지만.
@@ -1089,7 +1172,7 @@
           <button class="pp-grip" aria-label="드래그해서 순서 바꾸기">
             <svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.2"/><circle cx="15" cy="6" r="1.2"/><circle cx="9" cy="12" r="1.2"/><circle cx="15" cy="12" r="1.2"/><circle cx="9" cy="18" r="1.2"/><circle cx="15" cy="18" r="1.2"/></svg>
           </button>
-          <img src="${esc(p.photo)}" alt="" loading="lazy">
+          ${thumbImg(p, 'alt="" loading="lazy"')}
           <div class="pp-t"><b>${esc(p.name)}</b><span>${emojiOf(p)} ${esc(p.area)} · ${esc(p.catLabel)}</span></div>
           <div class="pp-tools">
             <button data-pmv="up" aria-label="위로">↑</button>
@@ -1412,7 +1495,7 @@
     const row = x => {
       const p = x.p;
       return `<button class="prow ${has.has(p.id) ? 'on' : ''}" data-pid="${esc(p.id)}">
-        <img src="${esc(p.photo)}" alt="" loading="lazy">
+        ${thumbImg(p, 'alt="" loading="lazy"')}
         <div class="prow-t"><b>${esc(p.name)}</b><span>${emojiOf(p)} ${esc(p.area)} · ${esc(p.catLabel)}${p.priceLabel ? ' · ' + esc(p.priceLabel) : ''}${x.d != null && x.d < 2000 ? ' · ' + kmText(x.d) : ''}</span></div>
         <span class="prow-ck">${has.has(p.id) ? '✓' : '＋'}</span>
       </button>`;
@@ -1446,6 +1529,7 @@
 
   function drawPlanRoute(fit) {
     clearRoute();
+    clearPins();
     markers.forEach(m => m.setMap(null));
     markers = [];
     syncMapCats();
@@ -1795,12 +1879,31 @@
       initMap().then(drawMarkers).catch(() => { });
       $('#mapFit').hidden = false;
     }
-    document.querySelectorAll('.card img').forEach(i => i.addEventListener('error', () => i.after(Object.assign(document.createElement('div'), { className: 'imgfallback' }))));
+    // 스크롤하는 동안에는 카드 hover(사진 확대)를 쉬게 한다. 마우스·트랙패드로 목록을 굴리면
+    // 커서 밑 카드가 계속 바뀌며 확대 애니메이션이 줄줄이 돌아, 스크롤 작업이 두 배로 늘었다.
+    let scrollT = 0;
+    $('#list').addEventListener('scroll', () => {
+      const l = $('#list');
+      if (!scrollT) l.classList.add('scrolling');
+      clearTimeout(scrollT);
+      scrollT = setTimeout(() => { scrollT = 0; l.classList.remove('scrolling'); }, 140);
+    }, { passive: true });
+    // 카드 클릭은 목록 하나에서 받는다 (나중에 이어 붙인 카드도 그대로 동작)
+    $('#list').addEventListener('click', e => {
+      const card = e.target.closest('.card');
+      if (!card) return;
+      const like = e.target.closest('.like');
+      if (like) { e.stopPropagation(); toggleLike(like.dataset.like); return; }
+      openSheet(byId[card.dataset.id]);
+    });
     // ?edition=kr 같은 주소로 들어오면 그 도시로 바로
     const q = new URLSearchParams(location.search);
     const want = (q.get('edition') || q.get('region') || '').toLowerCase();
     if ((want === 'kr' || want === 'seoul') && edition !== 'kr') switchEdition('kr');
     if ((want === 'jp' || want === 'tokyo') && edition !== 'jp') switchEdition('jp');
+    // 첫 화면 사진·글꼴을 먼저 받고 나서
+    if (document.readyState === 'complete') preloadGlyphs();
+    else window.addEventListener('load', preloadGlyphs, { once: true });
   }
 
   document.addEventListener('DOMContentLoaded', boot);
