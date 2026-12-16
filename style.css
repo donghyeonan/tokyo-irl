@@ -743,3 +743,13 @@ body[data-edition="kr"] .listhint{color:var(--ink-3)}
   .edsw{padding:3px}
   .ednote{font-size:11px}
 }
+
+/* 데스크톱: 도쿄 날짜 6개 + 도시 토글이 한 줄에 다 들어오도록 칩을 살짝 조인다 */
+@media (min-width:900px){
+  .datestrip{gap:4px}
+  .day{min-width:41px;padding:3px 0 5px}
+  .day-n{width:31px;height:31px;font-size:13.5px}
+  .day-w{font-size:10px}
+  .edbtn{padding:0 10px;font-size:12px}
+  .edsw{padding:3px}
+}
