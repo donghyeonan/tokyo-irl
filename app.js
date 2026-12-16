@@ -192,7 +192,7 @@
     } else if (state.view === 'map') {
       initMap().then(() => { drawMarkers(); fitAll(); }).catch(() => { });
     }
-    toast(edition === 'kr' ? `서울 ${P.length}곳 — 히든아카이브 + 56선` : `도쿄 ${P.length}곳 — 12/26–31`);
+    toast(edition === 'kr' ? `서울 ${P.length}곳 — 히든아카이브 + 56선 + 핫플 12` : `도쿄 ${P.length}곳 — 12/26–31`);
   }
 
   /* ---------- 유틸 ---------- */
@@ -287,7 +287,7 @@
     document.body.dataset.edition = edition;
     if (edition === 'kr') {
       wrap.innerHTML = editionSwitchHTML() +
-        `<span class="ednote">네이버 히든아카이브 · ${P.length}곳</span>`;
+        `<span class="ednote">네이버 히든아카이브 · 핫플 · ${P.length}곳</span>`;
       bindEditionSwitch();
       return;
     }
@@ -540,7 +540,7 @@
     }
 
     el.insertAdjacentHTML('beforeend', edition === 'kr' ? `<div class="foot">
-      <p>서울 · 네이버 히든아카이브 ${(KR_META.haCount || 0)}곳 + 직접 고른 56선 · ${P.length}곳</p>
+      <p>서울 · 네이버 히든아카이브 ${(KR_META.haCount || 0)}곳 + 직접 고른 56선 + 인스타·스레드·X 핫플 ${(KR_META.snsCount || 0)}곳 · ${P.length}곳</p>
       <p class="credits">사진 = 네이버 플레이스 매장 사진 · Wikimedia Commons(CC). 카드를 열면 출처가 나옵니다.<br>지도 © Google</p>
       <p class="credits">영업시간·영업 여부는 바뀔 수 있습니다. 방문 전 네이버 지도에서 한 번 더 확인하세요.</p>
     </div>` : `<div class="foot">
@@ -914,7 +914,7 @@
                </div>` : ''}
           ${edition === 'kr' && (p.tags || []).length ? `<div class="sh-card">
                  <svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-                 <div><div class="sh-card-t">히든아카이브 큐레이션</div><div class="sh-card-v">${esc((p.tags || []).join(' · '))}</div></div>
+                 <div><div class="sh-card-t">${esc(p.tagLabel || '히든아카이브 큐레이션')}</div><div class="sh-card-v">${esc((p.tags || []).join(' · '))}</div></div>
                </div>` : ''}
           <div class="sh-card">
             <svg class="ic" viewBox="0 0 24 24"><path d="M12 21s6-5.3 6-10a6 6 0 1 0-12 0c0 4.7 6 10 6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
