@@ -2,11 +2,31 @@
 (() => {
   'use strict';
 
-  const P = window.PLACES || [];
-  const byId = Object.fromEntries(P.map(p => [p.id, p]));
+  /* ============================================================
+     에디션 — 🇯🇵 도쿄(기존) / 🇰🇷 서울(히든아카이브+56선)
+     같은 앱이 두 도시를 오가므로 데이터·분류·권역·지도를 에디션마다 갈아 끼운다.
+     ============================================================ */
+  const TOKYO_PLACES = window.PLACES || [];
+  const KR_PLACES = window.KR_PLACES || [];
+  const KR_META = window.KR_META || { cats: [], regions: [] };
+  const ED_KEY = 'tokyo-irl.edition.v1';
+
+  function editionFromLocation() {
+    try {
+      const q = new URLSearchParams(location.search);
+      const e = (q.get('edition') || q.get('region') || '').toLowerCase();
+      if (e === 'kr' || e === 'seoul') return 'kr';
+      if (e === 'jp' || e === 'tokyo') return 'jp';
+      return localStorage.getItem(ED_KEY) === 'kr' ? 'kr' : 'jp';
+    } catch (e) { return 'jp'; }
+  }
+  let edition = editionFromLocation();
+
+  let P = [];
+  let byId = {};
 
   /* 1차 칩(전체·음식·장소·지역) 안에서 2차 칩이 갈린다 */
-  const CATS = [
+  const TOKYO_CATS = [
     { key: 'ramen', label: '라멘', emoji: '🍜', tier: 'food' },
     { key: 'sushi', label: '스시', emoji: '🍣', tier: 'food' },
     { key: 'yakiniku', label: '야키니쿠', emoji: '🥩', tier: 'food' },
@@ -24,13 +44,7 @@
     { key: 'spot', label: '볼거리·명소', emoji: '📸', tier: 'place' },
     { key: 'stay', label: '사우나·숙소', emoji: '🏨', tier: 'place' },
   ];
-  const CAT_BY_KEY = Object.fromEntries(CATS.map(c => [c.key, c]));
-  const FOOD_CATS = CATS.filter(c => c.tier === 'food');
-  const PLACE_CATS = CATS.filter(c => c.tier === 'place');
-  const FOOD_KEYS = FOOD_CATS.map(c => c.key);
-  const PLACE_KEYS = PLACE_CATS.map(c => c.key);
-
-  const TIERS = [
+  const TOKYO_TIERS = [
     { key: 'all', label: '전체' },
     { key: 'food', label: '음식', emoji: '🍽' },
     { key: 'place', label: '장소', emoji: '📍' },
@@ -38,7 +52,7 @@
   ];
 
   /* 지역 9권역 — data.js의 area 값을 권역으로 묶는다 */
-  const REGIONS = [
+  const TOKYO_REGIONS = [
     { key: 'asakusa', label: '아사쿠사', areas: ['아사쿠사', '구라마에'] },
     { key: 'shibuya', label: '시부야·하라주쿠', areas: ['시부야', '하라주쿠', '요요기공원', '오모테산도', '에비스'] },
     { key: 'shinjuku', label: '신주쿠', areas: ['신주쿠', '가부키초', '니시신주쿠', '다카다노바바'] },
@@ -49,20 +63,43 @@
     { key: 'enoshima', label: '에노시마·가마쿠라', areas: ['에노시마', '가마쿠라'] },
     { key: 'yokohama', label: '요코하마', areas: ['요코하마'] },
   ];
-  const REGION_BY_KEY = Object.fromEntries(REGIONS.map(r => [r.key, r]));
-  const AREA_REGION = {};
-  REGIONS.forEach(r => r.areas.forEach(a => { AREA_REGION[a] = r.key; }));
-  const regionOf = p => AREA_REGION[p.area] || null;
-  const inRegion = (p, key) => !!key && (REGION_BY_KEY[key] ? REGION_BY_KEY[key].areas.includes(p.area) : false);
-
-  const CAT_COLOR = {
+  const TOKYO_COLORS = {
     ramen: '#E4593C', sushi: '#3B6FE0', yakiniku: '#A8472F', tonkatsu: '#D9861F',
     udon: '#5B8C57', teppan: '#8C3B2E', sukiyaki: '#B0453C', yakitori: '#C2662B',
     unagi: '#96702F', don: '#6B7F3A', gyoza: '#A65A2E',
     izakaya: '#B0503F', cafe: '#6F5A4E',
     event: '#8A5CF0', spot: '#2F8F6B', stay: '#2C9A8A',
   };
-  const STAY_EMOJI = { 's50': '🏨', 's51': '♨️', 's52': '✈️' };
+  const KR_LABELS = {};
+  (KR_META.cats || []).forEach(c => { KR_LABELS['kr_' + c.key] = c; });
+  const KR_COLORS = {
+    space: '#8A5CF0', cafe: '#B08050', shop: '#D9861F', music: '#2F8F6B',
+    bar: '#B0503F', food: '#E4593C', play: '#3B6FE0', heal: '#2C9A8A',
+  };
+  const KR_CATS = (KR_META.cats || []).map(c => ({ key: c.key, label: c.label, emoji: c.emoji, tier: 'kr' }));
+  const KR_TIERS = [
+    { key: 'all', label: '전체' },
+    ...KR_CATS.map(c => ({ key: 'cat:' + c.key, label: c.label, emoji: c.emoji })),
+    { key: 'region', label: '지역', emoji: '🗺' },
+  ];
+
+  let CATS = TOKYO_CATS;
+  let CAT_BY_KEY = {};
+  let FOOD_CATS = [];
+  let PLACE_CATS = [];
+  let FOOD_KEYS = [];
+  let PLACE_KEYS = [];
+  let TIERS = TOKYO_TIERS;
+  let REGIONS = TOKYO_REGIONS;
+  let REGION_BY_KEY = {};
+  let AREA_REGION = {};
+  let CAT_COLOR = TOKYO_COLORS;
+  let STAY_EMOJI = { 's50': '🏨', 's51': '♨️', 's52': '✈️' };
+
+  const regionOf = p => edition === 'kr' ? (p.region || null) : (AREA_REGION[p.area] || null);
+  const inRegion = (p, key) => !!key && (edition === 'kr'
+    ? p.region === key
+    : (REGION_BY_KEY[key] ? REGION_BY_KEY[key].areas.includes(p.area) : false));
 
   /* 날짜는 data.js의 TRIP_DAYS가 정한다 — 한 줄 더 넣으면 캘린더와 일정 화면이 함께 늘어난다 */
   const TRIP_DAYS = (window.TRIP_DAYS || [{ d: 27, dow: '일' }]).slice().sort((a, b) => a.d - b.d);
@@ -89,6 +126,75 @@
     try { localStorage.setItem('tokyo-irl.liked.v1', JSON.stringify([...state.liked])); } catch (e) { }
   }
 
+  /* ---------- 에디션 갈아 끼우기 ---------- */
+  let HOME = { center: { lat: 35.667, lng: 139.740 }, zoom: 13 };
+
+  function applyEdition(key) {
+    edition = key === 'kr' ? 'kr' : 'jp';
+    try { localStorage.setItem(ED_KEY, edition); } catch (e) { }
+    if (edition === 'kr') {
+      P = KR_PLACES;
+      CATS = KR_CATS;
+      TIERS = KR_TIERS;
+      REGIONS = (KR_META.regions || []).map(r => ({ key: r.key, label: r.label }));
+      REGION_BY_KEY = Object.fromEntries(REGIONS.map(r => [r.key, r]));
+      AREA_REGION = {};
+      CAT_COLOR = KR_COLORS;
+      STAY_EMOJI = {};
+      HOME = {
+        center: { lat: 37.5445, lng: 126.9955 },
+        zoom: window.innerWidth < 900 ? 12 : 13,
+      };
+    } else {
+      P = TOKYO_PLACES;
+      CATS = TOKYO_CATS;
+      TIERS = TOKYO_TIERS;
+      REGIONS = TOKYO_REGIONS;
+      REGION_BY_KEY = Object.fromEntries(REGIONS.map(r => [r.key, r]));
+      AREA_REGION = {};
+      REGIONS.forEach(r => (r.areas || []).forEach(a => { AREA_REGION[a] = r.key; }));
+      CAT_COLOR = TOKYO_COLORS;
+      STAY_EMOJI = { 's50': '🏨', 's51': '♨️', 's52': '✈️' };
+      HOME = { center: { lat: 35.667, lng: 139.740 }, zoom: window.innerWidth < 900 ? 13 : 14 };
+    }
+    CAT_BY_KEY = Object.fromEntries(CATS.map(c => [c.key, c]));
+    FOOD_CATS = CATS.filter(c => c.tier === 'food');
+    PLACE_CATS = CATS.filter(c => c.tier === 'place');
+    FOOD_KEYS = FOOD_CATS.map(c => c.key);
+    PLACE_KEYS = PLACE_CATS.map(c => c.key);
+    byId = Object.fromEntries(P.map(p => [p.id, p]));
+    state.tier = 'all';
+    state.cat = null;
+    state.region = null;
+    state.day = null;
+    state.planTab = 'plan';
+    state.view = 'list';
+    document.body.dataset.edition = edition;
+    document.querySelectorAll('#tabbar button').forEach(b => b.classList.toggle('on', b.dataset.view === 'list'));
+    document.body.classList.remove('liked-view');
+  }
+
+  function switchEdition(k) {
+    stopPlayback(true);
+    closeSheet();
+    applyEdition(k);
+    renderDates();
+    renderFilters();
+    renderAll();
+    const el = $('#list');
+    if (el) el.scrollTop = 0;
+    fitPending = true;
+    if (map) {
+      map.panTo(HOME.center);
+      map.setZoom(HOME.zoom);
+      drawMarkers();
+      fitAll();
+    } else if (state.view === 'map') {
+      initMap().then(() => { drawMarkers(); fitAll(); }).catch(() => { });
+    }
+    toast(edition === 'kr' ? `서울 ${P.length}곳 — 히든아카이브 + 56선` : `도쿄 ${P.length}곳 — 12/26–31`);
+  }
+
   /* ---------- 유틸 ---------- */
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -111,6 +217,11 @@
   }
 
   function matches(p) {
+    if (edition === 'kr') {
+      if (state.tier === 'cat') return p.cat === state.cat;
+      if (state.tier === 'region') return !state.region || p.region === state.region;
+      return true;
+    }
     if (p.cat === 'event' && state.day && !(p.days || []).includes(state.day)) return false;
     if (state.tier === 'food') return FOOD_KEYS.includes(p.cat) && (!state.cat || p.cat === state.cat);
     if (state.tier === 'place') return PLACE_KEYS.includes(p.cat) && (!state.cat || p.cat === state.cat);
@@ -123,6 +234,11 @@
 
   function results() {
     let list = P.filter(matches);
+    if (edition === 'kr') {
+      // 서울은 구역을 골라도 골목 순서가 뒤죽박죽이지 않게 카테고리 → 이름 순으로 고정
+      list = list.slice().sort((a, b) => a.n - b.n);
+      return list;
+    }
     // 장소·지역 모드에서는 행사 → 볼거리·명소 → 사우나·숙소 → 음식 순으로 줄을 세운다
     if (state.tier === 'region' || state.tier === 'place') {
       const dayRank = p => (state.day && p.cat === 'event' && (p.days || []).includes(state.day)) ? 0 : 1;
@@ -139,12 +255,43 @@
   // 점은 그 날 실제 일정(지역 블록이나 장소)이 하나라도 있을 때만. 26·30·31은 메모만 있어 비어 있다.
   function dayHasPlan(d) { return planBlocks(d).length > 0; }
 
+  // 서울에서는 날짜 대신 에디션 표시만 — 칩은 바로 아래 테마·구역 줄이 맡는다
+  function editionSwitchHTML() {
+    return `<div class="edsw" role="tablist" aria-label="도시 선택">
+      <button class="edbtn ${edition === 'jp' ? 'on' : ''}" data-ed="jp" role="tab" aria-selected="${edition === 'jp'}">
+        <em>🇯🇵</em><span>도쿄</span>
+      </button>
+      <button class="edbtn ${edition === 'kr' ? 'on' : ''}" data-ed="kr" role="tab" aria-selected="${edition === 'kr'}">
+        <em>🇰🇷</em><span>서울</span>
+      </button>
+    </div>`;
+  }
+
+  function bindEditionSwitch() {
+    document.querySelectorAll('#dateStrip .edbtn').forEach(b => {
+      b.onclick = () => {
+        const k = b.dataset.ed;
+        if (k === edition) {
+          // 이미 고른 도시를 다시 누르면 전체 보기로
+          if (state.day !== null) { state.day = null; state.planTab = 'plan'; stopPlayback(true); fitPending = true; renderDates(); renderAll(); }
+          else if (state.tier !== 'all' || state.cat || state.region) { state.tier = 'all'; state.cat = null; state.region = null; afterFilterChange(true); }
+          return;
+        }
+        switchEdition(k);
+      };
+    });
+  }
+
   function renderDates() {
     const wrap = $('#dateStrip');
-    wrap.innerHTML =
-      `<button class="day all ${state.day === null ? 'on' : ''}" data-day="all">
-         <span class="day-n">전체</span>
-       </button>` +
+    document.body.dataset.edition = edition;
+    if (edition === 'kr') {
+      wrap.innerHTML = editionSwitchHTML() +
+        `<span class="ednote">네이버 히든아카이브 · ${P.length}곳</span>`;
+      bindEditionSwitch();
+      return;
+    }
+    wrap.innerHTML = editionSwitchHTML() +
       DAYS.map(d => {
         const cfg = DAY_CFG[d] || {};
         const has = dayHasPlan(d);
@@ -154,6 +301,7 @@
           <span class="day-n">${d}</span>
         </button>`;
       }).join('');
+    bindEditionSwitch();
     wrap.querySelectorAll('.day').forEach(b => b.onclick = () => {
       const v = b.dataset.day;
       stopPlayback(true);
@@ -173,12 +321,24 @@
   /* ---------- 2단 칩 필터 ---------- */
   const countBy = pred => P.filter(pred).length;
   function tierCount(key) {
+    if (edition === 'kr') {
+      if (key === 'all') return P.length;
+      if (key === 'region') return REGIONS.length;
+      return countBy(p => p.cat === key.replace('cat:', ''));
+    }
     if (key === 'all') return P.length;
     if (key === 'food') return countBy(p => FOOD_KEYS.includes(p.cat));
     if (key === 'place') return countBy(p => PLACE_KEYS.includes(p.cat));
     return REGIONS.length;
   }
   function subItems() {
+    if (edition === 'kr') {
+      if (state.tier !== 'region') return [];
+      return [
+        { key: '', label: '서울 전체', n: P.length },
+        ...REGIONS.map(r => ({ key: r.key, label: r.label, n: countBy(p => p.region === r.key) })),
+      ];
+    }
     if (state.tier === 'food') return [
       { key: '', label: '음식 전체', n: countBy(p => FOOD_KEYS.includes(p.cat)) },
       ...FOOD_CATS.map(c => ({ key: c.key, label: c.label, n: countBy(p => p.cat === c.key) })),
@@ -197,6 +357,11 @@
     return state.tier === 'region' ? (state.region || '') === key : (state.cat || '') === key;
   }
   function filterTitle() {
+    if (edition === 'kr') {
+      if (state.tier === 'region') return state.region ? (REGION_BY_KEY[state.region] || {}).label || '지역' : '서울 전체';
+      if (state.tier === 'cat') return (CAT_BY_KEY[state.cat] || {}).label || '서울';
+      return '서울 전체';
+    }
     if (state.tier === 'region') return state.region ? REGION_BY_KEY[state.region].label : '지역 전체';
     if (state.tier === 'food') return state.cat ? CAT_BY_KEY[state.cat].label : '음식 전체';
     if (state.tier === 'place') return state.cat ? CAT_BY_KEY[state.cat].label : '장소 전체';
@@ -215,6 +380,13 @@
     }
   }
   function setTier(k) {
+    if (edition === 'kr') {
+      if (k === 'all') { state.tier = 'all'; state.cat = null; state.region = null; }
+      else if (k === 'region') { state.tier = 'region'; state.cat = null; state.region = null; }
+      else { state.tier = 'cat'; state.cat = k.replace('cat:', ''); state.region = null; }
+      afterFilterChange(true);
+      return;
+    }
     state.tier = k;
     state.cat = null;
     state.region = null;
@@ -228,8 +400,12 @@
 
   function renderFilters() {
     const row = $('#catRow');
+    const isOn = t => edition === 'kr'
+      ? ((t.key === 'all' && state.tier === 'all') || (t.key === 'region' && state.tier === 'region')
+        || (state.tier === 'cat' && t.key === 'cat:' + state.cat))
+      : state.tier === t.key;
     row.innerHTML = TIERS.map(t => `
-      <button class="chip ${state.tier === t.key ? 'on' : ''}" data-tier="${t.key}" aria-pressed="${state.tier === t.key}">
+      <button class="chip ${isOn(t) ? 'on' : ''}" data-tier="${t.key}" aria-pressed="${isOn(t)}">
         ${t.emoji ? `<em>${t.emoji}</em>` : ''}<span>${t.label}</span><b>${tierCount(t.key)}</b>
       </button>`).join('');
     row.querySelectorAll('[data-tier]').forEach(b => b.onclick = () => setTier(b.dataset.tier));
@@ -253,8 +429,13 @@
   // 지도 위에도 같은 2단 칩을 둔다 (모바일 지도 화면에서는 리스트 칩이 숨는다)
   function renderMapFilters(items) {
     const row = $('#mapCats');
-    row.innerHTML = TIERS.map(t => `<button class="mcat ${state.tier === t.key ? 'on' : ''}"
-      data-tier="${t.key}" aria-pressed="${state.tier === t.key}">${t.emoji ? `<i>${t.emoji}</i>` : ''}${t.label}</button>`).join('');
+    const isOn = t => edition === 'kr'
+      ? ((t.key === 'all' && state.tier === 'all') || (t.key === 'region' && state.tier === 'region')
+        || (state.tier === 'cat' && t.key === 'cat:' + state.cat))
+      : state.tier === t.key;
+    const shortLabel = t => edition === 'kr' && String(t.key).startsWith('cat:') ? t.label.replace(/·.*/, '') : t.label;
+    row.innerHTML = TIERS.map(t => `<button class="mcat ${isOn(t) ? 'on' : ''}"
+      data-tier="${t.key}" aria-pressed="${isOn(t)}">${t.emoji ? `<i>${t.emoji}</i>` : ''}${shortLabel(t)}</button>`).join('');
     row.querySelectorAll('[data-tier]').forEach(b => b.onclick = () => setTier(b.dataset.tier));
     const sub = $('#mapSub');
     sub.hidden = !items.length;
@@ -333,20 +514,22 @@
       const items = P.filter(p => state.liked.has(p.id));
       $('#listTitle').textContent = `가고싶음 ${items.length}곳`;
       $('#listHint').textContent = items.length ? '복사해서 일행에게 보내기' : '';
-      el.innerHTML = (items.length ? `
-        <div class="likedbar">
-          <b>${items.length}곳 · 1인 식비 대략 ${won(items)}</b>
+    const likedbar = isLiked ? `<div class="likedbar">
+          <b>${items.length}곳${edition === 'kr' ? ' · 서울' : ' · 1인 식비 대략 ' + won(items)}</b>
           <button id="copyLiked">목록 복사</button>
-        </div>` : '') + (items.length ? items.map(p =>
+        </div>` : '';
+      el.innerHTML = (items.length ? likedbar : '') + (items.length ? items.map(p =>
           `<article class="card" data-id="${p.id}">${cardHTML(p)}</article>`).join('')
         : `<div class="empty"><b>아직 담은 곳이 없어요</b><p>카드 오른쪽 하트를 누르면<br>여기에 모입니다.</p></div>`);
       $('#copyLiked') && ($('#copyLiked').onclick = copyLiked);
     } else {
       const title = filterTitle();
       $('#listTitle').textContent = `${title} ${list.length}곳`;
-      $('#listHint').textContent = state.day
-        ? `12/${state.day}(${DOW[state.day]}) 열리는 행사가 위로`
-        : (state.tier === 'region' && state.region ? '볼거리·행사 먼저, 음식 뒤로' : '');
+      $('#listHint').textContent = edition === 'kr'
+        ? (state.tier === 'region' && state.region ? '이 구역만' : (state.tier === 'cat' ? '테마로 골라 봤어요' : '지도에서 함께 보기'))
+        : state.day
+          ? `12/${state.day}(${DOW[state.day]}) 열리는 행사가 위로`
+          : (state.tier === 'region' && state.region ? '볼거리·행사 먼저, 음식 뒤로' : '');
 
       el.innerHTML = (state.day !== null ? `<div class="plan-back">
         <button id="backPlan">← 12/${state.day} 일정으로 돌아가기</button>
@@ -356,7 +539,11 @@
         : `<div class="empty"><b>조건에 맞는 곳이 없어요</b><p>필터를 하나 풀거나<br>검색어를 지워 보세요.</p></div>`);
     }
 
-    el.insertAdjacentHTML('beforeend', `<div class="foot">
+    el.insertAdjacentHTML('beforeend', edition === 'kr' ? `<div class="foot">
+      <p>서울 · 네이버 히든아카이브 ${(KR_META.haCount || 0)}곳 + 직접 고른 56선 · ${P.length}곳</p>
+      <p class="credits">사진 = 네이버 플레이스 매장 사진 · Wikimedia Commons(CC). 카드를 열면 출처가 나옵니다.<br>지도 © Google</p>
+      <p class="credits">영업시간·영업 여부는 바뀔 수 있습니다. 방문 전 네이버 지도에서 한 번 더 확인하세요.</p>
+    </div>` : `<div class="foot">
       <p>도쿄 12월 말 5인 여행 · 2026.12.27–31 · ${P.length}곳</p>
       <p class="credits">사진 = Wikimedia Commons (CC BY-SA · CC0 · 퍼블릭도메인). 카드를 열면 작가·라이선스가 나옵니다.<br>지도 © Google</p>
       <p class="credits">가격·영업시간은 2026-12-13~15에 확인한 값입니다. 방문 전 매장에 한 번 더 확인하세요.</p>
@@ -413,9 +600,10 @@
     const items = P.filter(p => state.liked.has(p.id));
     if (!items.length) return;
     const lines = items.map(p => `${emojiOf(p)} ${p.name}${p.priceLabel ? ' — ' + p.priceLabel : ''}${p.area ? ' (' + p.area + ')' : ''}`);
-    const text = `도쿄 12/27–29 · 가고싶음 ${items.length}곳\n` + lines.join('\n') + `\n\n1인 합계 대략 ${won(items)}`;
+    const head = edition === 'kr' ? `서울 · 가고싶음 ${items.length}곳` : '도쿄 12/27–29 · 가고싶음 ' + items.length + '곳';
+    const text = head + '\n' + lines.join('\n') + (edition === 'kr' ? '' : `\n\n1인 합계 대략 ${won(items)}`);
     if (navigator.share) {
-      navigator.share({ title: '도쿄 12/27–29 · 가고싶음 ' + items.length + '곳', text })
+      navigator.share({ title: head, text })
         .catch(() => { });
       return;
     }
@@ -446,7 +634,7 @@
     mapLoading = new Promise((resolve, reject) => {
       window.__gmReady = resolve;
       const s = document.createElement('script');
-      s.src = `https://maps.googleapis.com/maps/api/js?key=${GMAPS_KEY}&language=ko&region=JP&loading=async&callback=__gmReady`;
+      s.src = `https://maps.googleapis.com/maps/api/js?key=${GMAPS_KEY}&language=ko&region=${edition === 'kr' ? 'KR' : 'JP'}&loading=async&callback=__gmReady`;
       s.async = true;
       s.onerror = reject;
       document.head.appendChild(s);
@@ -489,7 +677,6 @@
   }
 
   // 기본 화면: 도심 핀이 대부분 따로 보이는 시내 중심
-  const HOME = { center: { lat: 35.667, lng: 139.740 }, zoom: window.innerWidth < 900 ? 13 : 14 };
   function resetView() { map.setZoom(HOME.zoom); map.panTo(HOME.center); }
 
   function initMap() {
@@ -700,9 +887,9 @@
         </button>
       </div>
       <div class="sh-body">
-        <div class="sh-cat">${emojiOf(p)} ${esc(p.catLabel)} · ${esc(p.area)}${p.saved ? ' · 내가 저장한 곳' : ''}</div>
+        <div class="sh-cat">${emojiOf(p)} ${esc(p.catLabel)} · ${esc(edition === 'kr' ? [p.area, p.gu].filter(Boolean).join(' ') : p.area)}${p.saved ? ' · 내가 저장한 곳' : ''}</div>
         <h1 class="sh-title">${esc(p.name)}</h1>
-        <div class="sh-ja">${esc(p.nameJa)}</div>
+        ${edition === 'kr' ? '' : `<div class="sh-ja">${esc(p.nameJa)}</div>`}
         <div class="sh-meta">
           ${hoursOf(p) ? `<span><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>${esc(hoursOf(p))}</span>` : ''}
           ${p.priceLabel ? `<span><svg class="ic" viewBox="0 0 24 24"><path d="M7 5l5 7 5-7M7 13h10M7 17h10"/></svg>${esc(p.priceText || p.priceLabel)}</span>` : ''}
@@ -723,7 +910,11 @@
                </div>`}
           ${p.tip ? `<div class="sh-card">
                  <svg class="ic" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 1 3.5 10.9c-.6.5-.9 1.2-.9 1.9v.7h-5.2v-.7c0-.7-.3-1.4-.9-1.9A6 6 0 0 1 12 3z"/><path d="M9.5 20h5"/></svg>
-                 <div><div class="sh-card-t">${p.cat === 'event' ? '장소 · 참고' : '5인 방문 팁'}</div><div class="sh-card-v">${esc(p.tip)}</div></div>
+                 <div><div class="sh-card-t">${p.cat === 'event' ? '장소 · 참고' : edition === 'kr' ? '참고' : '5인 방문 팁'}</div><div class="sh-card-v">${esc(p.tip)}</div></div>
+               </div>` : ''}
+          ${edition === 'kr' && (p.tags || []).length ? `<div class="sh-card">
+                 <svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+                 <div><div class="sh-card-t">히든아카이브 큐레이션</div><div class="sh-card-v">${esc((p.tags || []).join(' · '))}</div></div>
                </div>` : ''}
           <div class="sh-card">
             <svg class="ic" viewBox="0 0 24 24"><path d="M12 21s6-5.3 6-10a6 6 0 1 0-12 0c0 4.7 6 10 6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
@@ -742,6 +933,10 @@
             ${GMAP_ICON}
             <span>구글맵에서 보기</span>
           </a>
+          ${edition === 'kr' && p.naver ? `<a class="btn-naver" href="${esc(p.naver)}" target="_blank" rel="noopener">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M5 20V4h3.3l7.4 10.4V4H19v16h-3.3L8.3 9.6V20z" fill="currentColor" stroke="none"/></svg>
+            <span>네이버 지도</span>
+          </a>` : ''}
           <button class="btn-like ${liked ? 'on' : ''}" data-like="${p.id}" aria-pressed="${liked}">
             <svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.3A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.7C19 15.6 12 20 12 20z"/></svg>
             <span>${liked ? '담김' : '가고싶음'}</span>
@@ -797,7 +992,7 @@
     }));
   }
   function writePlan(day, blocks) { planStore[day] = blocks; savePlanStore(); }
-  function planMode() { return state.day !== null && state.planTab === 'plan'; }
+  function planMode() { return edition === 'jp' && state.day !== null && state.planTab === 'plan'; }
 
   function blockPoint(b) {
     if (!b) return null;
@@ -1571,6 +1766,7 @@
 
   /* ---------- 시작 ---------- */
   function boot() {
+    applyEdition(edition);
     $('#planPlay').onclick = playToggle;
     $('#planReplay').onclick = replayRoute;
     $('#mapPlay').onclick = playToggle;
@@ -1600,6 +1796,11 @@
       $('#mapFit').hidden = false;
     }
     document.querySelectorAll('.card img').forEach(i => i.addEventListener('error', () => i.after(Object.assign(document.createElement('div'), { className: 'imgfallback' }))));
+    // ?edition=kr 같은 주소로 들어오면 그 도시로 바로
+    const q = new URLSearchParams(location.search);
+    const want = (q.get('edition') || q.get('region') || '').toLowerCase();
+    if ((want === 'kr' || want === 'seoul') && edition !== 'kr') switchEdition('kr');
+    if ((want === 'jp' || want === 'tokyo') && edition !== 'jp') switchEdition('jp');
   }
 
   document.addEventListener('DOMContentLoaded', boot);
