@@ -37,6 +37,7 @@
   --cat-izakaya:#B0503F;
   --cat-cafe:#6F5A4E;
   --cat-event:#8A5CF0;
+  --cat-spot:#2F8F6B;
   --cat-stay:#2C9A8A;
   --sans:"Inter","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
 }
@@ -113,6 +114,11 @@ img{display:block}
 .chip.on{background:#111;color:#fff;box-shadow:none}
 .chip.on b{color:rgba(255,255,255,.62)}
 .chip:active{transform:scale(.97)}
+/* 2단 칩 — 2차 행은 한 단계 작고 옅게, 선택은 주황 */
+.catrow.sub{padding-top:0;padding-bottom:11px}
+.catrow.sub .chip{height:31px;padding:0 11px;font-size:12.5px;background:rgba(255,255,255,.6)}
+.catrow.sub .chip.on{background:var(--orange);color:#fff;box-shadow:none}
+.catrow.sub .chip.on b{color:rgba(255,255,255,.8)}
 
 /* ---------- 리스트 ---------- */
 .listhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:2px 18px 8px}
@@ -245,6 +251,9 @@ img{display:block}
   background:#fff;box-shadow:inset 0 0 0 1.5px var(--c)}
 .mcat.on{background:#111;color:#fff}
 .mcat.on i{box-shadow:inset 0 0 0 1.5px #fff}
+.maplegend.sub{margin-top:-4px}
+.mcat.subchip{height:31px;padding:0 11px;font-size:12px;background:rgba(255,255,255,.88)}
+.mcat.subchip.on{background:var(--orange);color:#fff}
 
 .pin-wrap{background:none;border:0}
 .pin{

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#EDE7DE">
 <title>도쿄 IRL · 날짜별 동선 플래너 · 12/26–31</title>
-<meta name="description" content="도쿄 12월 말 5인 여행 — 날짜를 고르면 지역별 일정이 순서대로 서고, 드래그로 바꾸면 이동시간과 지도 루트가 다시 계산됩니다. 검증 맛집 97곳(하이엔드 22곳)·행사 13곳·숙소 3곳.">
+<meta name="description" content="도쿄 12월 말 5인 여행 — 날짜를 고르면 지역별 일정이 순서대로 서고, 드래그로 바꾸면 이동시간과 지도 루트가 다시 계산됩니다. 검증 맛집 97곳(하이엔드 22곳)·행사 13곳·볼거리·명소 23곳·숙소 3곳. 전체·음식·장소·지역 2단 칩으로 골라 봅니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=20261215p">
+<link rel="stylesheet" href="style.css?v=20261216a">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23F4633A'/><text x='50' y='68' font-family='Helvetica,Arial' font-size='46' font-weight='700' text-anchor='middle' fill='%23111'>IRL</text></svg>">
 </head>
 <body data-view="list">
@@ -20,10 +20,11 @@
   <aside class="panel">
     <nav class="datestrip" id="dateStrip" aria-label="날짜 선택"></nav>
 
-    <div class="catrow" id="catRow" aria-label="카테고리"></div>
+    <div class="catrow" id="catRow" aria-label="분류"></div>
+    <div class="catrow sub" id="subRow" aria-label="세부 분류" hidden></div>
 
     <div class="listhead">
-      <h2 id="listTitle">전체 113곳</h2>
+      <h2 id="listTitle">전체 136곳</h2>
       <span class="listhint" id="listHint"></span>
     </div>
 
@@ -42,7 +43,8 @@
         <svg class="ic" viewBox="0 0 24 24"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg>
         전체 보기
       </button>
-      <div class="maplegend" id="mapCats" aria-label="지도에 보일 종류"></div>
+      <div class="maplegend" id="mapCats" aria-label="지도 분류"></div>
+      <div class="maplegend sub" id="mapSub" aria-label="지도 세부 분류" hidden></div>
     </div>
     <div class="route-hud" id="routeHud" hidden>
       <div class="route-banner" id="routeBanner"></div>
@@ -116,7 +118,7 @@
   </div>
 </div>
 
-<script src="data.js?v=20261215p"></script>
-<script src="app.js?v=20261215p"></script>
+<script src="data.js?v=20261216a"></script>
+<script src="app.js?v=20261216a"></script>
 </body>
 </html>

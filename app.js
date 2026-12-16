@@ -5,30 +5,62 @@
   const P = window.PLACES || [];
   const byId = Object.fromEntries(P.map(p => [p.id, p]));
 
+  /* 1차 칩(전체·음식·장소·지역) 안에서 2차 칩이 갈린다 */
   const CATS = [
-    { key: 'all', label: '전체', emoji: '', color: '#111' },
-    { key: 'ramen', label: '라멘', emoji: '🍜', color: 'var(--cat-ramen)' },
-    { key: 'sushi', label: '스시', emoji: '🍣', color: 'var(--cat-sushi)' },
-    { key: 'yakiniku', label: '야키니쿠', emoji: '🥩', color: 'var(--cat-yakiniku)' },
-    { key: 'tonkatsu', label: '돈카츠', emoji: '🐷', color: 'var(--cat-tonkatsu)' },
-    { key: 'udon', label: '우동·소바', emoji: '🍲', color: 'var(--cat-udon)' },
-    { key: 'teppan', label: '철판구이', emoji: '🥩', color: 'var(--cat-teppan)' },
-    { key: 'sukiyaki', label: '스키야키·샤부', emoji: '🍲', color: 'var(--cat-sukiyaki)' },
-    { key: 'yakitori', label: '야키토리', emoji: '🍢', color: 'var(--cat-yakitori)' },
-    { key: 'unagi', label: '장어·텐동', emoji: '🍱', color: 'var(--cat-unagi)' },
-    { key: 'don', label: '덮밥', emoji: '🍚', color: 'var(--cat-don)' },
-    { key: 'gyoza', label: '교자·중화', emoji: '🥟', color: 'var(--cat-gyoza)' },
-    { key: 'izakaya', label: '이자카야·모츠', emoji: '🍻', color: 'var(--cat-izakaya)' },
-    { key: 'cafe', label: '카페·디저트', emoji: '☕', color: 'var(--cat-cafe)' },
-    { key: 'event', label: '행사', emoji: '🎡', color: 'var(--cat-event)' },
-    { key: 'stay', label: '숙소·사우나·공항', emoji: '🏨', color: 'var(--cat-stay)' },
+    { key: 'ramen', label: '라멘', emoji: '🍜', tier: 'food' },
+    { key: 'sushi', label: '스시', emoji: '🍣', tier: 'food' },
+    { key: 'yakiniku', label: '야키니쿠', emoji: '🥩', tier: 'food' },
+    { key: 'tonkatsu', label: '돈카츠', emoji: '🐷', tier: 'food' },
+    { key: 'udon', label: '우동·소바', emoji: '🍲', tier: 'food' },
+    { key: 'teppan', label: '철판구이', emoji: '🥩', tier: 'food' },
+    { key: 'sukiyaki', label: '스키야키·샤부', emoji: '🍲', tier: 'food' },
+    { key: 'yakitori', label: '야키토리', emoji: '🍢', tier: 'food' },
+    { key: 'unagi', label: '장어·텐동', emoji: '🍱', tier: 'food' },
+    { key: 'don', label: '덮밥', emoji: '🍚', tier: 'food' },
+    { key: 'gyoza', label: '교자·중화', emoji: '🥟', tier: 'food' },
+    { key: 'izakaya', label: '이자카야·모츠', emoji: '🍻', tier: 'food' },
+    { key: 'cafe', label: '카페·디저트', emoji: '☕', tier: 'food' },
+    { key: 'event', label: '행사', emoji: '🎡', tier: 'place' },
+    { key: 'spot', label: '볼거리·명소', emoji: '📸', tier: 'place' },
+    { key: 'stay', label: '사우나·숙소', emoji: '🏨', tier: 'place' },
   ];
+  const CAT_BY_KEY = Object.fromEntries(CATS.map(c => [c.key, c]));
+  const FOOD_CATS = CATS.filter(c => c.tier === 'food');
+  const PLACE_CATS = CATS.filter(c => c.tier === 'place');
+  const FOOD_KEYS = FOOD_CATS.map(c => c.key);
+  const PLACE_KEYS = PLACE_CATS.map(c => c.key);
+
+  const TIERS = [
+    { key: 'all', label: '전체' },
+    { key: 'food', label: '음식', emoji: '🍽' },
+    { key: 'place', label: '장소', emoji: '📍' },
+    { key: 'region', label: '지역', emoji: '🗺' },
+  ];
+
+  /* 지역 9권역 — data.js의 area 값을 권역으로 묶는다 */
+  const REGIONS = [
+    { key: 'asakusa', label: '아사쿠사', areas: ['아사쿠사', '구라마에'] },
+    { key: 'shibuya', label: '시부야·하라주쿠', areas: ['시부야', '하라주쿠', '요요기공원', '오모테산도', '에비스'] },
+    { key: 'shinjuku', label: '신주쿠', areas: ['신주쿠', '가부키초', '니시신주쿠', '다카다노바바', '스기나미'] },
+    { key: 'ueno', label: '우에노·아키바', areas: ['우에노', '아키하바라', '오카치마치', '유시마', '혼고', '아다치', '카메이도'] },
+    { key: 'ginza', label: '긴자·도쿄역', areas: ['긴자', '히가시긴자', '유라쿠초', '마루노우치', '도쿄역', '니혼바시', '교바시', '츠키지', '가야바초', '몬젠나카초', '도요스', '간다', '간다·진보초', '이다바시'] },
+    { key: 'akasaka', label: '아카사카·타카나와', areas: ['아카사카', '롯폰기', '미나토', '아자부주반', '신바시', '시나가와', '타카나와', '가마타'] },
+    { key: 'odaiba', label: '오다이바', areas: ['오다이바'] },
+    { key: 'enoshima', label: '에노시마·가마쿠라', areas: ['에노시마', '가마쿠라'] },
+    { key: 'yokohama', label: '요코하마', areas: ['요코하마'] },
+  ];
+  const REGION_BY_KEY = Object.fromEntries(REGIONS.map(r => [r.key, r]));
+  const AREA_REGION = {};
+  REGIONS.forEach(r => r.areas.forEach(a => { AREA_REGION[a] = r.key; }));
+  const regionOf = p => AREA_REGION[p.area] || null;
+  const inRegion = (p, key) => !!key && (REGION_BY_KEY[key] ? REGION_BY_KEY[key].areas.includes(p.area) : false);
+
   const CAT_COLOR = {
     ramen: '#E4593C', sushi: '#3B6FE0', yakiniku: '#A8472F', tonkatsu: '#D9861F',
     udon: '#5B8C57', teppan: '#8C3B2E', sukiyaki: '#B0453C', yakitori: '#C2662B',
     unagi: '#96702F', don: '#6B7F3A', gyoza: '#A65A2E',
     izakaya: '#B0503F', cafe: '#6F5A4E',
-    event: '#8A5CF0', stay: '#2C9A8A',
+    event: '#8A5CF0', spot: '#2F8F6B', stay: '#2C9A8A',
   };
   const STAY_EMOJI = { 's50': '🏨', 's51': '♨️', 's52': '✈️' };
 
@@ -40,10 +72,11 @@
   const DOW = Object.fromEntries(TRIP_DAYS.map(d => [d.d, d.dow]));
 
   const state = {
-    cat: 'all',
+    tier: 'all',    // 'all' | 'food' | 'place' | 'region'
+    cat: null,      // food/place 안의 세부 카테고리 (null = 그 tier 전체)
+    region: null,   // region 안의 권역 (null = 지역 전체)
     day: null,
     planTab: 'plan', // 날짜를 고르면 'plan'(일정) / 'explore'(그 날 열리는 행사·장소)
-    mapCat: 'all', // 지도는 리스트 필터와 따로, 기본 전체
     view: 'list',
     liked: new Set(loadLiked()),
   };
@@ -69,6 +102,7 @@
   const gmapRoute = p => `https://www.google.com/maps/dir/?api=1&destination=${placeQuery(p)}`;
 
   function hoursOf(p) {
+    if (p.hours) return p.hours;   // data.js가 직접 준 영업시간 (볼거리·명소)
     if (p.cat === 'event') return (p.schedule || '').split('·')[0].trim();
     const t = p.tip || '';
     const parts = t.split(/,\s*/);
@@ -77,14 +111,22 @@
   }
 
   function matches(p) {
-    if (state.cat !== 'all' && p.cat !== state.cat) return false;
     if (p.cat === 'event' && state.day && !(p.days || []).includes(state.day)) return false;
+    if (state.tier === 'food') return FOOD_KEYS.includes(p.cat) && (!state.cat || p.cat === state.cat);
+    if (state.tier === 'place') return PLACE_KEYS.includes(p.cat) && (!state.cat || p.cat === state.cat);
+    if (state.tier === 'region') return !state.region || inRegion(p, state.region);
     return true;
   }
 
+  // 권역 안에서는 행사·볼거리·사우나가 앞, 음식이 뒤. 날짜를 고른 날은 그 날 열리는 행사가 맨 앞.
+  const typeRank = p => p.cat === 'event' ? 0 : p.cat === 'spot' ? 1 : p.cat === 'stay' ? 2 : 3;
+
   function results() {
     let list = P.filter(matches);
-    if (state.day) {
+    if (state.tier === 'region') {
+      const dayRank = p => (state.day && p.cat === 'event' && (p.days || []).includes(state.day)) ? 0 : 1;
+      list = list.slice().sort((a, b) => dayRank(a) - dayRank(b) || typeRank(a) - typeRank(b) || a.n - b.n);
+    } else if (state.day) {
       const rank = p => (p.cat === 'event' && (p.days || []).includes(state.day)) ? 0 : 1;
       list = list.slice().sort((a, b) => rank(a) - rank(b) || a.n - b.n);
     }
@@ -127,20 +169,98 @@
     });
   }
 
-  /* ---------- 카테고리 칩 ---------- */
-  function renderCats() {
+  /* ---------- 2단 칩 필터 ---------- */
+  const countBy = pred => P.filter(pred).length;
+  function tierCount(key) {
+    if (key === 'all') return P.length;
+    if (key === 'food') return countBy(p => FOOD_KEYS.includes(p.cat));
+    if (key === 'place') return countBy(p => PLACE_KEYS.includes(p.cat));
+    return REGIONS.length;
+  }
+  function subItems() {
+    if (state.tier === 'food') return [
+      { key: '', label: '음식 전체', n: countBy(p => FOOD_KEYS.includes(p.cat)) },
+      ...FOOD_CATS.map(c => ({ key: c.key, label: c.label, n: countBy(p => p.cat === c.key) })),
+    ];
+    if (state.tier === 'place') return [
+      { key: '', label: '장소 전체', n: countBy(p => PLACE_KEYS.includes(p.cat)) },
+      ...PLACE_CATS.map(c => ({ key: c.key, label: c.label, n: countBy(p => p.cat === c.key) })),
+    ];
+    if (state.tier === 'region') return [
+      { key: '', label: '지역 전체', n: P.length },
+      ...REGIONS.map(r => ({ key: r.key, label: r.label, n: countBy(p => r.areas.includes(p.area)) })),
+    ];
+    return [];
+  }
+  function subSelected(key) {
+    return state.tier === 'region' ? (state.region || '') === key : (state.cat || '') === key;
+  }
+  function filterTitle() {
+    if (state.tier === 'region') return state.region ? REGION_BY_KEY[state.region].label : '지역 전체';
+    if (state.tier === 'food') return state.cat ? CAT_BY_KEY[state.cat].label : '음식 전체';
+    if (state.tier === 'place') return state.cat ? CAT_BY_KEY[state.cat].label : '장소 전체';
+    return '전체';
+  }
+
+  // 필터를 바꾸면 목록과 지도가 같은 조건을 따른다
+  function afterFilterChange(fit) {
+    stopPlayback(true);
+    renderFilters();
+    renderList();
+    syncMapCats();
+    if (map && !planMode()) {
+      drawMarkers();
+      if (state.tier === 'all') resetView();
+      else if (fit) fitAll();
+    }
+  }
+  function setTier(k) {
+    state.tier = k;
+    state.cat = null;
+    state.region = null;
+    afterFilterChange(k !== 'all');
+  }
+  function setSub(k) {
+    if (state.tier === 'region') state.region = k || null;
+    else state.cat = k || null;
+    afterFilterChange(true);
+  }
+
+  function renderFilters() {
     const row = $('#catRow');
-    row.innerHTML = CATS.map(c => {
-      const n = c.key === 'all' ? P.length : P.filter(p => p.cat === c.key).length;
-      return `<button class="chip ${state.cat === c.key ? 'on' : ''}" data-cat="${c.key}">
-        ${c.emoji ? `<em>${c.emoji}</em>` : ''}<span>${c.label}</span><b>${n}</b>
-      </button>`;
-    }).join('');
-    row.querySelectorAll('.chip').forEach(b => b.onclick = () => {
-      state.cat = b.dataset.cat;
-      renderCats(); renderAll();
-      row.querySelector('.chip.on')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    row.innerHTML = TIERS.map(t => `
+      <button class="chip ${state.tier === t.key ? 'on' : ''}" data-tier="${t.key}" aria-pressed="${state.tier === t.key}">
+        ${t.emoji ? `<em>${t.emoji}</em>` : ''}<span>${t.label}</span><b>${tierCount(t.key)}</b>
+      </button>`).join('');
+    row.querySelectorAll('[data-tier]').forEach(b => b.onclick = () => setTier(b.dataset.tier));
+
+    const items = subItems();
+    const sub = $('#subRow');
+    sub.hidden = !items.length;
+    sub.innerHTML = items.map(it => `
+      <button class="chip ${subSelected(it.key) ? 'on' : ''}" data-sub="${esc(it.key)}" aria-pressed="${subSelected(it.key)}">
+        <span>${esc(it.label)}</span>${it.key ? `<b>${it.n}</b>` : ''}
+      </button>`).join('');
+    sub.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => {
+      setSub(b.dataset.sub);
+      const on = $('#subRow .chip.on');
+      if (on) on.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
     });
+
+    renderMapFilters(items);
+  }
+
+  // 지도 위에도 같은 2단 칩을 둔다 (모바일 지도 화면에서는 리스트 칩이 숨는다)
+  function renderMapFilters(items) {
+    const row = $('#mapCats');
+    row.innerHTML = TIERS.map(t => `<button class="mcat ${state.tier === t.key ? 'on' : ''}"
+      data-tier="${t.key}" aria-pressed="${state.tier === t.key}">${t.emoji ? `<i>${t.emoji}</i>` : ''}${t.label}</button>`).join('');
+    row.querySelectorAll('[data-tier]').forEach(b => b.onclick = () => setTier(b.dataset.tier));
+    const sub = $('#mapSub');
+    sub.hidden = !items.length;
+    sub.innerHTML = items.map(it => `<button class="mcat subchip ${subSelected(it.key) ? 'on' : ''}"
+      data-sub="${esc(it.key)}">${esc(it.label)}</button>`).join('');
+    sub.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => setSub(b.dataset.sub));
   }
 
   /* ---------- 카드 ---------- */
@@ -222,11 +342,11 @@
         : `<div class="empty"><b>아직 담은 곳이 없어요</b><p>카드 오른쪽 하트를 누르면<br>여기에 모입니다.</p></div>`);
       $('#copyLiked') && ($('#copyLiked').onclick = copyLiked);
     } else {
-      const title = state.cat === 'all' ? '전체' : CATS.find(c => c.key === state.cat).label;
+      const title = filterTitle();
       $('#listTitle').textContent = `${title} ${list.length}곳`;
       $('#listHint').textContent = state.day
         ? `12/${state.day}(${DOW[state.day]}) 열리는 행사가 위로`
-        : (list.length ? '' : '');
+        : (state.tier === 'region' && state.region ? '볼거리·행사 먼저, 음식 뒤로' : '');
 
       el.innerHTML = (state.day !== null ? `<div class="plan-back">
         <button id="backPlan">← 12/${state.day} 일정으로 돌아가기</button>
@@ -528,29 +648,11 @@
 
   function syncMap() { drawMarkers(); }
 
-  // 지도에 보일 곳: 지도 위 카테고리 칩만 따른다 (리스트의 날짜·카테고리 필터와 무관)
+  // 지도에 보일 곳: 리스트와 같은 필터를 따른다 (권역을 누르면 리스트·지도가 함께 바뀐다)
   function mapResults() {
-    return state.mapCat === 'all' ? P : P.filter(p => p.cat === state.mapCat);
+    return results();
   }
 
-  const MAP_CAT_SHORT = {
-    udon: '우동', stay: '숙소', sukiyaki: '스키야키', yakitori: '꼬치', izakaya: '술집',
-    unagi: '장어', gyoza: '교자',
-  };
-  function renderMapCats() {
-    const row = $('#mapCats');
-    row.innerHTML = CATS.map(c => `<button class="mcat ${state.mapCat === c.key ? 'on' : ''}" data-mcat="${c.key}"
-      style="--c:${CAT_COLOR[c.key] || '#111'}" aria-pressed="${state.mapCat === c.key}">${c.emoji ? `<i>${c.emoji}</i>` : ''}${MAP_CAT_SHORT[c.key] || c.label}</button>`).join('');
-    row.querySelectorAll('[data-mcat]').forEach(b => b.onclick = () => {
-      const k = b.dataset.mcat;
-      state.mapCat = (k === state.mapCat && k !== 'all') ? 'all' : k;
-      renderMapCats();
-      if (!map) return;
-      drawMarkers();
-      if (state.mapCat === 'all') resetView(); else fitAll();
-    });
-    syncMapCats();
-  }
 
   // 일정(루트) 화면에서는 카테고리 칩 대신 재생 바를 쓴다
   function syncMapCats() {
@@ -560,6 +662,7 @@
     // 이을 스톱이 2곳 이상일 때만 재생 바를, 1곳이라도 있으면 '루트 전체'를 보여 준다
     const playable = pts >= 2;
     $('#mapCats').hidden = on;
+    $('#mapSub').hidden = on || !subItems().length;
     $('#routeHud').hidden = !playable;
     $('#mapFit').hidden = false;      // 빈 날에도 전체 핀으로 돌아올 길을 남긴다
     $('#mapFit').innerHTML = rt.length
@@ -571,7 +674,6 @@
   function focusOn(p) {
     setView('map');
     initMap().then(() => {
-      if (state.mapCat !== 'all' && state.mapCat !== p.cat) { state.mapCat = 'all'; renderMapCats(); }
       activeId = p.id;
       map.panTo({ lat: p.lat, lng: p.lng });
       map.setZoom(Math.max(map.getZoom(), 15));
@@ -1475,7 +1577,7 @@
     $('#pick').addEventListener('click', e => { if (e.target.id === 'pick') closePicker(); });
     $('#pickQ').addEventListener('input', e => { pick.q = e.target.value; renderPicker(); });
 
-    renderDates(); renderCats(); renderMapCats(); renderAll();
+    renderDates(); renderFilters(); renderAll();
 
     document.querySelectorAll('#tabbar button').forEach(b => b.onclick = () => setView(b.dataset.view));
     $('#mapFit').onclick = () => fitAll();
