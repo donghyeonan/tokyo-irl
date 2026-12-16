@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>QA frame</title>
+<style>
+  html,body{margin:0;background:#222}
+  .wrap{padding:10px}
+  iframe{border:0;background:#fff;display:block}
+</style>
+</head>
+<body>
+<div class="wrap"><iframe id="f"></iframe></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const w = +(q.get('w') || 1440), h = +(q.get('h') || 900);
+  const ed = q.get('edition') || 'jp';
+  const f = document.getElementById('f');
+  f.width = w; f.height = h;
+  f.src = `index.html?edition=${ed}&qaframe=1`;
+</script>
+</body>
+</html>
