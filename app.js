@@ -41,8 +41,8 @@
   const REGIONS = [
     { key: 'asakusa', label: '아사쿠사', areas: ['아사쿠사', '구라마에'] },
     { key: 'shibuya', label: '시부야·하라주쿠', areas: ['시부야', '하라주쿠', '요요기공원', '오모테산도', '에비스'] },
-    { key: 'shinjuku', label: '신주쿠', areas: ['신주쿠', '가부키초', '니시신주쿠', '다카다노바바', '스기나미'] },
-    { key: 'ueno', label: '우에노·아키바', areas: ['우에노', '아키하바라', '오카치마치', '유시마', '혼고', '아다치', '카메이도'] },
+    { key: 'shinjuku', label: '신주쿠', areas: ['신주쿠', '가부키초', '니시신주쿠', '다카다노바바'] },
+    { key: 'ueno', label: '우에노·아키바', areas: ['우에노', '아키하바라', '오카치마치', '유시마', '혼고', '카메이도'] },
     { key: 'ginza', label: '긴자·도쿄역', areas: ['긴자', '히가시긴자', '유라쿠초', '마루노우치', '도쿄역', '니혼바시', '교바시', '츠키지', '가야바초', '몬젠나카초', '도요스', '간다', '간다·진보초', '이다바시'] },
     { key: 'akasaka', label: '아카사카·타카나와', areas: ['아카사카', '롯폰기', '미나토', '아자부주반', '신바시', '시나가와', '타카나와', '가마타'] },
     { key: 'odaiba', label: '오다이바', areas: ['오다이바'] },
@@ -784,7 +784,7 @@
   /* ============================================================
      날짜별 일정 플래너
      ============================================================ */
-  const PLAN_KEY = 'tokyo-irl.plan.v2';
+  const PLAN_KEY = 'tokyo-irl.plan.v3';
   let planStore = (() => { try { return JSON.parse(localStorage.getItem(PLAN_KEY) || '{}') || {}; } catch (e) { return {}; } })();
   function savePlanStore() { try { localStorage.setItem(PLAN_KEY, JSON.stringify(planStore)); } catch (e) { } }
 
