@@ -39,7 +39,6 @@
     { key: 'gyoza', label: '교자·중화', emoji: '🥟', tier: 'food' },
     { key: 'izakaya', label: '이자카야·모츠', emoji: '🍻', tier: 'food' },
     { key: 'cafe', label: '카페·디저트', emoji: '☕', tier: 'food' },
-    { key: 'shop', label: '쇼핑', emoji: '🛍', tier: 'place' },
     { key: 'event', label: '행사', emoji: '🎡', tier: 'place' },
     { key: 'spot', label: '볼거리·명소', emoji: '📸', tier: 'place' },
     { key: 'stay', label: '사우나·숙소', emoji: '🏨', tier: 'place' },
@@ -67,7 +66,7 @@
     ramen: '#E4593C', sushi: '#3B6FE0', yakiniku: '#A8472F', tonkatsu: '#D9861F',
     udon: '#5B8C57', teppan: '#8C3B2E', sukiyaki: '#B0453C', yakitori: '#C2662B',
     unagi: '#96702F', don: '#6B7F3A', gyoza: '#A65A2E',
-    izakaya: '#B0503F', cafe: '#6F5A4E', shop: '#C4699A',
+    izakaya: '#B0503F', cafe: '#6F5A4E',
     event: '#8A5CF0', spot: '#2F8F6B', stay: '#2C9A8A',
   };
   const KR_LABELS = {};
