@@ -39,6 +39,7 @@
     { key: 'gyoza', label: '교자·중화', emoji: '🥟', tier: 'food' },
     { key: 'izakaya', label: '이자카야·모츠', emoji: '🍻', tier: 'food' },
     { key: 'cafe', label: '카페·디저트', emoji: '☕', tier: 'food' },
+    { key: 'shop', label: '쇼핑', emoji: '🛍', tier: 'place' },
     { key: 'event', label: '행사', emoji: '🎡', tier: 'place' },
     { key: 'spot', label: '볼거리·명소', emoji: '📸', tier: 'place' },
     { key: 'stay', label: '사우나·숙소', emoji: '🏨', tier: 'place' },
@@ -54,10 +55,10 @@
   const TOKYO_REGIONS = [
     { key: 'asakusa', label: '아사쿠사', areas: ['아사쿠사', '구라마에'] },
     { key: 'shibuya', label: '시부야·하라주쿠', areas: ['시부야', '하라주쿠', '요요기공원', '오모테산도', '에비스'] },
-    { key: 'shinjuku', label: '신주쿠', areas: ['신주쿠', '가부키초', '니시신주쿠', '다카다노바바'] },
+    { key: 'shinjuku', label: '신주쿠', areas: ['신주쿠', '가부키초', '니시신주쿠', '다카다노바바', '요츠야'] },
     { key: 'ueno', label: '우에노·아키바', areas: ['우에노', '아키하바라', '오카치마치', '유시마', '혼고', '카메이도'] },
-    { key: 'ginza', label: '긴자·도쿄역', areas: ['긴자', '히가시긴자', '유라쿠초', '마루노우치', '도쿄역', '니혼바시', '교바시', '츠키지', '가야바초', '몬젠나카초', '도요스', '간다', '간다·진보초', '이다바시'] },
-    { key: 'akasaka', label: '아카사카·타카나와', areas: ['아카사카', '롯폰기', '미나토', '아자부주반', '신바시', '시나가와', '타카나와', '가마타'] },
+    { key: 'ginza', label: '긴자·도쿄역', areas: ['긴자', '히가시긴자', '유라쿠초', '마루노우치', '도쿄역', '니혼바시', '교바시', '츠키지', '가야바초', '몬젠나카초', '도요스', '간다', '간다·진보초', '이다바시', '신토미초'] },
+    { key: 'akasaka', label: '아카사카·타카나와', areas: ['아카사카', '롯폰기', '미나토', '미타', '아자부주반', '신바시', '시나가와', '타카나와', '가마타'] },
     { key: 'odaiba', label: '오다이바', areas: ['오다이바'] },
     { key: 'enoshima', label: '에노시마·가마쿠라', areas: ['에노시마', '가마쿠라'] },
     { key: 'yokohama', label: '요코하마', areas: ['요코하마'] },
@@ -66,7 +67,7 @@
     ramen: '#E4593C', sushi: '#3B6FE0', yakiniku: '#A8472F', tonkatsu: '#D9861F',
     udon: '#5B8C57', teppan: '#8C3B2E', sukiyaki: '#B0453C', yakitori: '#C2662B',
     unagi: '#96702F', don: '#6B7F3A', gyoza: '#A65A2E',
-    izakaya: '#B0503F', cafe: '#6F5A4E',
+    izakaya: '#B0503F', cafe: '#6F5A4E', shop: '#C4699A',
     event: '#8A5CF0', spot: '#2F8F6B', stay: '#2C9A8A',
   };
   const KR_LABELS = {};
