@@ -1843,7 +1843,7 @@ window.PLACES = [
 "id": "s50",
 "n": 50,
 "cat": "stay",
-"catLabel": "숙소·사우나·공항",
+"catLabel": "숙소·공항",
 "emoji": "🏨",
 "name": "아사쿠사 하나가와야",
 "nameJa": "Asakusa Hanagawaya",
@@ -1881,31 +1881,36 @@ window.PLACES = [
 {
 "id": "s51",
 "n": 51,
-"cat": "stay",
-"catLabel": "숙소·사우나·공항",
-"emoji": "🏨",
+"cat": "sauna",
+"catLabel": "사우나",
+"emoji": "♨️",
 "name": "사우나 도쿄",
 "nameJa": "サウナ東京",
 "lat": 35.673291,
 "lng": 139.7377125,
 "address": "東京都港区赤坂3-13-4",
 "saved": false,
-"badges": [],
+"badges": [
+"사우나슐랭 2023 #2",
+"사우나슐랭 2024 #2",
+"사우나슐랭 2025 #2 (전당입성)"
+],
 "tabelog": "",
 "google": "",
 "priceText": "종이 회수권 5매 ¥17,000(1인 ¥3,400, 관내복 포함)",
 "priceLabel": "1인 ¥3,400",
 "priceMin": 3400,
 "priceMax": 17000,
-"signature": "",
-"tip": "",
+"signature": "5실 사우나(蒸喜乱舞·셀프로우류·메디테이션·스팀·찬장찜질) · 3종 수냉욕 · 약 60석 정온 휴식",
+"tip": "24시간 영업 · 남성전용 · 01~05시 +¥980 · 사우나슐랭 2023~2025 2위 전당입성",
 "schedule": "",
-"summary": "24시간·남성전용 · 종이 회수권 5매 ¥17,000 · 01~05시 +¥980",
+"summary": "24시간·남성전용 · 종이 회수권 5매 ¥17,000 · 01~05시 +¥980 · 사우나슐랭 3년 연속 2위",
 "free": false,
 "days": null,
 "area": "아카사카",
 "tags": [
-"24시간"
+"24시간",
+"남성전용"
 ],
 "tier": "mid",
 "photo": "assets/photos/sauna-tokyo.jpg",
@@ -1919,7 +1924,7 @@ window.PLACES = [
 "id": "s52",
 "n": 52,
 "cat": "stay",
-"catLabel": "숙소·사우나·공항",
+"catLabel": "숙소·공항",
 "emoji": "🏨",
 "name": "하네다 공항 제3터미널",
 "nameJa": "羽田空港 第3ターミナル",
@@ -6536,6 +6541,727 @@ window.PLACES = [
 "tier": "mid",
 "photo": "assets/photos/ofad-eagle.jpg",
 "photoCredit": {"artist": "Andy Li", "license": "CC0", "source": "https://commons.wikimedia.org/wiki/File:Baked_Cheesecake_-_Jazz_Kissa_Lazy_Bird_2025-04-19.jpg"}
+},
+{
+"id": "sa01",
+"n": 187,
+"cat": "sauna",
+"catLabel": "사우나",
+"emoji": "♨️",
+"name": "다카나와 SAUNAS",
+"nameJa": "高輪SAUNAS",
+"lat": 35.6360241,
+"lng": 139.7398003,
+"address": "東京都港区高輪2-21-1 ニュウマン高輪 North 5F",
+"saved": false,
+"badges": [
+"사우나슐랭 2026 #2"
+],
+"tabelog": "",
+"google": "",
+"priceText": "평일 80분 ¥2,800 · 4시간 ¥3,700 / 주말 4시간 ¥4,400",
+"priceLabel": "1인 ¥2,800~4,400",
+"priceMin": 2800,
+"priceMax": 4400,
+"signature": "타나카카츠키 감독 SAUNAS 2호점 · 남성 5실·여성 3실 사우나(80~90℃) · 2종 수냉욕",
+"tip": "11:00~26:00(다음날 2시) · 예약 없이 입장 · 高輪ゲートウェイ역 직결 ニュウマン高輪 North 5F · 수건 대여 포함 · 12/31은 수영복차림 남녀공용",
+"schedule": "",
+"summary": "타나카카츠키 감독 SAUNAS 2호점 · 남성 5실·여성 3실 사우나(80~90℃) · 2종 수냉욕",
+"free": false,
+"days": null,
+"area": "타카나와",
+"tags": [
+"예약불필요",
+"전망"
+],
+"tier": "mid",
+"photo": "assets/photos/sauna-takanawa.jpg",
+"photoCredit": {
+"artist": "電車(新幹線)でゴー！",
+"license": "CC0",
+"source": "https://commons.wikimedia.org/wiki/File:SAUNAS_TAKANAWA.jpg"
+}
+},
+{
+"id": "sa02",
+"n": 188,
+"cat": "sauna",
+"catLabel": "사우나",
+"emoji": "♨️",
+"name": "사우나 멧차 오이마치",
+"nameJa": "サウナメッツァ大井町トラックス",
+"lat": 35.6081505,
+"lng": 139.7344965,
+"address": "東京都品川区広町2-1-3 OIMACHI TRACKS HOTEL & RESIDENCE TOWER 4F",
+"saved": false,
+"badges": [
+"사우나슐랭 2026 #4"
+],
+"tabelog": "",
+"google": "",
+"priceText": "평일 남 70분·여 100분 ¥1,980 · 프리타임 ¥3,980 / 주말 ¥2,680",
+"priceLabel": "1인 ¥1,980~3,980",
+"priceMin": 1980,
+"priceMax": 3980,
+"signature": "일본 최초 트램 사우나 · 케로 사우나 · 여성 우븐 사우나 · 10℃ 싱글 수냉욕 등 2종",
+"tip": "6:00~26:00(최종입장 25:00) · 캐시리스 전용 · 16세 이상 · OIMACHI TRACKS 4F, JR 오이마치역 직결 · 타월 세트 포함 · 연장 30분 +¥500",
+"schedule": "",
+"summary": "일본 최초 트램 사우나 · 케로 사우나 · 여성 우븐 사우나 · 10℃ 싱글 수냉욕 등 2종",
+"free": false,
+"days": null,
+"area": "오이마치",
+"tags": [
+"캐시리스"
+],
+"tier": "low",
+"photo": "assets/photos/sauna-metsa-oimachi.jpg",
+"photoCredit": {
+"artist": "ドクター・イエロー",
+"license": "CC0",
+"source": "https://commons.wikimedia.org/wiki/File:OIMACHI_TRACKS_SAUNA_METS%C4%80.jpg"
+}
+},
+{
+"id": "sa03",
+"n": 189,
+"cat": "sauna",
+"catLabel": "사우나",
+"emoji": "♨️",
+"name": "고가네유 신주쿠",
+"nameJa": "黄金湯 新宿",
+"lat": 35.700062,
+"lng": 139.710279,
+"address": "東京都新宿区新宿7-22-11 金沢マンション1F",
+"saved": false,
+"badges": [
+"사우나슐랭 2026 #6"
+],
+"tabelog": "",
+"google": "",
+"priceText": "입욕 ¥600 + 사우나 2시간 +¥800~1,250 (1인 ¥1,400~1,850)",
+"priceLabel": "1인 ¥1,400~1,850",
+"priceMin": 1400,
+"priceMax": 1850,
+"signature": "50년 된 金沢浴場 이은 2호점 · 남성 THE ABYSS(용암 타일·오토로우류) · 여성 THE COCOON(셀프로우류) · 36~37℃ 탄산온천",
+"tip": "12:30~24:00 · 제1·3 화요일 휴무 · 동신주쿠역 도보권 新宿7丁目 · 타월 대여 250엔부터 · 현금·PayPay·카드",
+"schedule": "",
+"summary": "50년 된 金沢浴場 이은 2호점 · 남성 THE ABYSS(용암 타일·오토로우류) · 여성 THE COCOON(셀프로우류)",
+"free": false,
+"days": null,
+"area": "신주쿠",
+"tags": [
+"예약불필요"
+],
+"tier": "low",
+"photo": "assets/photos/sauna-koganeyu-shinjuku.jpg",
+"photoCredit": {
+"artist": "Estoniansaunas",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Sauna_steam_is_called_leil.jpg"
+}
+},
+{
+"id": "sa04",
+"n": 190,
+"cat": "sauna",
+"catLabel": "사우나",
+"emoji": "♨️",
+"name": "TOTOPA 도립 메이지공원점",
+"nameJa": "TOTOPA 都立明治公園店",
+"lat": 35.6746794,
+"lng": 139.7131361,
+"address": "東京都新宿区霞ヶ丘町5-7 都立明治公園内 A棟2·3F",
+"saved": false,
+"badges": [
+"사우나슐랭 2024 #1",
+"사우나슐랭 2025 #5"
+],
+"tabelog": "",
+"google": "",
+"priceText": "평일 1시간 ¥2,178~ · 2시간 ¥3,278 / 주말 1시간 ¥2,728~",
+"priceLabel": "1인 ¥2,178~6,028",
+"priceMin": 2178,
+"priceMax": 6028,
+"signature": "국립경기장 앞 도립공원 스파 · 남성 3실 사우나(좌실·우실·나실)+깊은 수냉욕 · 여성 かおるこ 사우나·약초 스팀「すちこ」",
+"tip": "11:00~23:00(최종입장 22:00) · 무휴 · 예약 불가 · 캐시리스 전용 · LINE 회원가입 필요 · 도립 메이지공원 A동 2·3F",
+"schedule": "",
+"summary": "국립경기장 앞 도립공원 스파 · 남성 3실 사우나+깊은 수냉욕 · 여성 약초 스팀 · 사우나슐랭 2024 1위",
+"free": false,
+"days": null,
+"area": "센다가야",
+"tags": [
+"캐시리스"
+],
+"tier": "mid",
+"photo": "assets/photos/sauna-totopa.jpg",
+"photoCredit": {
+"artist": "Nikowsk",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Modern_sauna.jpg"
+}
+},
+{
+"id": "sa05",
+"n": 191,
+"cat": "sauna",
+"catLabel": "사우나",
+"emoji": "♨️",
+"name": "Janu Tokyo 스파 하우스",
+"nameJa": "Janu Tokyo / Spa House Experience",
+"lat": 35.6621677,
+"lng": 139.7403096,
+"address": "東京都港区麻布台1-2-2",
+"saved": false,
+"badges": [
+"💎 하이엔드",
+"사우나슐랭 2025 #9"
+],
+"tabelog": "",
+"google": "",
+"priceText": "방문객 스파 하우스: 하맘 2시간 ¥180,000~ · 바냐 2시간 ¥200,000~ (2명까지, 세금·서비스 포함)",
+"priceLabel": "스파 하우스 ¥180,000~",
+"priceMin": 180000,
+"priceMax": 333000,
+"signature": "아자부다이힐즈 Janu Tokyo 호텔 내 프라이빗 스파 하우스 · 목조 사우나「バーニャ」·대리석 스팀룸「ハマム」 · 2~4시간 체험",
+"tip": "스파 하우스 체험은 12:00부터(마지막 종료 21:00) · 사전 예약 필수(03-6731-2360) · 웰니스 시설 6:30~22:00 · 16세 이상",
+"schedule": "",
+"summary": "아자부다이힐즈 Janu Tokyo 호텔 프라이빗 스파 하우스 · 목조 사우나·대리석 스팀룸 · 2~4시간 체험",
+"free": false,
+"days": null,
+"area": "아자부주반",
+"tags": [
+"예약필수",
+"개인실",
+"하이엔드"
+],
+"tier": "high",
+"photo": "assets/photos/sauna-janu-tokyo.jpg",
+"photoCredit": {
+"artist": "Todtanis",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Highgrove_Steam.jpg"
+}
+},
+{
+"id": "sa06",
+"n": 192,
+"cat": "sauna",
+"catLabel": "사우나",
+"emoji": "♨️",
+"name": "시나가와 사우나",
+"nameJa": "泊まれるサウナ屋さん 品川サウナ",
+"lat": 35.6068912,
+"lng": 139.7333533,
+"address": "東京都品川区大井1-6-1",
+"saved": false,
+"badges": [
+"사우나슐랭 2024 #11"
+],
+"tabelog": "",
+"google": "",
+"priceText": "평일 60분 ¥980~ · 120분 ¥1,580 / 주말 60분 ¥1,280~",
+"priceLabel": "1인 ¥980~2,480",
+"priceMin": 980,
+"priceMax": 2480,
+"signature": "「KUU(空)」 25명 아우프구스 사우나 · 「ZEN(禅)」 다다미 8인 사우나 · 수냉욕 3종(9℃ 싱글·18℃ 140cm·30℃ 불감)",
+"tip": "5:30~다음날 2:30(최종접수 1:00), 2:30~5:30 청소 · 남성전용(부정기 레이디스데이) · 오이마치역 도보 1분 · 타월세트 180엔",
+"schedule": "",
+"summary": "「KUU(空)」 아우프구스 사우나 · 「ZEN(禅)」 다다미 사우나 · 수냉욕 3종 · 남성전용 캡슐호텔 병설",
+"free": false,
+"days": null,
+"area": "오이마치",
+"tags": [
+"남성전용",
+"심야"
+],
+"tier": "low",
+"photo": "assets/photos/sauna-shinagawa.jpg",
+"photoCredit": {
+"artist": "運動会プロテインパワー",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:SHINAGAWA_SAUNA.jpg"
+}
+},
+{
+"id": "sa07",
+"n": 193,
+"cat": "sauna",
+"catLabel": "사우나",
+"emoji": "♨️",
+"name": "시부야 SAUNAS",
+"nameJa": "渋谷SAUNAS",
+"lat": 35.656061,
+"lng": 139.700851,
+"address": "東京都渋谷区桜丘町18-9",
+"saved": false,
+"badges": [
+"사우나슐랭 2023 #6"
+],
+"tabelog": "",
+"google": "",
+"priceText": "평일 ¥3,200 · 주말·공휴일 ¥3,900 (남 2.5시간·여 3.5시간) · 조조·야간할인 ¥1,900~",
+"priceLabel": "1인 ¥3,200~3,900",
+"priceMin": 3200,
+"priceMax": 3900,
+"signature": "타나카카츠키 총괄 프로듀스 · WOODS/LAMPI 8종 9실 사우나 · 2종 4실 수냉욕 · 짝수·홀수날 남녀 교대",
+"tip": "8:00~24:00 · 예약 없이 입장 · 조조할인(8~10시)·야간할인(23시~) · 미슐랭 2스타「醍醐」 4대 야무라 유스케 감수 레스토랑",
+"schedule": "",
+"summary": "타나카카츠키 총괄 프로듀스 · 8종 9실 사우나 · 2종 4실 수냉욕 · 짝수·홀수날 남녀 교대",
+"free": false,
+"days": null,
+"area": "시부야",
+"tags": [
+"예약불필요"
+],
+"tier": "mid",
+"photo": "assets/photos/sauna-shibuya-saunas.jpg",
+"photoCredit": {
+"artist": "Jorge Royan",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Munich_-_Sauna_in_Bath_House_-_8470.jpg"
+}
+},
+{
+"id": "sa08",
+"n": 194,
+"cat": "sauna",
+"catLabel": "사우나",
+"emoji": "♨️",
+"name": "사우나랜드 아사쿠사",
+"nameJa": "サウナランド浅草",
+"lat": 35.712123,
+"lng": 139.7974222,
+"address": "東京都台東区浅草1-34-2",
+"saved": false,
+"badges": [
+"💎 하이엔드",
+"사우나슐랭 2022 #8"
+],
+"tabelog": "",
+"google": "",
+"priceText": "평일 120분 게스트 ¥15,000~ · 주말 ¥23,000~ · 150분 ¥27,000~ (멤버 가격 별도)",
+"priceLabel": "1인 ¥15,000~",
+"priceMin": 15000,
+"priceMax": 33000,
+"signature": "아사쿠사역 도보 2분 · 완전 대관 프라이빗 사우나 호텔 · 도심 드문 薪ストーブ 사우나(1F) · 2~4F 개인실",
+"tip": "9:00~22:40(최종 예약 20:10) · 무휴 · 2025-10 리뉴얼 남성전용(레이디스데이 있음) · 1F 완전 대관 예약제",
+"schedule": "",
+"summary": "아사쿠사역 도보 2분 · 완전 대관 프라이빗 사우나 호텔 · 도심 드문 장작 사우나 · 2~4F 개인실",
+"free": false,
+"days": null,
+"area": "아사쿠사",
+"tags": [
+"예약필수",
+"개인실",
+"하이엔드"
+],
+"tier": "high",
+"photo": "assets/photos/sauna-saunaland-asakusa.jpg",
+"photoCredit": {
+"artist": "Santeri Viinamäki",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Sauna_bucket_and_vihta_20180814.jpg"
+}
+},
+{
+"id": "sa09",
+"n": 195,
+"cat": "sauna",
+"catLabel": "사우나",
+"emoji": "♨️",
+"name": "PARADISE 미타",
+"nameJa": "お風呂とサウナ PARADISE",
+"lat": 35.6480852,
+"lng": 139.7457279,
+"address": "東京都港区芝5-23-16",
+"saved": false,
+"badges": [
+"사우나슐랭 2022 #11"
+],
+"tabelog": "",
+"google": "",
+"priceText": "평일 1시간 ¥1,800~ · 2시간 ¥2,800 / 주말 1시간 ¥2,200~ (30분 연장 +¥500)",
+"priceLabel": "1인 ¥1,800~3,200",
+"priceMin": 1800,
+"priceMax": 3200,
+"signature": "90년 된 銭湯 리뉴얼 · 국산 히노키 공용 사우나 110℃ 23명(셀프로우류) · 개인 사우나 5실 · 수냉욕 3종(15·13·9.5℃)",
+"tip": "6:00~다음날 3:00(최종입장 2:00, 3~6시 청소) · 남성전용(레이디스데이 부정기) · LINE 가입·회원등록 필요 · 캐시리스 · 개인 사우나 2시간 ¥4,000 예약제",
+"schedule": "",
+"summary": "90년 된 銭湯 리뉴얼 · 히노키 공용 사우나 110℃ · 개인 사우나 5실 · 수냉욕 3종(9.5~15℃)",
+"free": false,
+"days": null,
+"area": "미타",
+"tags": [
+"캐시리스",
+"남성전용"
+],
+"tier": "low",
+"photo": "assets/photos/sauna-paradise.jpg",
+"photoCredit": {
+"artist": "Santeri Viinamäki",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Sauna_ladle_and_bucket_2016.jpg"
+}
+},
+{
+"id": "sa10",
+"n": 196,
+"cat": "sauna",
+"catLabel": "사우나",
+"emoji": "♨️",
+"name": "카루마루 이케부쿠로",
+"nameJa": "かるまる池袋",
+"lat": 35.7324297,
+"lng": 139.7086377,
+"address": "東京都豊島区池袋2-7-7 6F",
+"saved": false,
+"badges": [
+"사우나슐랭 2020 #2",
+"사우나슐랭 2021 #3"
+],
+"tabelog": "",
+"google": "",
+"priceText": "일반 ¥3,480 · 주말·공휴일 ¥4,460 · 60분 ¥1,980~ · 120분 ¥2,880",
+"priceLabel": "1인 ¥1,980~4,460",
+"priceMin": 1980,
+"priceMax": 4460,
+"signature": "4종 사우나(薪サウナ 포함)·4종 수냉욕·5종 목욕 · 캡슐호텔 병설 「사우나 테마파크」",
+"tip": "11:00~다음날 10:00(목욕 9:00까지) · 남성전용·18세 이상 · 이케부쿠로역 C6 출구 도보 30초 · 0~4시 입장 +¥1,980",
+"schedule": "",
+"summary": "4종 사우나(장작 사우나 포함)·4종 수냉욕·5종 목욕 · 캡슐호텔 병설 사우나 테마파크",
+"free": false,
+"days": null,
+"area": "이케부쿠로",
+"tags": [
+"남성전용",
+"심야"
+],
+"tier": "mid",
+"photo": "assets/photos/sauna-karumaru.jpg",
+"photoCredit": {
+"artist": "運動会プロテインパワー",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Kayumaru_Ikebukuro_202511.jpg"
+}
+},
+{
+"id": "sa11",
+"n": 197,
+"cat": "sauna",
+"catLabel": "사우나",
+"emoji": "♨️",
+"name": "솔로 사우나 tune",
+"nameJa": "ソロサウナtune",
+"lat": 35.7050635,
+"lng": 139.7312588,
+"address": "東京都新宿区天神町23-1 UNPLAN Kagurazaka 1F",
+"saved": false,
+"badges": [
+"💎 하이엔드",
+"사우나슐랭 2021 #4"
+],
+"tabelog": "",
+"google": "",
+"priceText": "싱글룸 90분 ¥5,500 (주말 ¥5,800) · 그룹룸 2~4명 90분 ¥12,000~16,000",
+"priceLabel": "1인 ¥5,500~5,800",
+"priceMin": 5500,
+"priceMax": 5800,
+"signature": "일본 최초 완전 개인실 핀란드식 사우나 · 개실마다 셀프로우류·냉수·휴식까지 완결 · Bluetooth 음악",
+"tip": "8:40~23:10(최종접수 21:20) · 무휴 · 14일 전 11시부터 예약 · 캐시리스 · 연장 불가 · 가구라자카역 도보 3분",
+"schedule": "",
+"summary": "일본 최초 완전 개인실 핀란드식 사우나 · 개실마다 셀프로우류·냉수·휴식 완결",
+"free": false,
+"days": null,
+"area": "가구라자카",
+"tags": [
+"예약필수",
+"개인실",
+"캐시리스",
+"하이엔드"
+],
+"tier": "high",
+"photo": "assets/photos/sauna-tune.jpg",
+"photoCredit": {
+"artist": "Lovely Mendez",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Sauna.Kobe_Medi-care_01451.jpg"
+}
+},
+{
+"id": "sa12",
+"n": 198,
+"cat": "sauna",
+"catLabel": "사우나",
+"emoji": "♨️",
+"name": "사우나랩 칸다",
+"nameJa": "サウナラボ神田",
+"lat": 35.692255,
+"lng": 139.7595759,
+"address": "東京都千代田区神田錦町3-9 B1F",
+"saved": false,
+"badges": [
+"사우나슐랭 2021 #5"
+],
+"tabelog": "",
+"google": "",
+"priceText": "여성 프리 ¥2,600 · 남성 90분 ¥2,600 / 120분 ¥2,900 / 180분 ¥3,200",
+"priceLabel": "1인 ¥2,600~3,200",
+"priceMin": 2600,
+"priceMax": 3200,
+"signature": "神保町·竹橋역 도보 5분 · 남녀 분리 사우나(휴식 공간 공용) · Forest Library · 1F KITCHEN SAUNA · ウィスキング",
+"tip": "11:00~21:30 · 예약 없이 입장(ウィスキング 완전 예약제) · 180분 초과 연장 30분 ¥300",
+"schedule": "",
+"summary": "神保町·竹橋역 도보 5분 · 남녀 분리 사우나 · Forest Library · 1F KITCHEN SAUNA",
+"free": false,
+"days": null,
+"area": "간다·진보초",
+"tags": [
+"예약불필요"
+],
+"tier": "mid",
+"photo": "assets/photos/sauna-saunalab-kanda.jpg",
+"photoCredit": {
+"artist": "Johnnidian",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Harvia_Ventura_sauna.jpg"
+}
+},
+{
+"id": "sa13",
+"n": 199,
+"cat": "sauna",
+"catLabel": "사우나",
+"emoji": "♨️",
+"name": "고가네유 (긴시초)",
+"nameJa": "黄金湯 東京店",
+"lat": 35.7022277,
+"lng": 139.8153012,
+"address": "東京都墨田区太平4-14-6",
+"saved": false,
+"badges": [
+"사우나슐랭 2020 #6"
+],
+"tabelog": "",
+"google": "",
+"priceText": "입욕 ¥600(90분) + 사우나 남 平日 +¥550·주말 +¥600 / 여 +¥350~400 (2시간)",
+"priceLabel": "1인 ¥1,150~1,200",
+"priceMin": 1150,
+"priceMax": 1200,
+"signature": "錦糸町 노포 銭湯 · 남탕 히바재+맥반석 오토로우류 · 여탕 히노키 셀프로우류 · 13℃ 대형 수냉욕",
+"tip": "6:00~9:00 / 11:00~24:30 · 제2·4 월요일 휴무 · 수요일 남녀 교대 · 錦糸町역 도보 6분 · 타투 가능",
+"schedule": "",
+"summary": "錦糸町 노포 銭湯 · 남탕 히바재+맥반석 오토로우류 · 여탕 히노키 셀프로우류 · 13℃ 대형 수냉욕",
+"free": false,
+"days": null,
+"area": "긴시초",
+"tags": [
+"예약불필요"
+],
+"tier": "low",
+"photo": "assets/photos/sauna-koganeyu.jpg",
+"photoCredit": {
+"artist": "妖精書士",
+"license": "CC0",
+"source": "https://commons.wikimedia.org/wiki/File:Koganeyu_Tokyo.jpg"
+}
+},
+{
+"id": "sa14",
+"n": 200,
+"cat": "sauna",
+"catLabel": "사우나",
+"emoji": "♨️",
+"name": "스파 라쿠아",
+"nameJa": "東京ドーム天然温泉 スパ ラクーア",
+"lat": 35.7071329,
+"lng": 139.7529383,
+"address": "東京都文京区春日1-1-1 ラクーアビル 5~9F",
+"saved": false,
+"badges": [
+"사우나슐랭 2019 #7"
+],
+"tabelog": "",
+"google": "",
+"priceText": "입관 ¥3,500(A)~4,700(D) · 앱 할인 ¥2,900~ · 나이트(19시~) ¥2,500~ · 심야 1~6시 +¥2,500",
+"priceLabel": "1인 ¥3,500~4,700",
+"priceMin": 3500,
+"priceMax": 4700,
+"signature": "도쿄돔시티 천연온천 스파 · 2026-10-10 리뉴얼「토토노이 이스 바이킹」 · 중고온 사우나·수냉욕·노천온천",
+"tip": "11:00~다음날 9:00(최종입장 8:00) · 18세 이상 입장(6~17세는 18시까지) · 도쿄돔시티 앱 제시 할인 · 타월·관내복 포함",
+"schedule": "",
+"summary": "도쿄돔시티 천연온천 스파 · 중고온 사우나·수냉욕·노천온천 · 2026-10 리뉴얼",
+"free": false,
+"days": null,
+"area": "혼고",
+"tags": [
+"심야",
+"노천탕"
+],
+"tier": "mid",
+"photo": "assets/photos/sauna-laqua.jpg",
+"photoCredit": {
+"artist": "Kakidai",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:LaQua(Tokyo_Dome_City_).jpg"
+}
+},
+{
+"id": "sa15",
+"n": 201,
+"cat": "sauna",
+"catLabel": "사우나",
+"emoji": "♨️",
+"name": "뉴윙",
+"nameJa": "スパ&カプセル ニューウイング",
+"lat": 35.6940802,
+"lng": 139.8129434,
+"address": "東京都墨田区江東橋2-6-11",
+"saved": false,
+"badges": [
+"사우나슐랭 2018 #3"
+],
+"tabelog": "",
+"google": "",
+"priceText": "보통 ¥2,600(5:00~24:00) · 2시간 ¥2,000 · 4시간 ¥2,300 · 심야(24시~) +¥800",
+"priceLabel": "1인 ¥2,000~2,600",
+"priceMin": 2000,
+"priceMax": 2600,
+"signature": "드라마 「サ道」 성지 · 3종 사우나(ボナサーム·テルマーレ改·からからジール 약 110℃) · 헤엄칠 수 있는 16℃ 冷水池",
+"tip": "5:00~다음날 3:00(3~5시 청소) · 연중무휴 · 남성전용 · 타투 불가 · 錦糸町역 도보 5분 · 캡슐호텔 병설",
+"schedule": "",
+"summary": "드라마 「サ道」 성지 · 3종 사우나 · 헤엄칠 수 있는 16℃ 冷水池 · 남성전용 캡슐호텔",
+"free": false,
+"days": null,
+"area": "긴시초",
+"tags": [
+"남성전용",
+"심야"
+],
+"tier": "mid",
+"photo": "assets/photos/sauna-new-wing.jpg",
+"photoCredit": {
+"artist": "Luoas",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Kylpyhuonesauna.jpg"
+}
+},
+{
+"id": "sa16",
+"n": 202,
+"cat": "sauna",
+"catLabel": "사우나",
+"emoji": "♨️",
+"name": "마루신 스파",
+"nameJa": "天空のアジト マルシンスパ",
+"lat": 35.673683,
+"lng": 139.665896,
+"address": "東京都渋谷区笹塚1-58-6 マルシンビル 10F",
+"saved": false,
+"badges": [
+"사우나슐랭 2018 #5"
+],
+"tabelog": "",
+"google": "",
+"priceText": "2시간 平日 ¥2,000 · 주말 ¥2,600 · 4시간 ¥2,400~3,000 · 朝まで ¥4,200~4,400",
+"priceLabel": "1인 ¥2,000~4,400",
+"priceMin": 2000,
+"priceMax": 4400,
+"signature": "「하늘의 아지트」 10~11F 사우나 특화 2개 층 · 상시 100℃ 사우나·지하수 수냉욕 · 명물 マルシン食堂 사우나 밥",
+"tip": "9:00~다음날 8:00(2:00~5:00 11F 순번 청소) · 남성전용(레이디스데이 있음) · 京王線 笹塚역 도보 2분 · 관내복·타월 포함 · 완전예약 대관 사우나 있음",
+"schedule": "",
+"summary": "「하늘의 아지트」 10~11F 사우나 특화 · 상시 100℃ 사우나·지하수 수냉욕 · マルシン食堂",
+"free": false,
+"days": null,
+"area": "사사즈카",
+"tags": [
+"남성전용",
+"심야"
+],
+"tier": "mid",
+"photo": "assets/photos/sauna-marushin.jpg",
+"photoCredit": {
+"artist": "Shixart1985",
+"license": "CC BY 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Sauna_room_next_to_a_bedroom_in_a_modern_apartment.jpg"
+}
+},
+{
+"id": "sa17",
+"n": 203,
+"cat": "sauna",
+"catLabel": "사우나",
+"emoji": "♨️",
+"name": "타임즈 스파 레스타",
+"nameJa": "タイムズ スパ・レスタ",
+"lat": 35.7288417,
+"lng": 139.7173469,
+"address": "東京都豊島区東池袋4-25-9 タイムズステーション池袋 10~12F",
+"saved": false,
+"badges": [
+"사우나슐랭 2018 #6"
+],
+"tabelog": "",
+"google": "",
+"priceText": "평일 ¥3,150 · 주말·공휴일 ¥3,850 · 특정일(12/26~1/3) +¥1,000",
+"priceLabel": "1인 ¥3,150~3,850",
+"priceMin": 3150,
+"priceMax": 3850,
+"signature": "池袋 タイムズステーション池袋 10~12F 도심 대형 스파 · 사우나·수냉욕·노천온천·릴랙스 라운지",
+"tip": "11:00~다음날 8:30(일요일·연휴 마지막날 22:30까지) · 최종입장 7:30 · 부정기 휴무 · 12/26~1/3 특정일 +¥1,000",
+"schedule": "",
+"summary": "池袋 10~12F 도심 대형 스파 · 사우나·수냉욕·노천온천·릴랙스 라운지",
+"free": false,
+"days": null,
+"area": "이케부쿠로",
+"tags": [
+"심야"
+],
+"tier": "mid",
+"photo": "assets/photos/sauna-resta.jpg",
+"photoCredit": {
+"artist": "Estoniansaunas",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Leil_in_an_Estonian_smoke_sauna.jpg"
+}
+},
+{
+"id": "sa18",
+"n": 204,
+"cat": "sauna",
+"catLabel": "사우나",
+"emoji": "♨️",
+"name": "도시마엔 니와노유",
+"nameJa": "豊島園 庭の湯",
+"lat": 35.7438303,
+"lng": 139.6481385,
+"address": "東京都練馬区向山3-25-1",
+"saved": false,
+"badges": [
+"사우나슐랭 2018 #8"
+],
+"tabelog": "",
+"google": "",
+"priceText": "평일 ¥2,600 · 주말·공휴일 ¥3,300 · 특정일 ¥3,400 · 나이트(18시~) ¥1,800~2,500",
+"priceLabel": "1인 ¥2,600~3,400",
+"priceMin": 2600,
+"priceMax": 3400,
+"signature": "도시마엔 옆 「바데와 천연온천」 · 일본정원 대욕장·노천온천·사우나 · 암반욕 별도",
+"tip": "10:00~23:00(최종접수 22:00) · 중학생 이상 · 12/26~1/3 특정일 요금(일반 ¥3,400) · 都営大江戸線 豊島園역",
+"schedule": "",
+"summary": "도시마엔 옆 「바데와 천연온천」 · 일본정원 대욕장·노천온천·사우나",
+"free": false,
+"days": null,
+"area": "도시마엔",
+"tags": [
+"노천탕"
+],
+"tier": "mid",
+"photo": "assets/photos/sauna-niwanoyu.jpg",
+"photoCredit": {
+"artist": "Abasaa",
+"license": "Public domain",
+"source": "https://commons.wikimedia.org/wiki/File:Toshimaen_Niwa-no-yu.JPG"
+}
 }
 ];
 

@@ -41,7 +41,8 @@
     { key: 'cafe', label: '카페·디저트', emoji: '☕', tier: 'food' },
     { key: 'event', label: '행사', emoji: '🎡', tier: 'place' },
     { key: 'spot', label: '볼거리·명소', emoji: '📸', tier: 'place' },
-    { key: 'stay', label: '사우나·숙소', emoji: '🏨', tier: 'place' },
+    { key: 'sauna', label: '사우나', emoji: '♨️', tier: 'place' },
+    { key: 'stay', label: '숙소·공항', emoji: '🏨', tier: 'place' },
   ];
   const TOKYO_TIERS = [
     { key: 'all', label: '전체' },
@@ -50,14 +51,15 @@
     { key: 'region', label: '지역', emoji: '🗺' },
   ];
 
-  /* 지역 9권역 — data.js의 area 값을 권역으로 묶는다 */
+  /* 지역 10권역 — data.js의 area 값을 권역으로 묶는다 */
   const TOKYO_REGIONS = [
-    { key: 'asakusa', label: '아사쿠사', areas: ['아사쿠사', '구라마에'] },
-    { key: 'shibuya', label: '시부야·하라주쿠', areas: ['시부야', '하라주쿠', '요요기공원', '오모테산도', '에비스'] },
-    { key: 'shinjuku', label: '신주쿠', areas: ['신주쿠', '가부키초', '니시신주쿠', '다카다노바바', '요츠야'] },
+    { key: 'asakusa', label: '아사쿠사', areas: ['아사쿠사', '구라마에', '긴시초'] },
+    { key: 'shibuya', label: '시부야·하라주쿠', areas: ['시부야', '하라주쿠', '요요기공원', '오모테산도', '에비스', '센다가야', '사사즈카'] },
+    { key: 'shinjuku', label: '신주쿠', areas: ['신주쿠', '가부키초', '니시신주쿠', '다카다노바바', '요츠야', '가구라자카'] },
     { key: 'ueno', label: '우에노·아키바', areas: ['우에노', '아키하바라', '오카치마치', '유시마', '혼고', '카메이도'] },
     { key: 'ginza', label: '긴자·도쿄역', areas: ['긴자', '히가시긴자', '유라쿠초', '마루노우치', '도쿄역', '니혼바시', '교바시', '츠키지', '가야바초', '몬젠나카초', '도요스', '간다', '간다·진보초', '이다바시', '신토미초'] },
-    { key: 'akasaka', label: '아카사카·타카나와', areas: ['아카사카', '롯폰기', '미나토', '미타', '아자부주반', '신바시', '시나가와', '타카나와', '가마타'] },
+    { key: 'akasaka', label: '아카사카·타카나와', areas: ['아카사카', '롯폰기', '미나토', '미타', '아자부주반', '신바시', '시나가와', '타카나와', '가마타', '오이마치'] },
+    { key: 'ikebukuro', label: '이케부쿠로·네리마', areas: ['이케부쿠로', '도시마엔'] },
     { key: 'odaiba', label: '오다이바', areas: ['오다이바'] },
     { key: 'enoshima', label: '에노시마·가마쿠라', areas: ['에노시마', '가마쿠라'] },
     { key: 'yokohama', label: '요코하마', areas: ['요코하마'] },
@@ -67,7 +69,7 @@
     udon: '#5B8C57', teppan: '#8C3B2E', sukiyaki: '#B0453C', yakitori: '#C2662B',
     unagi: '#96702F', don: '#6B7F3A', gyoza: '#A65A2E',
     izakaya: '#B0503F', cafe: '#6F5A4E',
-    event: '#8A5CF0', spot: '#2F8F6B', stay: '#2C9A8A',
+    event: '#8A5CF0', spot: '#2F8F6B', sauna: '#2C9A8A', stay: '#5B6ABF',
   };
   const KR_LABELS = {};
   (KR_META.cats || []).forEach(c => { KR_LABELS['kr_' + c.key] = c; });
@@ -93,7 +95,7 @@
   let REGION_BY_KEY = {};
   let AREA_REGION = {};
   let CAT_COLOR = TOKYO_COLORS;
-  let STAY_EMOJI = { 's50': '🏨', 's51': '♨️', 's52': '✈️' };
+  let STAY_EMOJI = { 's50': '🏨', 's52': '✈️' };
 
   const regionOf = p => edition === 'kr' ? (p.region || null) : (AREA_REGION[p.area] || null);
   const inRegion = (p, key) => !!key && (edition === 'kr'
@@ -162,7 +164,7 @@
       AREA_REGION = {};
       REGIONS.forEach(r => (r.areas || []).forEach(a => { AREA_REGION[a] = r.key; }));
       CAT_COLOR = TOKYO_COLORS;
-      STAY_EMOJI = { 's50': '🏨', 's51': '♨️', 's52': '✈️' };
+      STAY_EMOJI = { 's50': '🏨', 's52': '✈️' };
       HOME = { center: { lat: 35.667, lng: 139.740 }, zoom: window.innerWidth < 900 ? 13 : 14 };
     }
     CAT_BY_KEY = Object.fromEntries(CATS.map(c => [c.key, c]));
@@ -262,7 +264,7 @@
   }
 
   // 권역 안에서는 행사·볼거리·사우나가 앞, 음식이 뒤. 날짜를 고른 날은 그 날 열리는 행사가 맨 앞.
-  const typeRank = p => p.cat === 'event' ? 0 : p.cat === 'spot' ? 1 : p.cat === 'stay' ? 2 : 3;
+  const typeRank = p => p.cat === 'event' ? 0 : p.cat === 'spot' ? 1 : (p.cat === 'sauna' || p.cat === 'stay') ? 2 : 3;
 
   function results() {
     let list = P.filter(matches);
@@ -603,7 +605,7 @@
     </div>` : `<div class="foot">
       <p>도쿄 12월 말 5인 여행 · 2026.12.27–31 · ${P.length}곳</p>
       <p class="credits">사진 = Wikimedia Commons (CC BY-SA · CC0 · 퍼블릭도메인). 카드를 열면 작가·라이선스가 나옵니다.<br>지도 © Google</p>
-      <p class="credits">가격·영업시간은 2026-12-13~15에 확인한 값입니다. 방문 전 매장에 한 번 더 확인하세요.</p>
+      <p class="credits">가격·영업시간은 2026-12-13~20에 확인한 값입니다. 방문 전 매장에 한 번 더 확인하세요.</p>
     </div>`);
 
 
