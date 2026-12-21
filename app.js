@@ -289,20 +289,18 @@
   // 점은 그 날 실제 일정(지역 블록이나 장소)이 하나라도 있을 때만. 26·30·31은 메모만 있어 비어 있다.
   function dayHasPlan(d) { return planBlocks(d).length > 0; }
 
-  // 서울에서는 날짜 대신 에디션 표시만 — 칩은 바로 아래 테마·구역 줄이 맡는다
-  function editionSwitchHTML() {
-    return `<div class="edsw" role="tablist" aria-label="도시 선택">
-      <button class="edbtn ${edition === 'jp' ? 'on' : ''}" data-ed="jp" role="tab" aria-selected="${edition === 'jp'}">
+  // 도시 토글은 날짜 스트립 바깥(#edSw)에 고정하고, 스트립은 오른쪽 남은 너비만 가로로 스크롤한다
+  function editionButtonsHTML() {
+    return `<button class="edbtn ${edition === 'jp' ? 'on' : ''}" data-ed="jp" role="tab" aria-selected="${edition === 'jp'}">
         <em>🇯🇵</em><span>도쿄</span>
       </button>
       <button class="edbtn ${edition === 'kr' ? 'on' : ''}" data-ed="kr" role="tab" aria-selected="${edition === 'kr'}">
         <em>🇰🇷</em><span>서울</span>
-      </button>
-    </div>`;
+      </button>`;
   }
 
   function bindEditionSwitch() {
-    document.querySelectorAll('#dateStrip .edbtn').forEach(b => {
+    document.querySelectorAll('#edSw .edbtn').forEach(b => {
       b.onclick = () => {
         const k = b.dataset.ed;
         if (k === edition) {
@@ -317,16 +315,16 @@
   }
 
   function renderDates() {
+    const sw = $('#edSw');
     const wrap = $('#dateStrip');
     document.body.dataset.edition = edition;
+    sw.innerHTML = editionButtonsHTML();
+    bindEditionSwitch();
     if (edition === 'kr') {
-      wrap.innerHTML = editionSwitchHTML() +
-        `<span class="ednote">네이버 히든아카이브 · 핫플 · ${P.length}곳</span>`;
-      bindEditionSwitch();
+      wrap.innerHTML = `<span class="ednote">네이버 히든아카이브 · 핫플 · ${P.length}곳</span>`;
       return;
     }
-    wrap.innerHTML = editionSwitchHTML() +
-      DAYS.map(d => {
+    wrap.innerHTML = DAYS.map(d => {
         const cfg = DAY_CFG[d] || {};
         const has = dayHasPlan(d);
         return `
@@ -335,7 +333,6 @@
           <span class="day-n">${d}</span>
         </button>`;
       }).join('');
-    bindEditionSwitch();
     wrap.querySelectorAll('.day').forEach(b => b.onclick = () => {
       const v = b.dataset.day;
       stopPlayback(true);
