@@ -1624,46 +1624,62 @@
     return out;
   }
 
-  // 그 날의 루트 전체: 블록 안 장소 이동 + 블록 간 실제 노선/도보/차량 세그먼트.
+  // 그 날의 루트 전체: 블록 i 안 장소 이동 → 블록 i → i+1 이동을 날짜 순서 그대로 이어 붙인다.
+  // (예전에는 모든 블록의 '안 도보'를 먼저 쌓고 이동 구간을 뒤에 붙여, 재생이 동네를 건너뛰며 걸은 뒤에야 지하철을 탔다)
   function buildRouteModel(day) {
     const blocks = planBlocks(day);
     const items = [];
     const stations = new Map();
     const usedLines = [], seenLine = new Set();
     const blockPts = blocks.map(blockPoint);
-    const lastPts = [];
-    blocks.forEach((b, i) => {
-      const bp = blockPts[i];
-      if (!bp) { lastPts[i] = null; return; }
-      let cur = { lat: bp.lat, lng: bp.lng }, curName = b.name;
-      (b.places || []).forEach(id => {
-        const p = byId[id]; if (!p) return;
-        const pt = { lat: p.lat, lng: p.lng };
-        const d = distM(cur, pt) || 0;
-        if (d > 1) {
-          const min = Math.max(1, Math.round(d / 80));
-          items.push({
-            kind: 'within', blockIdx: i, color: WITHIN_COLOR, dash: false,
-            path: [cur, pt], fromName: curName, toName: p.name, icon: '🚶', min,
-            bannerText: `🚶 ${b.name} 안 도보 · ${min}분`, tag: `도보 · ${min}분`,
-          });
-        }
-        cur = pt; curName = p.name;
+    const addTransitStation = s => {
+      if (s.kind !== 'transit') return;
+      const line = TRIP_LINES[s.line];
+      if (line && !seenLine.has(s.line)) { seenLine.add(s.line); usedLines.push(line); }
+      [s.fromName, s.toName].forEach(nm => {
+        const sp = stationPt(nm); if (!sp) return;
+        let st = stations.get(nm);
+        if (!st) { st = { name: nm, lat: sp.lat, lng: sp.lng, lines: new Set(), color: s.color }; stations.set(nm, st); }
+        if (line) st.lines.add(line.short || line.name);
+        if (s.color) st.color = s.color;
       });
-      lastPts[i] = cur;
-    });
-    for (let i = 0; i < blocks.length - 1; i++) {
-      const a = blockPts[i], b = blockPts[i + 1];
-      if (!a || !b) continue;
-      const start = lastPts[i] || a;
+    };
+    for (let i = 0; i < blocks.length; i++) {
+      const blk = blocks[i];
+      const bp = blockPts[i];
+      let lastPt = null;
+      if (bp) {
+        // 1) 블록 i 안 장소 이동
+        let cur = { lat: bp.lat, lng: bp.lng }, curName = blk.name;
+        (blk.places || []).forEach(id => {
+          const p = byId[id]; if (!p) return;
+          const pt = { lat: p.lat, lng: p.lng };
+          const d = distM(cur, pt) || 0;
+          if (d > 1) {
+            const min = Math.max(1, Math.round(d / 80));
+            items.push({
+              kind: 'within', blockIdx: i, color: WITHIN_COLOR, dash: false,
+              path: [cur, pt], fromName: curName, toName: p.name, icon: '🚶', min,
+              bannerText: `🚶 ${blk.name} 안 도보 · ${min}분`, tag: `도보 · ${min}분`,
+            });
+          }
+          cur = pt; curName = p.name;
+        });
+        lastPt = cur;
+      }
+      // 2) 블록 i → i+1 이동 구간은 블록 i 안 도보 바로 뒤에 잇는다
+      if (i >= blocks.length - 1) continue;
+      const nextPt = blockPts[i + 1];
+      if (!bp || !nextPt) continue;
+      const start = lastPt || bp;
       const def = findTransitLeg(day, blocks, i);
-      const segs = def ? resolveLeg(def, start, b) : null;
+      const segs = def ? resolveLeg(def, start, nextPt) : null;
       if (!segs || !segs.length) {
-        const leg = legOf(a, b);
+        const leg = legOf(bp, nextPt);
         const min = leg ? leg.train : 10;
         items.push({
-          kind: 'fallback', color: WITHIN_COLOR, dash: false, path: [start, b],
-          fromName: blocks[i].name, toName: blocks[i + 1].name, icon: '🚇', min, stopIdx: i + 1,
+          kind: 'fallback', color: WITHIN_COLOR, dash: false, path: [start, nextPt],
+          fromName: blk.name, toName: blocks[i + 1].name, icon: '🚇', min, stopIdx: i + 1,
           bannerText: `🚇 ${leg && leg.mode === 'walk' ? '도보' : '이동'} 약 ${min}분`,
           tag: `이동 · ${min}분`,
         });
@@ -1672,16 +1688,7 @@
       segs.forEach((s, si) => {
         s.stopIdx = si === segs.length - 1 ? i + 1 : i;
         items.push(s);
-        if (s.kind !== 'transit') return;
-        const line = TRIP_LINES[s.line];
-        if (line && !seenLine.has(s.line)) { seenLine.add(s.line); usedLines.push(line); }
-        [s.fromName, s.toName].forEach(nm => {
-          const sp = stationPt(nm); if (!sp) return;
-          let st = stations.get(nm);
-          if (!st) { st = { name: nm, lat: sp.lat, lng: sp.lng, lines: new Set(), color: s.color }; stations.set(nm, st); }
-          if (line) st.lines.add(line.short || line.name);
-          if (s.color) st.color = s.color;
-        });
+        addTransitStation(s);
       });
     }
     items.forEach(it => {
