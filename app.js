@@ -335,8 +335,10 @@
       }).join('');
     wrap.querySelectorAll('.day').forEach(b => b.onclick = () => {
       const v = b.dataset.day;
+      const d = v === 'all' ? null : +v;
       stopPlayback(true);
-      state.day = v === 'all' ? null : +v;
+      // 이미 고른 날짜를 다시 누르면 전체 보기로
+      state.day = (d !== null && d === state.day) ? null : d;
       state.planTab = 'plan';
       fitPending = true;             // 날짜를 고를 때만 루트에 맞춘다
       if (state.view !== 'list') {   // 가고싶음 탭에 있었어도 날짜를 고르면 그 날 일정으로
@@ -345,7 +347,7 @@
         document.querySelectorAll('#tabbar button').forEach(x => x.classList.toggle('on', x.dataset.view === 'list'));
       }
       renderDates(); renderAll();
-      if (+v === state.day) syncMapCats();
+      syncMapCats();
     });
   }
 
