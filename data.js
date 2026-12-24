@@ -7262,6 +7262,411 @@ window.PLACES = [
 "license": "Public domain",
 "source": "https://commons.wikimedia.org/wiki/File:Toshimaen_Niwa-no-yu.JPG"
 }
+},
+{
+"id": "c01",
+"n": 205,
+"cat": "ramen",
+"catLabel": "라멘",
+"emoji": "🍜",
+"name": "도톤보리 카무쿠라 신주쿠점",
+"nameJa": "どうとんぼり神座 新宿店",
+"lat": 35.6943956,
+"lng": 139.70208,
+"address": "東京都新宿区歌舞伎町1-14-1",
+"saved": false,
+"badges": [
+"구글 4.0(2,338)"
+],
+"tabelog": "",
+"google": "4.0(2,338)",
+"priceText": "오이시이 라멘 ¥760~ · 1인 ¥760~1,300",
+"priceLabel": "1인 ¥760~1,300",
+"priceMin": 760,
+"priceMax": 1300,
+"signature": "오이시이 라멘(닭·돼지·야채 국물에 배추·차슈) — 도톤보리 발 야식 라멘 체인",
+"hours": "매일 10:00~익일 08:00",
+"tip": "歌舞伎町 1-14-1, 가부키초 타워 근처. 10:00~익일 08:00이라 새벽 해장에 좋다. 시부야점은 12/27까지 리뉴얼 휴업이라 대표 지점은 신주쿠점.",
+"schedule": "",
+"summary": "오이시이 라멘(닭·돼지·야채 국물에 배추·차슈) — 도톤보리 발 야식 라멘 체인",
+"free": false,
+"days": null,
+"area": "가부키초",
+"tags": [
+"심야",
+"야식"
+],
+"tier": "low",
+"photo": "assets/photos/kamukura-shinjuku.jpg",
+"photoCredit": {
+"artist": "くろふね",
+"license": "CC BY 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:どうとんぼり神座中野サンモール店おいしいラーメン20240828-P1056716.jpg"
+}
+},
+{
+"id": "c02",
+"n": 206,
+"cat": "ramen",
+"catLabel": "라멘",
+"emoji": "🍜",
+"name": "마치다쇼텐 시부야점",
+"nameJa": "横浜家系ラーメン 町田商店 渋谷店",
+"lat": 35.6623354,
+"lng": 139.6974593,
+"address": "東京都渋谷区宇田川町11-6 渋谷宇田川KKビル",
+"saved": false,
+"badges": [
+"구글 3.7(665)"
+],
+"tabelog": "",
+"google": "3.7(665)",
+"priceText": "라멘 ¥880 · MAX 라멘 ¥1,160 · 1인 ¥880~1,500",
+"priceLabel": "1인 ¥880~1,500",
+"priceMin": 880,
+"priceMax": 1500,
+"signature": "요코하마 이에케 라멘(돈코츠 쇼유) — 밥 무료 리필",
+"hours": "매일 11:00~익일 03:00",
+"tip": "宇田川町 11-6, 시부야 센터가이 안쪽. 12/27~29 모두 11:00~익일 3:00. 라멘 ¥880·味玉ラーメン ¥1,000·MAX ¥1,160, 밥 무료.",
+"schedule": "",
+"summary": "요코하마 이에케 라멘(돈코츠 쇼유) — 밥 무료 리필",
+"free": false,
+"days": null,
+"area": "시부야",
+"tags": [
+"심야"
+],
+"tier": "low",
+"photo": "assets/photos/machida-shoten-shibuya.jpg",
+"photoCredit": {
+"artist": "W32",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:町田商店渋谷店「ラーメン」.jpg"
+}
+},
+{
+"id": "c03",
+"n": 207,
+"cat": "ramen",
+"catLabel": "라멘",
+"emoji": "🍜",
+"name": "모코탄멘 나카모토 신주쿠점",
+"nameJa": "蒙古タンメン中本 新宿店",
+"lat": 35.695727,
+"lng": 139.698164,
+"address": "東京都新宿区西新宿7-8-11 美笠ビル B1F",
+"saved": false,
+"badges": [
+"구글 4.0(2,836)"
+],
+"tabelog": "",
+"google": "4.0(2,836)",
+"priceText": "몽골탄멘 ¥800~ · 1인 ¥800~1,500",
+"priceLabel": "1인 ¥800~1,500",
+"priceMin": 800,
+"priceMax": 1500,
+"signature": "몽골탄멘(된장 탄멘에 매콤 마파두부) · 북극라멘",
+"hours": "매일 10:00~23:00",
+"tip": "西新宿7-8-11 美笠ビル B1, 신주쿠역 서쪽 출구 도보 약 5분. 점심 줄서기 있음. 꽤 매우니 매운맛 초보는 몽골탄멘부터.",
+"schedule": "",
+"summary": "몽골탄멘(된장 탄멘에 매콤 마파두부) · 북극라멘",
+"free": false,
+"days": null,
+"area": "니시신주쿠",
+"tags": [
+"줄서기"
+],
+"tier": "low",
+"photo": "assets/photos/nakamoto-shinjuku.jpg",
+"photoCredit": {
+"artist": "くろふね",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:蒙古タンメン（蒙古タンメン中本品川店）.jpg"
+}
+},
+{
+"id": "c04",
+"n": 208,
+"cat": "ramen",
+"catLabel": "라멘",
+"emoji": "🍜",
+"name": "라멘 카이리키야 시부야 미야마스자카점",
+"nameJa": "京都北白川ラーメン魁力屋 渋谷宮益坂店",
+"lat": 35.6595962,
+"lng": 139.703762,
+"address": "東京都渋谷区渋谷2-19-15 宮益坂ビルディング 1F 105区画",
+"saved": false,
+"badges": [
+"구글 3.8(214)"
+],
+"tabelog": "",
+"google": "3.8(214)",
+"priceText": "교토 배지 쇼유 라멘 ¥880~ · 1인 ¥880~1,400",
+"priceLabel": "1인 ¥880~1,400",
+"priceMin": 880,
+"priceMax": 1400,
+"signature": "교토 배지(背脂) 쇼유 라멘 · 굵은 면·차슈·구운 파",
+"hours": "매일 10:30~24:00 (L.O. 23:45)",
+"tip": "渋谷2-19-15 宮益坂빌딩 1F, 시부야역 미야마스자카 입구 바로. 모바일 오더·셀프 계산. 교자·볶음밥 세트.",
+"schedule": "",
+"summary": "교토 배지(背脂) 쇼유 라멘 · 굵은 면·차슈·구운 파",
+"free": false,
+"days": null,
+"area": "시부야",
+"tags": [],
+"tier": "low",
+"photo": "assets/photos/kairikiya-shibuya.jpg",
+"photoCredit": {
+"artist": "円周率３パーセント",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:名古屋市瑞穂区豊岡通3_ラーメン魁力屋瑞穂店_20240904_1717.jpg"
+}
+},
+{
+"id": "c05",
+"n": 209,
+"cat": "ramen",
+"catLabel": "라멘",
+"emoji": "🍜",
+"name": "히다카야 신주쿠 야스쿠니도리점",
+"nameJa": "日高屋 新宿靖国通り店",
+"lat": 35.6934024,
+"lng": 139.7010354,
+"address": "東京都新宿区新宿3-23-11 新宿Ksビル 1F",
+"saved": false,
+"badges": [
+"구글 3.5(319)"
+],
+"tabelog": "",
+"google": "3.5(319)",
+"priceText": "중화소바 ¥420~ · 세트 ¥700~1,100 · 1인 ¥420~1,100",
+"priceLabel": "1인 ¥420~1,100",
+"priceMin": 420,
+"priceMax": 1100,
+"signature": "중화소바 · 탄멘 · 교자 · 볶음밥 — 24시간 중화식당",
+"hours": "24시간 영업",
+"tip": "新宿3-23-11 1F, 신주쿠 3초메역 도보 1분. 24시간이라 새벽 야식·해장에 좋다. 라멘·교자·볶음밥 전부 저렴.",
+"schedule": "",
+"summary": "중화소바 · 탄멘 · 교자 · 볶음밥 — 24시간 중화식당",
+"free": false,
+"days": null,
+"area": "신주쿠",
+"tags": [
+"24시간",
+"가성비"
+],
+"tier": "low",
+"photo": "assets/photos/hidakaya-shinjuku.jpg",
+"photoCredit": {
+"artist": "経済特区",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:日高屋新宿靖国通り店IMG_20220108_04.jpg"
+}
+},
+{
+"id": "c06",
+"n": 210,
+"cat": "tonkatsu",
+"catLabel": "돈카츠",
+"emoji": "🐷",
+"name": "돈카츠 마이센 아오야마 본점",
+"nameJa": "とんかつ まい泉 青山本店",
+"lat": 35.667925,
+"lng": 139.7115365,
+"address": "東京都渋谷区神宮前4-8-5",
+"saved": false,
+"badges": [
+"구글 4.4(5,355)"
+],
+"tabelog": "",
+"google": "4.4(5,355)",
+"priceText": "런치 로스카츠 정식 ¥1,280~ · 흑돼지 정식 ¥3,500~ · 1인 ¥1,300~3,900",
+"priceLabel": "1인 ¥1,300~3,900",
+"priceMin": 1300,
+"priceMax": 3900,
+"signature": "로스카츠·히레카츠 정식과 히레카츠 산도(테이크아웃) — 1965년 창업",
+"hours": "매일 11:00~21:00",
+"tip": "神宮前4-8-5, 오모테산도역 도보 약 3분. 12/27~29 매일 11:00~21:00. 로스카츠 정식 ¥1,280~, 흑돼지 정식 ¥3,500~. 웨이팅 있으면 14시 후가 덜 붐빈다.",
+"schedule": "",
+"summary": "로스카츠·히레카츠 정식과 히레카츠 산도(테이크아웃) — 1965년 창업",
+"free": false,
+"days": null,
+"area": "오모테산도",
+"tags": [
+"런치",
+"포장"
+],
+"tier": "low",
+"photo": "assets/photos/maisen-aoyama.jpg",
+"photoCredit": {
+"artist": "思弦 張",
+"license": "CC BY 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:まい泉_(8352540600).jpg"
+}
+},
+{
+"id": "c07",
+"n": 211,
+"cat": "tonkatsu",
+"catLabel": "돈카츠",
+"emoji": "🐷",
+"name": "돈카츠 톤친칸 신주쿠",
+"nameJa": "とんかつの店 豚珍館",
+"lat": 35.6895624,
+"lng": 139.6967792,
+"address": "東京都新宿区西新宿1-13-8 高橋ビル 2F",
+"saved": false,
+"badges": [
+"구글 4.0(3,116)"
+],
+"tabelog": "",
+"google": "4.0(3,116)",
+"priceText": "톤카츠 정식 ¥1,230 · 로스(상) ¥1,380 · 히레 ¥1,580 · 1인 ¥910~1,600",
+"priceLabel": "1인 ¥910~1,600",
+"priceMin": 910,
+"priceMax": 1600,
+"signature": "200g 두툼한 톤카츠 정식 — 밥·돈지루 무한 리필, 1977년 창업",
+"hours": "월~토 11:00~15:00 / 17:00~21:30 (일·공휴일 휴무)",
+"tip": "⚠️ 12/27(일)은 정기휴무 — 28·29(월·화)만 영업. 신주쿠역 서쪽 출구 도보 3분, 高橋ビル 2F. 현금만, 점심은 줄서기.",
+"schedule": "",
+"summary": "200g 두툼한 톤카츠 정식 — 밥·돈지루 무한 리필, 1977년 창업",
+"free": false,
+"days": null,
+"area": "니시신주쿠",
+"tags": [
+"줄서기",
+"현금만",
+"가성비"
+],
+"tier": "low",
+"photo": "assets/photos/tonchinkan-shinjuku.jpg",
+"photoCredit": {
+"artist": "Jun Ohwada",
+"license": "CC BY 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Tenderloin_tonkatsu_by_june29_in_Shinjuku,_Tokyo.jpg"
+}
+},
+{
+"id": "c08",
+"n": 212,
+"cat": "ramen",
+"catLabel": "라멘",
+"emoji": "🍜",
+"name": "AFURI 시부야 도겐자카점",
+"nameJa": "AFURI 渋谷道玄坂",
+"lat": 35.6570682,
+"lng": 139.6960173,
+"address": "東京都渋谷区道玄坂1-19-12 ReRaiMa渋谷道玄坂 1F",
+"saved": false,
+"badges": [
+"구글 4.8(4,568)"
+],
+"tabelog": "",
+"google": "4.8(4,568)",
+"priceText": "유자시오 라멘 ¥1,390 · 가케 라멘 ¥990 · 1인 ¥990~1,800",
+"priceLabel": "1인 ¥990~1,800",
+"priceMin": 990,
+"priceMax": 1800,
+"signature": "유자시오 라멘(닭·해산물 담려 스프에 유자 향) — 아후리산 천연수",
+"hours": "월·화·목·일 11:00~23:00 / 수 11:00~16:30 / 금·토 11:00~익일 05:00",
+"tip": "道玄坂 1-19-12, 시부야역 도보 약 5분. 12/27(일)·28(월)·29(화) 모두 11:00~23:00. 입구 자동발권기 주문.",
+"schedule": "",
+"summary": "유자시오 라멘(닭·해산물 담려 스프에 유자 향) — 아후리산 천연수",
+"free": false,
+"days": null,
+"area": "시부야",
+"tags": [
+"줄서기"
+],
+"tier": "low",
+"photo": "assets/photos/afuri-shibuya.jpg",
+"photoCredit": {
+"artist": "Richard, enjoy my life!",
+"license": "CC BY-SA 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:AFURI_新宿_(39573231501).jpg"
+}
+},
+{
+"id": "c09",
+"n": 213,
+"cat": "unagi",
+"catLabel": "장어·텐동",
+"emoji": "🍱",
+"name": "우에노 이즈에이 본점",
+"nameJa": "鰻割烹 伊豆栄 本店",
+"lat": 35.709671,
+"lng": 139.7726906,
+"address": "東京都台東区上野2-12-22",
+"saved": false,
+"badges": [
+"구글 4.1(3,248)"
+],
+"tabelog": "",
+"google": "4.1(3,248)",
+"priceText": "우나重 松 ¥3,960 / 竹 ¥5,060 / 梅 ¥6,160 · 1인 ¥3,960~6,160",
+"priceLabel": "1인 ¥3,960~6,160",
+"priceMin": 3960,
+"priceMax": 6160,
+"signature": "에도마에 장어 우나重 — 에도시대부터 이어온 우에노 장어 노포",
+"hours": "매일 11:00~21:00",
+"tip": "上野2-12-22, 게이세이우에노역·우에노히로코지역 도보 약 3분. 12/27~29 매일 11:00~21:00. 우나重 松 ¥3,960~梅 ¥6,160, 개인실은 예약.",
+"schedule": "",
+"summary": "에도마에 장어 우나重 — 에도시대부터 이어온 우에노 장어 노포",
+"free": false,
+"days": null,
+"area": "우에노",
+"tags": [
+"노포",
+"장어"
+],
+"tier": "mid",
+"photo": "assets/photos/izuei-ueno.jpg",
+"photoCredit": {
+"artist": "中仮屋",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:うな重.jpg"
+}
+},
+{
+"id": "c10",
+"n": 214,
+"cat": "udon",
+"catLabel": "우동·기타",
+"emoji": "🍲",
+"name": "츠키시마 몬자 코보레야 아사쿠사점",
+"nameJa": "月島もんじゃ こぼれや 浅草",
+"lat": 35.7121648,
+"lng": 139.7946345,
+"address": "東京都台東区浅草1-28-1",
+"saved": false,
+"badges": [
+"구글 4.8(2,594)"
+],
+"tabelog": "",
+"google": "4.8(2,594)",
+"priceText": "몬자 ¥968~3,179 · 1인 ¥1,500~3,000",
+"priceLabel": "1인 ¥1,500~3,000",
+"priceMin": 1500,
+"priceMax": 3000,
+"signature": "숙성 해산물 육수 몬자 · 명란떡 몬자 · 해산물 코보레야 極",
+"hours": "일 10:30~23:00 / 월 10:30~22:00 / 화~금 11:00~23:00 / 토 10:30~23:00 (수 11:00~20:00)",
+"tip": "浅草1-28-1, 아사쿠사역 도보 약 3분. 12/27(일) 10:30~23:00, 28(월) 10:30~22:00, 29(화) 11:00~23:00. 5인은 예약 권장, 서비스료 10%.",
+"schedule": "",
+"summary": "숙성 해산물 육수 몬자 · 명란떡 몬자 · 해산물 코보레야 極",
+"free": false,
+"days": null,
+"area": "아사쿠사",
+"tags": [
+"몬자",
+"예약가능"
+],
+"tier": "low",
+"photo": "assets/photos/koboreya-asakusa.jpg",
+"photoCredit": {
+"artist": "Douglas P Perkins",
+"license": "CC BY 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Monjayaki_on_the_teppan.jpg"
+}
 }
 ];
 
