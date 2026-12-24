@@ -479,7 +479,9 @@
 
   /* ---------- 카드 ---------- */
   const isHigh = p => (p.badges || []).some(b => /하이엔드/.test(b));
+  const isBrand = p => p.brand === true;
   const bdCls = b => /하이엔드/.test(b) ? 'high'
+    : /브랜드/.test(b) ? 'brand'
     : /^타베로그/.test(b) ? 'tabelog'
     : /미슐랭/.test(b) ? 'michelin'
     : /백명점|TOP5000|Bronze|어워드/.test(b) ? 'hyakumei'
@@ -487,8 +489,9 @@
 
   function badgeHTML(p) {
     const out = [];
-    // 하이엔드 딱지는 언제나 맨 앞에, 잘리지 않게
+    // 하이엔드·브랜드 딱지는 언제나 맨 앞에, 잘리지 않게
     if (isHigh(p)) out.push(`<span class="bd high">💎 하이엔드</span>`);
+    if (isBrand(p)) out.push(`<span class="bd brand">🏷️ 브랜드</span>`);
     if (p.priceLabel) out.push(`<span class="bd price">${esc(p.priceLabel)}</span>`);
     (p.badges || []).forEach(b => {
       if (b === '저장' || /하이엔드/.test(b)) return;
@@ -990,7 +993,7 @@
           ${p.priceLabel ? `<span><svg class="ic" viewBox="0 0 24 24"><path d="M7 5l5 7 5-7M7 13h10M7 17h10"/></svg>${esc(p.priceText || p.priceLabel)}</span>` : ''}
           ${evDays ? `<span><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16"/></svg>${evDays}</span>` : ''}
         </div>
-        ${(p.badges && p.badges.length) ? `<div class="badges" style="margin-top:10px">${p.badges.map(b =>
+        ${(isHigh(p) || isBrand(p) || (p.badges && p.badges.length)) ? `<div class="badges" style="margin-top:10px">${isHigh(p) ? '<span class="bd high">💎 하이엔드</span>' : ''}${isBrand(p) ? '<span class="bd brand">🏷️ 브랜드</span>' : ''}${(p.badges || []).filter(b => !/하이엔드/.test(b)).map(b =>
           `<span class="bd ${bdCls(b)}">${esc(b)}</span>`).join('')}</div>` : ''}
 
         <div class="sh-cards">

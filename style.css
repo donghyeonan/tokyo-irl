@@ -199,6 +199,11 @@ img{display:block}
   background:linear-gradient(135deg,#F6E3A8,#E0B94F 55%,#C89A2A);color:#3B2A06;font-weight:750;
   box-shadow:0 0 0 1px rgba(160,120,20,.28) inset;
 }
+/* 🏷️ 브랜드: 중립적인 슬레이트 띠지 (하이엔드 금색과 구분) */
+.bd.brand{
+  background:linear-gradient(135deg,#EDF0F5,#D5DCE8 55%,#BCC7D9);color:#2E3A4F;font-weight:750;
+  box-shadow:0 0 0 1px rgba(60,80,110,.22) inset;
+}
 .he-mark{
   position:absolute;left:0;right:0;top:0;font-size:9px;font-weight:750;line-height:1.55;
   text-align:center;letter-spacing:-.02em;color:#3B2A06;padding:1px 0;

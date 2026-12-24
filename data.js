@@ -108,6 +108,7 @@ window.PLACES = [
 "area": "시부야",
 "tags": [],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/tsukemen-gonokami.jpg",
 "photoCredit": {
 "artist": "Andy Li",
@@ -183,6 +184,7 @@ window.PLACES = [
 "area": "아사쿠사",
 "tags": [],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/ippudo.jpg",
 "photoCredit": {
 "artist": "そらみみ",
@@ -223,6 +225,7 @@ window.PLACES = [
 "24시간"
 ],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/ichiran.jpg",
 "photoCredit": {
 "artist": "Jkr2255",
@@ -263,6 +266,7 @@ window.PLACES = [
 "심야"
 ],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/hakata-tenjin.jpg",
 "photoCredit": {
 "artist": "Guilhem Vellut from Paris, France",
@@ -303,6 +307,7 @@ window.PLACES = [
 "24시간"
 ],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/ramen-nagi.jpg",
 "photoCredit": {
 "artist": "Zheng Zhou",
@@ -421,6 +426,7 @@ window.PLACES = [
 "줄서기"
 ],
 "tier": "mid",
+"brand": true,
 "photo": "assets/photos/ginza-onodera.jpg",
 "photoCredit": {
 "artist": "Marek Ślusarczyk (Tupungato) Photo portfolio",
@@ -460,6 +466,7 @@ window.PLACES = [
 "줄서기"
 ],
 "tier": "mid",
+"brand": true,
 "photo": "assets/photos/nemuro-hanamaru.jpg",
 "photoCredit": {
 "artist": "Benjamin Hollis from Seattle, WA, USA",
@@ -497,6 +504,7 @@ window.PLACES = [
 "area": "시나가와",
 "tags": [],
 "tier": "mid",
+"brand": true,
 "photo": "assets/photos/triton.jpg",
 "photoCredit": {
 "artist": "Andy Li",
@@ -536,6 +544,7 @@ window.PLACES = [
 "예약"
 ],
 "tier": "mid",
+"brand": true,
 "photo": "assets/photos/manten-sushi.jpg",
 "photoCredit": {
 "artist": "Yumi Kimura",
@@ -573,6 +582,7 @@ window.PLACES = [
 "area": "시부야",
 "tags": [],
 "tier": "mid",
+"brand": true,
 "photo": "assets/photos/sushi-tokyo-ten.jpg",
 "photoCredit": {
 "artist": "Tim Reckmann from Hamm, Deutschland",
@@ -692,6 +702,7 @@ window.PLACES = [
 "area": "시부야",
 "tags": [],
 "tier": "mid",
+"brand": true,
 "photo": "assets/photos/sushino-midori.jpg",
 "photoCredit": {
 "artist": "Joli Rumi",
@@ -733,6 +744,7 @@ window.PLACES = [
 "5인 가능"
 ],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/hinatomaru.jpg",
 "photoCredit": {
 "artist": "RuinDig/Yuki Uchida",
@@ -771,6 +783,7 @@ window.PLACES = [
 "area": "시부야",
 "tags": [],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/uogashi.jpg",
 "photoCredit": {
 "artist": "Junichiro Ozaki",
@@ -811,6 +824,7 @@ window.PLACES = [
 "5인 가능"
 ],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/uobei.jpg",
 "photoCredit": {
 "artist": "JIP",
@@ -853,6 +867,7 @@ window.PLACES = [
 "5인 가능"
 ],
 "tier": "high",
+"brand": true,
 "photo": "assets/photos/araiya.jpg",
 "photoCredit": {
 "artist": "Syced",
@@ -894,6 +909,7 @@ window.PLACES = [
 "5인 가능"
 ],
 "tier": "high",
+"brand": true,
 "photo": "assets/photos/yoroniku.jpg",
 "photoCredit": {
 "artist": "Alpha from Melbourne, Australia",
@@ -935,6 +951,7 @@ window.PLACES = [
 "예약"
 ],
 "tier": "high",
+"brand": true,
 "photo": "assets/photos/jumbo-hanare.jpg",
 "photoCredit": {
 "artist": "Ceeseven",
@@ -1012,6 +1029,7 @@ window.PLACES = [
 "area": "가마타",
 "tags": [],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/aoki-kamata.jpg",
 "photoCredit": {
 "artist": "Douglas Perkins",
@@ -1130,6 +1148,7 @@ window.PLACES = [
 "5인 가능"
 ],
 "tier": "mid",
+"brand": true,
 "photo": "assets/photos/imari.jpg",
 "photoCredit": {
 "artist": "ume-y",
@@ -1168,6 +1187,7 @@ window.PLACES = [
 "area": "시부야",
 "tags": [],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/yamashita-curry-udon.jpg",
 "photoCredit": {
 "artist": "pelican from Tokyo, Japan",
@@ -1206,6 +1226,7 @@ window.PLACES = [
 "area": "시부야",
 "tags": [],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/yamashita-udon.jpg",
 "photoCredit": {
 "artist": "Rickard Törnblad",
@@ -1244,6 +1265,7 @@ window.PLACES = [
 "area": "시부야",
 "tags": [],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/oniyanma.jpg",
 "photoCredit": {
 "artist": "Nesnad",
@@ -2155,6 +2177,7 @@ window.PLACES = [
 "줄서기"
 ],
 "tier": "high",
+"brand": true,
 "photo": "assets/photos/sukiyaki-1.jpg",
 "photoCredit": {
 "artist": "Jpatokal",
@@ -2236,6 +2259,7 @@ window.PLACES = [
 "개인실"
 ],
 "tier": "high",
+"brand": true,
 "photo": "assets/photos/zakuro-sukiyaki.jpg",
 "photoCredit": {
 "artist": "ajari",
@@ -2278,6 +2302,7 @@ window.PLACES = [
 "개인실"
 ],
 "tier": "high",
+"brand": true,
 "photo": "assets/photos/yakitori-3.jpg",
 "photoCredit": {
 "artist": "Francesc Fort",
@@ -2356,6 +2381,7 @@ window.PLACES = [
 "예약"
 ],
 "tier": "high",
+"brand": true,
 "photo": "assets/photos/unadon-2.jpg",
 "photoCredit": {
 "artist": "Kanesue",
@@ -2473,6 +2499,7 @@ window.PLACES = [
 "줄서기"
 ],
 "tier": "high",
+"brand": true,
 "photo": "assets/photos/kyubey-ginza.jpg",
 "photoCredit": {
 "artist": "Kentin",
@@ -2552,6 +2579,7 @@ window.PLACES = [
 "area": "츠키지",
 "tags": [],
 "tier": "high",
+"brand": true,
 "photo": "assets/photos/sushiakira-counter.jpg",
 "photoCredit": {
 "artist": "Nesnad",
@@ -2589,6 +2617,7 @@ window.PLACES = [
 "area": "몬젠나카초",
 "tags": [],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/magurojin-nigiri.jpg",
 "photoCredit": {
 "artist": "RuinDig/Yuki Uchida",
@@ -2742,6 +2771,7 @@ window.PLACES = [
 "area": "긴자",
 "tags": [],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/hanayama-himokawa.jpg",
 "photoCredit": {
 "artist": "RuinDig/Yuki Uchida",
@@ -2779,6 +2809,7 @@ window.PLACES = [
 "area": "긴자",
 "tags": [],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/coffee-1.jpg",
 "photoCredit": {
 "artist": "Shixart1985",
@@ -3005,6 +3036,7 @@ window.PLACES = [
 "area": "마루노우치",
 "tags": [],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/croissant.jpg",
 "photoCredit": {
 "artist": "Mark Mitchell",
@@ -3087,6 +3119,7 @@ window.PLACES = [
 "예약"
 ],
 "tier": "high",
+"brand": true,
 "photo": "assets/photos/yakitori-1.jpg",
 "photoCredit": {
 "artist": "Nesnad",
@@ -3128,6 +3161,7 @@ window.PLACES = [
 "예약"
 ],
 "tier": "high",
+"brand": true,
 "photo": "assets/photos/yakitori-4.jpg",
 "photoCredit": {
 "artist": "pelican from Tokyo, Japan",
@@ -3278,6 +3312,7 @@ window.PLACES = [
 "줄서기"
 ],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/kaisendon.jpg",
 "photoCredit": {
 "artist": "https://www.pxfuel.com/ja/free-photo-ojihe",
@@ -3318,6 +3353,7 @@ window.PLACES = [
 "줄서기"
 ],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/tendon-1.jpg",
 "photoCredit": {
 "artist": "毒島みるく",
@@ -3355,6 +3391,7 @@ window.PLACES = [
 "area": "신주쿠",
 "tags": [],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/gyukatsu.jpg",
 "photoCredit": {
 "artist": "pelican from Tokyo, Japan",
@@ -3544,6 +3581,7 @@ window.PLACES = [
 "area": "간다·진보초",
 "tags": [],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/don-1.jpg",
 "photoCredit": {
 "artist": "N509FZ",
@@ -3584,6 +3622,7 @@ window.PLACES = [
 "줄서기"
 ],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/ramen-2.jpg",
 "photoCredit": {
 "artist": "City Foodsters",
@@ -3772,6 +3811,7 @@ window.PLACES = [
 "현금만"
 ],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/udon-1.jpg",
 "photoCredit": {
 "artist": "Syced",
@@ -3847,6 +3887,7 @@ window.PLACES = [
 "area": "카메이도",
 "tags": [],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/gyoza-2.jpg",
 "photoCredit": {
 "artist": "pelican from Tokyo, Japan",
@@ -3884,6 +3925,7 @@ window.PLACES = [
 "area": "에비스",
 "tags": [],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/gyoza-3.jpg",
 "photoCredit": {
 "artist": "Misaochan",
@@ -4072,6 +4114,7 @@ window.PLACES = [
 "area": "우에노",
 "tags": [],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/motsu-2.jpg",
 "photoCredit": {
 "artist": "Yoshiko Kikuraku",
@@ -4147,6 +4190,7 @@ window.PLACES = [
 "현금만"
 ],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/takioka-tachinomi.jpg",
 "photoCredit": {
 "artist": "eiji ienaga",
@@ -4183,6 +4227,7 @@ window.PLACES = [
 "area": "신주쿠",
 "tags": [],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/izakaya-2.jpg",
 "photoCredit": {
 "artist": "Kallerna",
@@ -4259,6 +4304,7 @@ window.PLACES = [
 "예약"
 ],
 "tier": "mid",
+"brand": true,
 "photo": "assets/photos/izakaya-3.jpg",
 "photoCredit": {
 "artist": "Eden, Janine and Jim",
@@ -5323,6 +5369,7 @@ window.PLACES = [
 "area": "하라주쿠",
 "tags": ["줄서기"],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/im-donut.jpg",
 "photoCredit": {"artist": "Dick Thomas Johnson", "license": "CC BY 2.0", "source": "https://commons.wikimedia.org/wiki/File:I%27m_donut%3F_Shibuya_(52638265270).jpg"}
 },
@@ -5355,6 +5402,7 @@ window.PLACES = [
 "area": "긴자",
 "tags": [],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/age3.jpg",
 "photoCredit": {"artist": "Naotake Murayama", "license": "CC BY 2.0", "source": "https://commons.wikimedia.org/wiki/File:Fruits_Sandwich.jpg"}
 },
@@ -5419,6 +5467,7 @@ window.PLACES = [
 "area": "에노시마",
 "tags": ["현금만", "줄서기"],
 "tier": "mid",
+"brand": true,
 "photo": "assets/photos/tobiccho.jpg",
 "photoCredit": {"artist": "Miyuki Meinaka", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Whitebait_Rice_Bowl_at_Enoshima.jpg"}
 },
@@ -5931,6 +5980,7 @@ window.PLACES = [
 "area": "긴자",
 "tags": ["웨이팅", "가성비"],
 "tier": "mid",
+"brand": true,
 "photo": "assets/photos/ofad-midori.jpg",
 "photoCredit": {"artist": "JIP", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Conveyor_belt_sushi_at_Mashiro_Sushi.jpg"}
 },
@@ -5963,6 +6013,7 @@ window.PLACES = [
 "area": "도쿄역",
 "tags": ["호르몬", "유케", "도쿄역"],
 "tier": "high",
+"brand": true,
 "photo": "assets/photos/ofad-gu.jpg",
 "photoCredit": {"artist": "mypicture", "license": "CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:090906_yakiniku.jpg"}
 },
@@ -5995,6 +6046,7 @@ window.PLACES = [
 "area": "시부야",
 "tags": ["예약필수", "캐시리스", "줄서기"],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/ofad-hikiniku.jpg",
 "photoCredit": {"artist": "Eugene Alvin Villar (seav)", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Hanb%C4%81gu_set_meal_in_Singapore.jpg"}
 },
@@ -6155,6 +6207,7 @@ window.PLACES = [
 "area": "시부야",
 "tags": ["가성비", "심야"],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/ofad-furyu.jpg",
 "photoCredit": {"artist": "Ominae", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Hakata_ramen_bowl_closeup_second_shot.jpg"}
 },
@@ -6187,6 +6240,7 @@ window.PLACES = [
 "area": "시부야",
 "tags": ["카레", "가성비"],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/ofad-joto.jpg",
 "photoCredit": {"artist": "sillygwailo from Japanese restaurant Ezogiku Noodle Cafe in Vancouver", "license": "CC BY 2.0", "source": "https://commons.wikimedia.org/wiki/File:Beef_curry_rice_at_a_Japanese_restaurant_in_Vancouver_by_sillygwailo.jpg"}
 },
@@ -6283,6 +6337,7 @@ window.PLACES = [
 "area": "긴자",
 "tags": ["장어", "예약가능"],
 "tier": "mid",
+"brand": true,
 "photo": "assets/photos/ofad-bincho.jpg",
 "photoCredit": {"artist": "Jun Seita from Palo Alto, CA, U.S.", "license": "CC BY 2.0", "source": "https://commons.wikimedia.org/wiki/File:Hitsumabushi_(22669421028).jpg"}
 },
@@ -6347,6 +6402,7 @@ window.PLACES = [
 "area": "신바시",
 "tags": ["부타동", "가성비"],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/ofad-butadai.jpg",
 "photoCredit": {"artist": "ノボホショコロトソ", "license": "CC BY 4.0", "source": "https://commons.wikimedia.org/wiki/File:Aburi_Butadon.jpg"}
 },
@@ -6379,6 +6435,7 @@ window.PLACES = [
 "area": "긴자",
 "tags": ["카츠산도", "노포"],
 "tier": "mid",
+"brand": true,
 "photo": "assets/photos/ofad-bairin.jpg",
 "photoCredit": {"artist": "No machine-readable author provided. Fg2 assumed (based on copyright claims).", "license": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:KatsuSando6515.jpg"}
 },
@@ -6411,6 +6468,7 @@ window.PLACES = [
 "area": "가부키초",
 "tags": ["24시간", "니보시"],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/ofad-nagi.jpg",
 "photoCredit": {"artist": "Joli Rumi", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:A_bowl_of_ramen_in_Osaka,_Japan.jpg"}
 },
@@ -6475,6 +6533,7 @@ window.PLACES = [
 "area": "니시신주쿠",
 "tags": ["돈코츠", "가성비"],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/ofad-tatsunoya.jpg",
 "photoCredit": {"artist": "Andy Li", "license": "CC0", "source": "https://commons.wikimedia.org/wiki/File:Char_Siu_Tonkotsu_Ramen_-_Shogun_Ramen_2023-10-11.jpg"}
 },
@@ -6507,6 +6566,7 @@ window.PLACES = [
 "area": "니시신주쿠",
 "tags": ["라멘", "츠케멘"],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/ofad-musashi.jpg",
 "photoCredit": {"artist": "Vyacheslav Argenberg", "license": "CC BY 4.0", "source": "https://commons.wikimedia.org/wiki/File:Japanese_Ramen_Noodle_Soup,_Bangkok,_Thailand.jpg"}
 },
@@ -7297,6 +7357,7 @@ window.PLACES = [
 "야식"
 ],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/kamukura-shinjuku.jpg",
 "photoCredit": {
 "artist": "くろふね",
@@ -7337,6 +7398,7 @@ window.PLACES = [
 "심야"
 ],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/machida-shoten-shibuya.jpg",
 "photoCredit": {
 "artist": "W32",
@@ -7377,6 +7439,7 @@ window.PLACES = [
 "줄서기"
 ],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/nakamoto-shinjuku.jpg",
 "photoCredit": {
 "artist": "くろふね",
@@ -7415,6 +7478,7 @@ window.PLACES = [
 "area": "시부야",
 "tags": [],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/kairikiya-shibuya.jpg",
 "photoCredit": {
 "artist": "円周率３パーセント",
@@ -7456,6 +7520,7 @@ window.PLACES = [
 "가성비"
 ],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/hidakaya-shinjuku.jpg",
 "photoCredit": {
 "artist": "経済特区",
@@ -7497,6 +7562,7 @@ window.PLACES = [
 "포장"
 ],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/maisen-aoyama.jpg",
 "photoCredit": {
 "artist": "思弦 張",
@@ -7579,6 +7645,7 @@ window.PLACES = [
 "줄서기"
 ],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/afuri-shibuya.jpg",
 "photoCredit": {
 "artist": "Richard, enjoy my life!",
@@ -7620,6 +7687,7 @@ window.PLACES = [
 "장어"
 ],
 "tier": "mid",
+"brand": true,
 "photo": "assets/photos/izuei-ueno.jpg",
 "photoCredit": {
 "artist": "中仮屋",
@@ -7661,6 +7729,7 @@ window.PLACES = [
 "예약가능"
 ],
 "tier": "low",
+"brand": true,
 "photo": "assets/photos/koboreya-asakusa.jpg",
 "photoCredit": {
 "artist": "Douglas P Perkins",
