@@ -199,10 +199,11 @@ img{display:block}
   background:linear-gradient(135deg,#F6E3A8,#E0B94F 55%,#C89A2A);color:#3B2A06;font-weight:750;
   box-shadow:0 0 0 1px rgba(160,120,20,.28) inset;
 }
-/* 🏷️ 브랜드: IRL 오렌지(--orange #F4633A) 톤 — 하이엔드 금색 옆에서도 산뜻하게 구분되는 주황 띠지 */
+/* 🏷️ 브랜드: 블랙/차콜 미니멀 띠지 — 화이트 텍스트, 하이엔드 금색과도 대비 최강 */
 .bd.brand{
-  background:linear-gradient(135deg,#FFE9D6 0%,#FFCFA6 55%,#FFB077 100%);color:#8F2D0E;font-weight:750;
-  box-shadow:0 0 0 1px rgba(244,99,58,.38) inset;
+  background:linear-gradient(135deg,#2D3138 0%,#17191D 100%);
+  color:#FFFFFF;font-weight:700;
+  box-shadow:0 0 0 1px rgba(255,255,255,.08) inset;
 }
 .he-mark{
   position:absolute;left:0;right:0;top:0;font-size:9px;font-weight:750;line-height:1.55;
@@ -391,25 +392,27 @@ body[data-view="map"] .app{padding-bottom:0}
 .sh-sec p{font-size:13px;line-height:1.55;color:var(--ink-2);font-weight:500;word-break:keep-all}
 .sh-price{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:650;background:#111;color:#fff;
   padding:5px 10px;border-radius:9px;margin-top:10px}
-/* 📍 도쿄 다른 지점 (브랜드 매장 상세) */
+/* 📍 도쿄 다른 지점 (브랜드 매장 상세) — 차콜/오프화이트 무채색 톤 */
 .sh-branches{margin-top:14px;padding:12px 12px 10px;border-radius:var(--r-md);
-  background:linear-gradient(180deg,#F3F8FF 0%,#FFFFFF 72%);
-  box-shadow:inset 0 0 0 1px rgba(37,99,235,.18)}
-.sh-br-h{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:12.5px;font-weight:750;color:#1D4ED8;letter-spacing:.01em}
-.sh-br-count{margin-left:auto;font-size:10.5px;font-weight:700;color:#2456C4;background:#E1ECFF;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  background:#F7F7F8;
+  box-shadow:inset 0 0 0 1px #E5E7EB}
+.sh-br-h{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:12.5px;font-weight:750;color:#17191D;letter-spacing:.01em}
+.sh-br-count{margin-left:auto;font-size:10.5px;font-weight:700;color:#FFFFFF;background:#17191D;padding:2px 8px;border-radius:999px;white-space:nowrap}
 .sh-br-list{display:grid;gap:6px}
 .sh-br{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border-radius:11px;background:#fff;
-  text-decoration:none;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(37,99,235,.14)}
-.sh-br:active{transform:scale(.99);background:#F7FAFF}
-.sh-br-dot{width:6px;height:6px;margin-top:6px;border-radius:50%;flex:none;background:#2563EB;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  text-decoration:none;color:var(--ink);box-shadow:inset 0 0 0 1px #E5E7EB}
+.sh-br:hover{box-shadow:inset 0 0 0 1px #17191D}
+.sh-br:active{transform:scale(.99);background:#F3F4F5}
+.sh-br-dot{width:6px;height:6px;margin-top:6px;border-radius:50%;flex:none;background:#17191D;box-shadow:0 0 0 3px rgba(23,25,29,.12)}
 .sh-br-main{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
 .sh-br-name{font-size:13px;font-weight:700;line-height:1.3;color:var(--ink);word-break:keep-all}
 .sh-br-ja{font-size:11px;font-weight:500;line-height:1.35;color:var(--ink-3);word-break:keep-all}
 .sh-br-sub{font-size:11.5px;font-weight:500;line-height:1.4;color:var(--ink-2);word-break:keep-all}
-.sh-br-ic{width:15px;height:15px;flex:none;margin-top:4px;color:#2563EB;stroke-width:2.2}
+.sh-br-ic{width:15px;height:15px;flex:none;margin-top:4px;color:#17191D;stroke-width:2.2}
 .sh-br-more{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:8px;height:34px;border-radius:10px;
-  background:#EAF2FF;color:#1D4ED8;font-size:11.5px;font-weight:700;text-decoration:none}
-.sh-br-more:active{background:#DCE9FF}
+  background:#ECEDEF;color:#17191D;font-size:11.5px;font-weight:700;text-decoration:none}
+.sh-br-more:hover{background:#E2E4E7;color:#17191D}
+.sh-br-more:active{background:#E2E4E7}
 .sh-actions{display:flex;gap:8px;margin-top:16px}
 .btn-primary{
   flex:1;display:flex;align-items:center;justify-content:center;gap:7px;height:48px;border-radius:15px;
