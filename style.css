@@ -199,10 +199,10 @@ img{display:block}
   background:linear-gradient(135deg,#F6E3A8,#E0B94F 55%,#C89A2A);color:#3B2A06;font-weight:750;
   box-shadow:0 0 0 1px rgba(160,120,20,.28) inset;
 }
-/* 🏷️ 브랜드: 하이엔드 금색 옆에서도 산뜻하게 살아나는 블루/인디고 띠지 */
+/* 🏷️ 브랜드: IRL 오렌지(--orange #F4633A) 톤 — 하이엔드 금색 옆에서도 산뜻하게 구분되는 주황 띠지 */
 .bd.brand{
-  background:linear-gradient(135deg,#EEF4FF 0%,#D9E8FF 55%,#C4DCFF 100%);color:#1D4ED8;font-weight:750;
-  box-shadow:0 0 0 1px rgba(37,99,235,.28) inset;
+  background:linear-gradient(135deg,#FFE9D6 0%,#FFCFA6 55%,#FFB077 100%);color:#8F2D0E;font-weight:750;
+  box-shadow:0 0 0 1px rgba(244,99,58,.38) inset;
 }
 .he-mark{
   position:absolute;left:0;right:0;top:0;font-size:9px;font-weight:750;line-height:1.55;
