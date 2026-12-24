@@ -501,6 +501,31 @@
     return out.slice(0, 4).join('');
   }
 
+  // 도쿄 다른 지점: 브랜드 매장 상세에 도쿄 안 다른 지점 목록 (지점마다 구글맵 검색 링크)
+  const branchGmap = b => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([b.nameJa || b.name, b.address].filter(Boolean).join(' '))}`;
+  function branchesHTML(p) {
+    if (!isBrand(p) || !(p.otherBranches || []).length) return '';
+    const rows = p.otherBranches.map(b => `
+      <a class="sh-br" href="${esc(branchGmap(b))}" target="_blank" rel="noopener" aria-label="${esc((b.name || b.nameJa) + ' 구글맵에서 보기')}">
+        <span class="sh-br-dot" aria-hidden="true"></span>
+        <span class="sh-br-main">
+          <span class="sh-br-name">${esc(b.name || b.nameJa)}</span>
+          ${b.nameJa ? `<span class="sh-br-ja">${esc(b.nameJa)}</span>` : ''}
+          ${(b.area || b.hours) ? `<span class="sh-br-sub">${esc([b.area, b.hours].filter(Boolean).join(' · '))}</span>` : ''}
+        </span>
+        <svg class="ic sh-br-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </a>`).join('');
+    const more = (p.branchMore && p.branchMore.url)
+      ? `<a class="sh-br-more" href="${esc(p.branchMore.url)}" target="_blank" rel="noopener">${esc(p.branchMore.label || '외 도쿄 다수 지점 (공식 지점 보기)')}<span aria-hidden="true">↗</span></a>` : '';
+    const count = `${p.branchMore ? '주요 ' : ''}${p.otherBranches.length}곳`;
+    return `
+      <div class="sh-branches">
+        <div class="sh-br-h"><span>📍 도쿄 다른 지점</span><span class="sh-br-count">${esc(count)}</span></div>
+        <div class="sh-br-list">${rows}</div>
+        ${more}
+      </div>`;
+  }
+
   function tagsHTML(p) {
     const t = (p.tags || []).map(x => {
       const cls = x === '무료' ? 'free' : (x === '현금만' || x === '예약') ? 'warn' : '';
@@ -1025,6 +1050,8 @@
             </a>
           </div>
         </div>
+
+        ${branchesHTML(p)}
 
         <div class="sh-actions">
           <a class="btn-gmap" href="${esc(gmapPlace(p))}" target="_blank" rel="noopener">

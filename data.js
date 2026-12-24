@@ -31,6 +31,15 @@ window.PLACES = [
 "줄서기"
 ],
 "tier": "low",
+"brand": true,
+"otherBranches": [
+{
+"name": "이루카 TOKYO 히가시쿠루메 본점",
+"nameJa": "入鹿TOKYO 東久留米本店",
+"area": "히가시쿠루메",
+"hours": "월요일만 영업 (기록제)"
+}
+],
 "photo": "assets/photos/iramen.jpg",
 "photoCredit": {
 "artist": "Miscellaneous contributor",
@@ -108,7 +117,6 @@ window.PLACES = [
 "area": "시부야",
 "tags": [],
 "tier": "low",
-"brand": true,
 "photo": "assets/photos/tsukemen-gonokami.jpg",
 "photoCredit": {
 "artist": "Andy Li",
@@ -185,6 +193,40 @@ window.PLACES = [
 "tags": [],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "잇푸도 롯폰기점",
+"nameJa": "一風堂 六本木店",
+"area": "롯폰기",
+"hours": "11:00~02:00 (일 ~23:00)",
+"address": "東京都港区六本木4-9-11"
+},
+{
+"name": "잇푸도 에비스점",
+"nameJa": "一風堂 恵比寿店",
+"area": "에비스",
+"hours": "11:00~22:00",
+"address": "東京都渋谷区広尾1-3-12"
+},
+{
+"name": "잇푸도 하라주쿠 다케시타도리점",
+"nameJa": "一風堂 原宿竹下通り店",
+"area": "하라주쿠",
+"hours": "11:00~22:30",
+"address": "東京都渋谷区神宮前1-19-9 B1"
+},
+{
+"name": "잇푸도 아사쿠사바시혼포",
+"nameJa": "一風堂 浅草橋本舗",
+"area": "아사쿠사바시",
+"hours": "10:30~21:00",
+"address": "東京都台東区柳橋1-3-6"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://stores.ippudo.com/"
+},
 "photo": "assets/photos/ippudo.jpg",
 "photoCredit": {
 "artist": "そらみみ",
@@ -226,6 +268,39 @@ window.PLACES = [
 ],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "이치란 신주쿠 주오히가시구치점",
+"nameJa": "一蘭 新宿中央東口店",
+"area": "신주쿠",
+"hours": "24시간",
+"address": "東京都新宿区新宿3-34-11 B1"
+},
+{
+"name": "이치란 시부야점",
+"nameJa": "一蘭 渋谷店",
+"area": "시부야",
+"hours": "24시간",
+"address": "東京都渋谷区神南1-22-7 B1"
+},
+{
+"name": "이치란 아토레 우에노 야마시타구치점",
+"nameJa": "一蘭 アトレ上野山下口店",
+"area": "우에노",
+"hours": "24시간",
+"address": "東京都台東区上野7-1-1 アトレ上野"
+},
+{
+"name": "이치란 롯폰기점",
+"nameJa": "一蘭 六本木店",
+"area": "롯폰기",
+"address": "東京都港区六本木4-11-11 2F"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://ichiran.com/shop/tokyo/"
+},
 "photo": "assets/photos/ichiran.jpg",
 "photoCredit": {
 "artist": "Jkr2255",
@@ -267,6 +342,41 @@ window.PLACES = [
 ],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "하카타 텐진 신주쿠히가시구치점",
+"nameJa": "博多天神 新宿東口店",
+"area": "신주쿠",
+"hours": "10:00~04:00",
+"address": "東京都新宿区新宿3-22-13"
+},
+{
+"name": "하카타 텐진 이케부쿠로점",
+"nameJa": "博多天神 池袋店",
+"area": "이케부쿠로",
+"hours": "10:00~03:30",
+"address": "東京都豊島区東池袋1-40-11"
+},
+{
+"name": "하카타 텐진 신바시 1호점",
+"nameJa": "博多天神 新橋1号店",
+"area": "신바시",
+"address": "東京都港区新橋2-8-15"
+},
+{
+"name": "하카타 텐진 신바시 2호점",
+"nameJa": "博多天神 新橋2号店",
+"area": "신바시",
+"hours": "10:00~03:00",
+"address": "東京都港区新橋3-21-10"
+},
+{
+"name": "하카타 텐진 오차노미즈점",
+"nameJa": "博多天神 御茶ノ水店",
+"area": "오차노미즈",
+"address": "東京都千代田区神田駿河台2-6-4"
+}
+],
 "photo": "assets/photos/hakata-tenjin.jpg",
 "photoCredit": {
 "artist": "Guilhem Vellut from Paris, France",
@@ -308,6 +418,40 @@ window.PLACES = [
 ],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "스고이 니보시 라멘 나기 신주쿠 골든가이 본관",
+"nameJa": "すごい煮干ラーメン凪 新宿ゴールデン街店本館",
+"area": "신주쿠 골든가이",
+"hours": "24시간",
+"address": "東京都新宿区歌舞伎町1-1-10 2F"
+},
+{
+"name": "라멘 나기 니시신주쿠 7초메점",
+"nameJa": "ラーメン凪 西新宿7丁目店",
+"area": "니시신주쿠",
+"hours": "월~토 10:00~22:30, 일 ~21:00",
+"address": "東京都新宿区西新宿7-13-7"
+},
+{
+"name": "라멘 나기 진보초점",
+"nameJa": "ラーメン凪 神保町店",
+"area": "진보초",
+"hours": "10:00~22:00",
+"address": "東京都千代田区神田神保町2-24"
+},
+{
+"name": "라멘 나기 가마타점",
+"nameJa": "ラーメン凪 蒲田店",
+"area": "가마타",
+"hours": "평일 11:00~04:00",
+"address": "東京都大田区西蒲田7-5-5"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://n-nagi.com/shop/"
+},
 "photo": "assets/photos/ramen-nagi.jpg",
 "photoCredit": {
 "artist": "Zheng Zhou",
@@ -387,6 +531,16 @@ window.PLACES = [
 "area": "니혼바시",
 "tags": [],
 "tier": "low",
+"brand": true,
+"otherBranches": [
+{
+"name": "다메나린진 신주쿠점",
+"nameJa": "駄目な隣人 新宿店",
+"area": "신주쿠",
+"hours": "11:00~23:00 (LO22:45)",
+"address": "東京都新宿区歌舞伎町1-27-2 1F"
+}
+],
 "photo": "assets/photos/damena-rinjin.jpg",
 "photoCredit": {
 "artist": "Totti",
@@ -427,6 +581,15 @@ window.PLACES = [
 ],
 "tier": "mid",
 "brand": true,
+"otherBranches": [
+{
+"name": "회전스시 긴자 오노데라 하레자 이케부쿠로점",
+"nameJa": "廻転鮨 銀座おのでら ハレザ池袋店",
+"area": "이케부쿠로",
+"hours": "11:00~22:30 (최종 입점 21:30)",
+"address": "東京都豊島区東池袋1-18-1 Hareza Tower 1F"
+}
+],
 "photo": "assets/photos/ginza-onodera.jpg",
 "photoCredit": {
 "artist": "Marek Ślusarczyk (Tupungato) Photo portfolio",
@@ -467,6 +630,30 @@ window.PLACES = [
 ],
 "tier": "mid",
 "brand": true,
+"otherBranches": [
+{
+"name": "네무로 하나마루 신주쿠점",
+"nameJa": "根室花まる 新宿店",
+"area": "신주쿠",
+"address": "東京都新宿区西新宿1-9-1 明治安田生命新宿ビル B1"
+},
+{
+"name": "네무로 하나마루 요도바시 이케부쿠로점",
+"nameJa": "根室花まる ヨドバシ池袋店",
+"area": "이케부쿠로",
+"address": "東京都豊島区南池袋1-28-1 ヨドバシカメラ 8F"
+},
+{
+"name": "네무로 하나마루 메트로엠 고라쿠엔점",
+"nameJa": "根室花まる メトロエム後楽園店",
+"area": "고라쿠엔",
+"address": "東京都文京区春日1-2-3 メトロ・エム後楽園 5F"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://www.sushi-hanamaru.com/store/"
+},
 "photo": "assets/photos/nemuro-hanamaru.jpg",
 "photoCredit": {
 "artist": "Benjamin Hollis from Seattle, WA, USA",
@@ -505,6 +692,20 @@ window.PLACES = [
 "tags": [],
 "tier": "mid",
 "brand": true,
+"otherBranches": [
+{
+"name": "카이센스시 토리톤 스카이트리타운 소라마치점",
+"nameJa": "海鮮寿しトリトン スカイツリータウン・ソラマチ店",
+"area": "오시아게",
+"address": "東京都墨田区押上1-1-2 6F"
+},
+{
+"name": "카이센스시 토리톤 이케부쿠로 도부점",
+"nameJa": "海鮮寿しトリトン 池袋東武店",
+"area": "이케부쿠로",
+"address": "東京都豊島区西池袋1-1-25 東武百貨店 11F"
+}
+],
 "photo": "assets/photos/triton.jpg",
 "photoCredit": {
 "artist": "Andy Li",
@@ -545,6 +746,19 @@ window.PLACES = [
 ],
 "tier": "mid",
 "brand": true,
+"otherBranches": [
+{
+"name": "만텐스시 니혼바시",
+"nameJa": "まんてん鮨 日本橋",
+"area": "니혼바시",
+"hours": "11:00~15:00 / 17:00~23:00 (주말 ~15:00)",
+"address": "東京都中央区日本橋室町2-3-1 コレド室町2 1F"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://www.manten-sushi.com/"
+},
 "photo": "assets/photos/manten-sushi.jpg",
 "photoCredit": {
 "artist": "Yumi Kimura",
@@ -583,6 +797,27 @@ window.PLACES = [
 "tags": [],
 "tier": "mid",
 "brand": true,
+"otherBranches": [
+{
+"name": "스시 도쿄 텐 시부야",
+"nameJa": "SUSHI TOKYO TEN、 渋谷店",
+"area": "시부야",
+"hours": "11:00~15:00 (LO14:00) / 17:00~23:00 (LO21:30)",
+"address": "東京都渋谷区渋谷3-21-3 渋谷ストリーム 3F"
+},
+{
+"name": "스시 도쿄 텐 롯폰기",
+"nameJa": "SUSHI TOKYO TEN、 六本木店",
+"area": "롯폰기",
+"address": "東京都港区赤坂9-7-4 東京ミッドタウン ガーデンテラス 1F"
+},
+{
+"name": "스시 도쿄 텐 다카나와",
+"nameJa": "SUSHI TOKYO TEN、 高輪店",
+"area": "다카나와",
+"address": "東京都港区高輪2-21-1 NEWoMan高輪 THE LINKPILLAR 1 NORTH 28F"
+}
+],
 "photo": "assets/photos/sushi-tokyo-ten.jpg",
 "photoCredit": {
 "artist": "Tim Reckmann from Hamm, Deutschland",
@@ -623,6 +858,16 @@ window.PLACES = [
 "줄서기"
 ],
 "tier": "mid",
+"brand": true,
+"otherBranches": [
+{
+"name": "츠키지 스시다이 별관",
+"nameJa": "築地 すし大 別館",
+"area": "츠키지",
+"hours": "월~토 11:30~22:30, 일·공휴일 11:30~22:00",
+"address": "東京都中央区築地6-13-3"
+}
+],
 "photo": "assets/photos/sushi-dai-tsukiji.jpg",
 "photoCredit": {
 "artist": "Syced",
@@ -703,6 +948,38 @@ window.PLACES = [
 "tags": [],
 "tier": "mid",
 "brand": true,
+"otherBranches": [
+{
+"name": "스시노미도리 긴자점",
+"nameJa": "美登利寿司 銀座店",
+"area": "긴자",
+"hours": "평일 11:00~15:00 / 17:00~21:00, 주말 11:00~21:00",
+"address": "東京都中央区銀座8-3 山下ビル 1F"
+},
+{
+"name": "스시노미도리 소혼텐 (우메가오카)",
+"nameJa": "美登利寿司 総本店",
+"area": "우메가오카",
+"address": "東京都世田谷区梅丘1-20-7"
+},
+{
+"name": "스시노미도리 아카사카점",
+"nameJa": "美登利寿司 赤坂店",
+"area": "아카사카",
+"hours": "11:00~22:00",
+"address": "東京都港区赤坂5-3-1 Bizタワー 2F"
+},
+{
+"name": "스시노미도리 아토레 키치조지점",
+"nameJa": "美登利寿司 アトレ吉祥寺店",
+"area": "키치조지",
+"address": "東京都武蔵野市吉祥寺南町1-1-24 B1"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://www.sushinomidori.co.jp/shop-list/"
+},
 "photo": "assets/photos/sushino-midori.jpg",
 "photoCredit": {
 "artist": "Joli Rumi",
@@ -745,6 +1022,33 @@ window.PLACES = [
 ],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "히나토마루 라이몬 야나기코지점",
+"nameJa": "ひなと丸 雷門柳小路店",
+"area": "아사쿠사",
+"hours": "11:30~22:00 (무휴)",
+"address": "東京都台東区浅草1-20-3"
+},
+{
+"name": "히나토마루 카메이도점",
+"nameJa": "日向丸 亀戸店",
+"area": "카메이도",
+"address": "東京都江東区亀戸5-14-1"
+},
+{
+"name": "히나토마루 도쿄역 주오점",
+"nameJa": "ひなと丸 東京駅中央店",
+"area": "도쿄역",
+"address": "東京都千代田区丸の内1-9-1 グランスタ八重北 1F"
+},
+{
+"name": "히나토마루 그란스타 야에키타 쇼쿠도점",
+"nameJa": "ひなと丸 グランスタ八重北食堂店",
+"area": "도쿄역",
+"address": "東京都千代田区丸の内1-9-1 グランスタ八重北 1F"
+}
+],
 "photo": "assets/photos/hinatomaru.jpg",
 "photoCredit": {
 "artist": "RuinDig/Yuki Uchida",
@@ -784,6 +1088,47 @@ window.PLACES = [
 "tags": [],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "우오가시 니혼이치 신주쿠 니시구치점",
+"nameJa": "魚がし日本一 新宿西口店",
+"area": "니시신주쿠",
+"hours": "11:00~23:00",
+"address": "東京都新宿区西新宿1-12-12"
+},
+{
+"name": "우오가시 니혼이치 이케부쿠로 히가시구치점",
+"nameJa": "魚がし日本一 池袋東口店",
+"area": "이케부쿠로",
+"hours": "11:00~23:00",
+"address": "東京都豊島区南池袋1-22-4"
+},
+{
+"name": "우오가시 니혼이치 아토레 아키하바라점",
+"nameJa": "魚がし日本一 アトレ秋葉原店",
+"area": "아키하바라",
+"hours": "10:00~22:30",
+"address": "東京都千代田区外神田1-17-6"
+},
+{
+"name": "우오가시 니혼이치 신바시 에키빌점",
+"nameJa": "魚がし日本一 新橋駅ビル店",
+"area": "신바시",
+"hours": "11:00~23:00",
+"address": "東京都港区新橋2-20-15 B1"
+},
+{
+"name": "우오가시 니혼이치 아카사카점",
+"nameJa": "魚がし日本一 赤坂店",
+"area": "아카사카",
+"hours": "11:00~23:30",
+"address": "東京都港区赤坂3-9-4"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://www.susinippan.co.jp/locations/"
+},
 "photo": "assets/photos/uogashi.jpg",
 "photoCredit": {
 "artist": "Junichiro Ozaki",
@@ -825,6 +1170,34 @@ window.PLACES = [
 ],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "우오베이 신오쿠보점",
+"nameJa": "魚べい 新大久保店",
+"area": "신오쿠보",
+"hours": "11:00~23:00 (주말 10:30~)",
+"address": "東京都新宿区百人町2-4-1 3F"
+},
+{
+"name": "우오베이 우에노점",
+"nameJa": "魚べい 上野店",
+"area": "우에노",
+"address": "東京都台東区上野6-13-14"
+},
+{
+"name": "우오베이 키치조지점",
+"nameJa": "魚べい 吉祥寺店",
+"area": "키치조지",
+"hours": "11:00~21:30",
+"address": "東京都武蔵野市吉祥寺本町1-9-10 3F"
+},
+{
+"name": "우오베이 가쿠게이다이가쿠마에점",
+"nameJa": "魚べい 学芸大学駅前店",
+"area": "가쿠게이다이",
+"address": "東京都目黒区鷹番3-1-10 2F"
+}
+],
 "photo": "assets/photos/uobei.jpg",
 "photoCredit": {
 "artist": "JIP",
@@ -868,6 +1241,32 @@ window.PLACES = [
 ],
 "tier": "high",
 "brand": true,
+"otherBranches": [
+{
+"name": "아라이야 고엔지 본점",
+"nameJa": "新井屋 高円寺本店",
+"area": "고엔지",
+"address": "東京都杉並区高円寺南3-57-6"
+},
+{
+"name": "아라이야 아사가야점",
+"nameJa": "新井屋 阿佐ヶ谷店",
+"area": "아사가야",
+"address": "東京都杉並区阿佐谷北1-27-6"
+},
+{
+"name": "아라이야 하나레",
+"nameJa": "新井屋 はなれ",
+"area": "시부야",
+"address": "東京都渋谷区道玄坂2-19-11 FABRIC渋谷 4F"
+},
+{
+"name": "아라이야 니카이",
+"nameJa": "新井屋 にかい",
+"area": "시부야",
+"address": "東京都渋谷区道玄坂2-19-13 2F"
+}
+],
 "photo": "assets/photos/araiya.jpg",
 "photoCredit": {
 "artist": "Syced",
@@ -910,6 +1309,21 @@ window.PLACES = [
 ],
 "tier": "high",
 "brand": true,
+"otherBranches": [
+{
+"name": "요로니쿠 미나미아오야마",
+"nameJa": "よろにく 南青山",
+"area": "미나미아오야마",
+"hours": "17:00~24:00",
+"address": "東京都港区南青山6-6-22 ルナロッサ B1"
+},
+{
+"name": "YORONIKU TOKYO 아자부다이 힐즈",
+"nameJa": "YORONIKU TOKYO 麻布台ヒルズ",
+"area": "아자부다이",
+"address": "東京都港区麻布台1-3-1 森JPタワー 3F"
+}
+],
 "photo": "assets/photos/yoroniku.jpg",
 "photoCredit": {
 "artist": "Alpha from Melbourne, Australia",
@@ -952,6 +1366,27 @@ window.PLACES = [
 ],
 "tier": "high",
 "brand": true,
+"otherBranches": [
+{
+"name": "야키니쿠 잠보 시노자키 본점",
+"nameJa": "焼肉ジャンボ 篠崎本店",
+"area": "시노자키",
+"address": "東京都江戸川区篠崎町4-13-19"
+},
+{
+"name": "야키니쿠 잠보 시로가네",
+"nameJa": "焼肉ジャンボ 白金",
+"area": "시로가네",
+"hours": "평일 17:00~23:00 / 주말 11:30~14:30, 17:00~",
+"address": "東京都港区白金3-1-1 第一麻布ビル 1F"
+},
+{
+"name": "야키니쿠 잠보 혼고점",
+"nameJa": "焼肉ジャンボ 本郷店",
+"area": "혼고",
+"address": "東京都文京区本郷3-38-1"
+}
+],
 "photo": "assets/photos/jumbo-hanare.jpg",
 "photoCredit": {
 "artist": "Ceeseven",
@@ -1030,6 +1465,46 @@ window.PLACES = [
 "tags": [],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "돈카츠 아오키 긴자 8초메점",
+"nameJa": "とんかつ檍 銀座8丁目店",
+"area": "긴자",
+"hours": "평일 11:00~15:00 / 17:00~21:00, 주말 ~20:00, 수 휴무",
+"address": "東京都中央区銀座8-8-7 B1"
+},
+{
+"name": "돈카츠 아오키 다이몬점",
+"nameJa": "とんかつ檍 大門店",
+"area": "다이몬",
+"hours": "일·월 휴무",
+"address": "東京都港区浜松町1-11-12"
+},
+{
+"name": "돈카츠 아오키 아사쿠사바시점",
+"nameJa": "とんかつ檍 浅草橋店",
+"area": "아사쿠사바시",
+"hours": "월 휴무",
+"address": "東京都台東区浅草橋5-20-8"
+},
+{
+"name": "돈카츠 아오키 니혼바시점",
+"nameJa": "とんかつ檍 日本橋店",
+"area": "니혼바시",
+"hours": "일·셋째 월 휴무",
+"address": "東京都中央区日本橋室町4-2-10"
+},
+{
+"name": "돈카츠 아오키 아카사카점",
+"nameJa": "とんかつ檍 赤坂店",
+"area": "아카사카",
+"address": "東京都港区赤坂3-12-10 B1"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://tonkatsu-aoki.com/shop"
+},
 "photo": "assets/photos/aoki-kamata.jpg",
 "photoCredit": {
 "artist": "Douglas Perkins",
@@ -1068,6 +1543,16 @@ window.PLACES = [
 "area": "아카사카",
 "tags": [],
 "tier": "low",
+"brand": true,
+"otherBranches": [
+{
+"name": "니시아자부 부타구미",
+"nameJa": "西麻布 豚組",
+"area": "니시아자부",
+"hours": "11:30~15:00 (LO14:00) / 18:00~22:00 (LO20:30), 월 휴무",
+"address": "東京都港区西麻布2-24-9"
+}
+],
 "photo": "assets/photos/butagumi.jpg",
 "photoCredit": {
 "artist": "Ocdp",
@@ -1149,6 +1634,33 @@ window.PLACES = [
 ],
 "tier": "mid",
 "brand": true,
+"otherBranches": [
+{
+"name": "이마리 에비스점",
+"nameJa": "いまり 恵比寿店",
+"area": "에비스",
+"address": "東京都渋谷区恵比寿西2-3-11"
+},
+{
+"name": "이마리 오쿠에비스점",
+"nameJa": "いまり 奥恵比寿店",
+"area": "다이칸야마",
+"address": "東京都渋谷区代官山町13-4"
+},
+{
+"name": "이마리 고탄다점",
+"nameJa": "いまり 五反田店",
+"area": "고탄다",
+"address": "東京都品川区西五反田2-18-3"
+},
+{
+"name": "이마리 시부야점",
+"nameJa": "いまり 渋谷店",
+"area": "시부야",
+"hours": "17:00~24:00",
+"address": "東京都渋谷区桜丘町17-10"
+}
+],
 "photo": "assets/photos/imari.jpg",
 "photoCredit": {
 "artist": "ume-y",
@@ -1188,6 +1700,47 @@ window.PLACES = [
 "tags": [],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "야마시타 혼키 우동 시부야 도겐자카점",
+"nameJa": "山下本気うどん 渋谷道玄坂店",
+"area": "시부야",
+"hours": "24시간",
+"address": "東京都渋谷区道玄坂2-8-7"
+},
+{
+"name": "야마시타 혼키 우동 시부야 나미키바시점",
+"nameJa": "山下本気うどん 渋谷並木橋店",
+"area": "시부야",
+"hours": "11:00~23:00",
+"address": "東京都渋谷区渋谷3-15-8"
+},
+{
+"name": "야마시타 혼키 우동 신주쿠 3초메점",
+"nameJa": "山下本気うどん 新宿三丁目店",
+"area": "신주쿠",
+"hours": "10:00~23:00 (금·토 24시간)",
+"address": "東京都新宿区新宿3-32-2"
+},
+{
+"name": "야마시타 혼키 우동 신주쿠 가부키초점",
+"nameJa": "山下本気うどん 新宿歌舞伎町店",
+"area": "가부키초",
+"hours": "24시간",
+"address": "東京都新宿区歌舞伎町1-21-12"
+},
+{
+"name": "야마시타 혼키 우동 이케부쿠로 기타구치점",
+"nameJa": "山下本気うどん 池袋北口店",
+"area": "이케부쿠로",
+"hours": "24시간",
+"address": "東京都豊島区西池袋1-28-6"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://www.yamashita-honki-udon.com/shopinfo"
+},
 "photo": "assets/photos/yamashita-curry-udon.jpg",
 "photoCredit": {
 "artist": "pelican from Tokyo, Japan",
@@ -1227,6 +1780,47 @@ window.PLACES = [
 "tags": [],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "야마시타 혼키 우동 시부야 센터가이점",
+"nameJa": "山下本気うどん 渋谷センター街店",
+"area": "시부야",
+"hours": "24시간",
+"address": "東京都渋谷区宇田川町21-7 2F"
+},
+{
+"name": "야마시타 혼키 우동 시부야 나미키바시점",
+"nameJa": "山下本気うどん 渋谷並木橋店",
+"area": "시부야",
+"hours": "11:00~23:00",
+"address": "東京都渋谷区渋谷3-15-8"
+},
+{
+"name": "야마시타 혼키 우동 신주쿠 3초메점",
+"nameJa": "山下本気うどん 新宿三丁目店",
+"area": "신주쿠",
+"hours": "10:00~23:00 (금·토 24시간)",
+"address": "東京都新宿区新宿3-32-2"
+},
+{
+"name": "야마시타 혼키 우동 신주쿠 가부키초점",
+"nameJa": "山下本気うどん 新宿歌舞伎町店",
+"area": "가부키초",
+"hours": "24시간",
+"address": "東京都新宿区歌舞伎町1-21-12"
+},
+{
+"name": "야마시타 혼키 우동 이케부쿠로 기타구치점",
+"nameJa": "山下本気うどん 池袋北口店",
+"area": "이케부쿠로",
+"hours": "24시간",
+"address": "東京都豊島区西池袋1-28-6"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://www.yamashita-honki-udon.com/shopinfo"
+},
 "photo": "assets/photos/yamashita-udon.jpg",
 "photoCredit": {
 "artist": "Rickard Törnblad",
@@ -1266,6 +1860,43 @@ window.PLACES = [
 "tags": [],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "오니얀마 고탄다 본점",
+"nameJa": "おにやんま 五反田本店",
+"area": "고탄다",
+"hours": "7:00~03:00",
+"address": "東京都品川区西五反田1-6-3"
+},
+{
+"name": "오니얀마 신바시점",
+"nameJa": "おにやんま 新橋店",
+"area": "신바시",
+"hours": "7:00~03:00",
+"address": "東京都港区新橋3-16-23"
+},
+{
+"name": "오니얀마 나카메구로점",
+"nameJa": "おにやんま 中目黒店",
+"area": "나카메구로",
+"hours": "7:00~22:30",
+"address": "東京都目黒区上目黒3-3-1"
+},
+{
+"name": "오니얀마 니혼바시점",
+"nameJa": "おにやんま 日本橋店",
+"area": "니혼바시",
+"hours": "7:00~22:30",
+"address": "東京都中央区日本橋2-15-3"
+},
+{
+"name": "오니얀마 닌교초점",
+"nameJa": "おにやんま 人形町店",
+"area": "닌교초",
+"hours": "7:00~22:30",
+"address": "東京都中央区日本橋人形町2-6-1"
+}
+],
 "photo": "assets/photos/oniyanma.jpg",
 "photoCredit": {
 "artist": "Nesnad",
@@ -1304,6 +1935,16 @@ window.PLACES = [
 "area": "시부야",
 "tags": [],
 "tier": "low",
+"brand": true,
+"otherBranches": [
+{
+"name": "멘키 야시마 후키가야점",
+"nameJa": "麺喜 やしま 富ヶ谷店",
+"area": "후키가야·요요기공원",
+"hours": "수~금 11:15~14:45 (월·화·토·일 휴무)",
+"address": "東京都渋谷区富ヶ谷1-45-13 シズナビル B1F"
+}
+],
 "photo": "assets/photos/yashima.jpg",
 "photoCredit": {
 "artist": "sekido",
@@ -2014,6 +2655,16 @@ window.PLACES = [
 "개인실"
 ],
 "tier": "high",
+"brand": true,
+"otherBranches": [
+{
+"name": "아바구라 에비스점",
+"nameJa": "あばぐら 恵比寿店",
+"area": "에비스",
+"hours": "11:30~14:00 / 17:30~22:30, 월 휴무",
+"address": "東京都渋谷区恵比寿1-11-5 GEMS恵比寿 7F"
+}
+],
 "photo": "assets/photos/teppan-wagyu.jpg",
 "photoCredit": {
 "artist": "Larry D. Moore",
@@ -2097,6 +2748,21 @@ window.PLACES = [
 "예약"
 ],
 "tier": "high",
+"brand": true,
+"otherBranches": [
+{
+"name": "긴자 야마시나",
+"nameJa": "銀座 山科",
+"area": "긴자",
+"address": "東京都中央区銀座6-4-3 GICROS GINZA GEMS 7·8F"
+},
+{
+"name": "긴자 야마시나 하나레",
+"nameJa": "銀座山科 はなれ",
+"area": "긴자",
+"address": "東京都中央区銀座5-8-1 GINZA PLACE 11F"
+}
+],
 "photo": "assets/photos/yamashina-wagyu.jpg",
 "photoCredit": {
 "artist": "sailko",
@@ -2178,6 +2844,15 @@ window.PLACES = [
 ],
 "tier": "high",
 "brand": true,
+"otherBranches": [
+{
+"name": "아사쿠사 이마한 키라쿠테이 (이세탄 신주쿠 7F)",
+"nameJa": "浅草今半 きらく亭",
+"area": "신주쿠",
+"hours": "11:00~22:00 (LO20:30)",
+"address": "東京都新宿区新宿3-14-1 伊勢丹新宿店 本館7F"
+}
+],
 "photo": "assets/photos/sukiyaki-1.jpg",
 "photoCredit": {
 "artist": "Jpatokal",
@@ -2260,6 +2935,20 @@ window.PLACES = [
 ],
 "tier": "high",
 "brand": true,
+"otherBranches": [
+{
+"name": "자쿠로 TBS점",
+"nameJa": "ざくろ TBS店",
+"area": "아카사카",
+"address": "東京都港区赤坂5-3-1 赤坂Bizタワー 2F"
+},
+{
+"name": "자쿠로 무로마치점",
+"nameJa": "ざくろ 室町店",
+"area": "니혼바시",
+"address": "東京都中央区日本橋室町2-2-1 コレド室町1 4F"
+}
+],
 "photo": "assets/photos/zakuro-sukiyaki.jpg",
 "photoCredit": {
 "artist": "ajari",
@@ -2303,6 +2992,22 @@ window.PLACES = [
 ],
 "tier": "high",
 "brand": true,
+"otherBranches": [
+{
+"name": "이세히로 아카사카 산노점",
+"nameJa": "伊勢廣 赤坂山王店",
+"area": "아카사카",
+"hours": "11:30~14:00 / 17:00~21:00, 일·공휴일 휴무",
+"address": "東京都港区赤坂2-17-22 赤坂トラストタワー 2F"
+},
+{
+"name": "이세히로 니혼바시 다카시마야 판매점",
+"nameJa": "伊勢廣 日本橋高島屋売店",
+"area": "니혼바시",
+"hours": "10:30~19:30",
+"address": "東京都中央区日本橋2-4-1 日本橋髙島屋"
+}
+],
 "photo": "assets/photos/yakitori-3.jpg",
 "photoCredit": {
 "artist": "Francesc Fort",
@@ -2382,6 +3087,32 @@ window.PLACES = [
 ],
 "tier": "high",
 "brand": true,
+"otherBranches": [
+{
+"name": "우나후지 도쿄 미드타운 야에스점",
+"nameJa": "炭焼うな富士 東京ミッドタウン八重洲店",
+"area": "야에스",
+"address": "東京都中央区八重洲2-2-1 3F"
+},
+{
+"name": "우나후지 가구라자카점",
+"nameJa": "炭焼うな富士 神楽坂店",
+"area": "가구라자카",
+"hours": "11:00~22:00",
+"address": "東京都新宿区神楽坂3-5 神楽坂センタービル 1F"
+},
+{
+"name": "우나후지 도쿄 오페라시티점",
+"nameJa": "炭焼うな富士 東京オペラシティ店",
+"area": "니시신주쿠",
+"hours": "런치 11:00~14:30 / 디너 17:00~22:00",
+"address": "東京都新宿区西新宿3-20-2 53F"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://sumiyaki-unafuji.com/shops/"
+},
 "photo": "assets/photos/unadon-2.jpg",
 "photoCredit": {
 "artist": "Kanesue",
@@ -2419,6 +3150,16 @@ window.PLACES = [
 "area": "긴자",
 "tags": [],
 "tier": "mid",
+"brand": true,
+"otherBranches": [
+{
+"name": "치쿠요테이 혼텐 (고부키초)",
+"nameJa": "竹葉亭 本店",
+"area": "긴자",
+"hours": "월~토 11:30~15:30 (LO14:30) / 16:30~21:30 (LO20:00), 일·공휴일 휴무",
+"address": "東京都中央区銀座8-14-7"
+}
+],
 "photo": "assets/photos/unadon-1.jpg",
 "photoCredit": {
 "artist": "663highland",
@@ -2458,6 +3199,16 @@ window.PLACES = [
 "예약"
 ],
 "tier": "mid",
+"brand": true,
+"otherBranches": [
+{
+"name": "텐쿠니 시오리",
+"nameJa": "天國 栞",
+"area": "긴자",
+"hours": "11:30~15:00 (LO14:15) / 17:00~22:00 (LO21:00), 일 휴무",
+"address": "東京都中央区銀座8-11-3 2F"
+}
+],
 "photo": "assets/photos/tendon-2.jpg",
 "photoCredit": {
 "artist": "pelican from Tokyo, Japan",
@@ -2500,6 +3251,33 @@ window.PLACES = [
 ],
 "tier": "high",
 "brand": true,
+"otherBranches": [
+{
+"name": "큐베이 오쿠라 도쿄점",
+"nameJa": "久兵衛 オークラ東京店",
+"area": "도라노몬",
+"hours": "11:30~21:30",
+"address": "東京都港区虎ノ門2-10-4 ザ・オクラ 東京"
+},
+{
+"name": "큐베이 호텔 뉴오타니 본관점",
+"nameJa": "久兵衛 ホテルニューオータニ本館",
+"area": "고지마치",
+"hours": "11:30~14:00 / 17:00~21:30",
+"address": "東京都千代田区紀尾井町4-1 ホテルニューオータニ"
+},
+{
+"name": "큐베이 게이오 플라자 호텔점",
+"nameJa": "久兵衛 京王プラザホテル店",
+"area": "신주쿠",
+"hours": "11:30~14:30 / 17:00~22:00",
+"address": "東京都新宿区西新宿2-2-1 京王プラザホテル"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://www.kyubey.jp/"
+},
 "photo": "assets/photos/kyubey-ginza.jpg",
 "photoCredit": {
 "artist": "Kentin",
@@ -2580,6 +3358,15 @@ window.PLACES = [
 "tags": [],
 "tier": "high",
 "brand": true,
+"otherBranches": [
+{
+"name": "타치구이 스시 아키라 신바시점",
+"nameJa": "立喰い寿司 あきら 新橋店",
+"area": "신바시",
+"hours": "12:00~15:00 / 17:30~21:00, 수 휴무",
+"address": "東京都港区新橋3-8-5 ル・グラシエルビルディング13 B1"
+}
+],
 "photo": "assets/photos/sushiakira-counter.jpg",
 "photoCredit": {
 "artist": "Nesnad",
@@ -2618,6 +3405,54 @@ window.PLACES = [
 "tags": [],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "마구로인 신나카미세도리점",
+"nameJa": "まぐろ人 新仲見世通り店",
+"area": "아사쿠사",
+"hours": "11:30~22:00",
+"address": "東京都台東区浅草1-1-11"
+},
+{
+"name": "마구로인 라이몬 출장소",
+"nameJa": "まぐろ人 雷門出張所",
+"area": "아사쿠사",
+"hours": "11:00~21:30",
+"address": "東京都台東区雷門2-18-12"
+},
+{
+"name": "마구로인 오카치마치 출장소",
+"nameJa": "まぐろ人 御徒町出張所",
+"area": "우에노",
+"hours": "11:30~22:00",
+"address": "東京都台東区上野6-3-7"
+},
+{
+"name": "마구로인 우에노히로코지 출장소",
+"nameJa": "まぐろ人 上野広小路出張所",
+"area": "우에노",
+"hours": "11:30~22:00",
+"address": "東京都台東区上野4-4-1"
+},
+{
+"name": "마구로인 아사쿠사바시 출장소",
+"nameJa": "まぐろ人 浅草橋出張所",
+"area": "아사쿠사바시",
+"hours": "11:30~22:00",
+"address": "東京都台東区浅草橋1-17-16"
+},
+{
+"name": "마구로인 긴시초 출장소",
+"nameJa": "まぐろ人 錦糸町出張所",
+"area": "긴시초",
+"hours": "11:30~22:00",
+"address": "東京都墨田区錦糸3-3-1"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://asakusa-magurobito.net/"
+},
 "photo": "assets/photos/magurojin-nigiri.jpg",
 "photoCredit": {
 "artist": "RuinDig/Yuki Uchida",
@@ -2654,6 +3489,16 @@ window.PLACES = [
 "area": "우에노",
 "tags": [],
 "tier": "low",
+"brand": true,
+"otherBranches": [
+{
+"name": "모츠야키 다이토료 시텐",
+"nameJa": "もつ焼 大統領 支店",
+"area": "우에노",
+"hours": "10:00~23:30",
+"address": "東京都台東区上野6-13-2"
+}
+],
 "photo": "assets/photos/izakaya-1.jpg",
 "photoCredit": {
 "artist": "Missvain",
@@ -2772,6 +3617,22 @@ window.PLACES = [
 "tags": [],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "하나야마 우동 니혼바시점",
+"nameJa": "花山うどん 日本橋店",
+"area": "니혼바시",
+"hours": "평일 11:00~15:30 / 17:30~21:30",
+"address": "東京都中央区日本橋2-10-12"
+},
+{
+"name": "하나야마 우동 하네다 에어포트 가든점",
+"nameJa": "花山うどん 羽田エアポートガーデン店",
+"area": "하네다",
+"hours": "11:00~15:30 / 17:30~22:00",
+"address": "東京都大田区羽田空港2-7-1 1F"
+}
+],
 "photo": "assets/photos/hanayama-himokawa.jpg",
 "photoCredit": {
 "artist": "RuinDig/Yuki Uchida",
@@ -2810,6 +3671,22 @@ window.PLACES = [
 "tags": [],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "글리치 커피 & 로스터스 진보초",
+"nameJa": "GLITCH COFFEE & ROASTERS 神保町",
+"area": "진보초",
+"hours": "평일 8:00~19:00, 주말 9:00~19:00",
+"address": "東京都千代田区神田錦町3-16"
+},
+{
+"name": "글리치 커피 도쿄 니혼바시",
+"nameJa": "GLITCH COFFEE TOKYO 日本橋",
+"area": "니혼바시",
+"hours": "9:00~18:00",
+"address": "東京都中央区日本橋本町1-1-3"
+}
+],
 "photo": "assets/photos/coffee-1.jpg",
 "photoCredit": {
 "artist": "Shixart1985",
@@ -2847,6 +3724,28 @@ window.PLACES = [
 "area": "요요기공원",
 "tags": [],
 "tier": "low",
+"brand": true,
+"otherBranches": [
+{
+"name": "FUGLEN ASAKUSA",
+"nameJa": "FUGLEN ASAKUSA",
+"area": "아사쿠사",
+"hours": "월~목 8:00~21:00, 금~일 8:00~23:00",
+"address": "東京都台東区浅草2-6-15"
+},
+{
+"name": "FUGLEN HANEGI KŌEN",
+"nameJa": "FUGLEN HANEGI KŌEN",
+"area": "세타가야·하네기공원",
+"address": "東京都世田谷区代田4-36-14 1F"
+},
+{
+"name": "FUGLEN SANGŪBASHI",
+"nameJa": "FUGLEN SANGŪBASHI",
+"area": "산구바시",
+"address": "東京都渋谷区代々木4-20-10"
+}
+],
 "photo": "assets/photos/coffee-2.jpg",
 "photoCredit": {
 "artist": "Cerebral726",
@@ -3037,6 +3936,34 @@ window.PLACES = [
 "tags": [],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "에시레 라트리에 뒤 뵈르 아자부다이 힐즈",
+"nameJa": "エシレ・ラトリエ デュ ブール 麻布台ヒルズ",
+"area": "아자부다이",
+"hours": "11:00~19:00",
+"address": "東京都港区虎ノ門5-9-1 麻布台ヒルズ ガーデンプラザB 1F"
+},
+{
+"name": "에시레 파티스리 오 뵈르 시부야 스크램블 스퀘어점",
+"nameJa": "エシレ・パティスリー オ ブール 東急フードショー エッジ店",
+"area": "시부야",
+"address": "東京都渋谷区渋谷2-24-12 渋谷スクランブルスクエア 1F"
+},
+{
+"name": "에시레 파티스리 오 뵈르 이세탄 신주쿠점",
+"nameJa": "エシレ・パティスリー オ ブール 伊勢丹新宿店",
+"area": "신주쿠",
+"hours": "10:00~20:00",
+"address": "東京都新宿区新宿3-14-1 伊勢丹新宿店 本館B1F"
+},
+{
+"name": "에시레 파티스리 오 뵈르 세이부 이케부쿠로점",
+"nameJa": "エシレ・パティスリー オ ブール 西武池袋店",
+"area": "이케부쿠로",
+"address": "東京都豊島区南池袋1-28-1 西武池袋本店 B1F"
+}
+],
 "photo": "assets/photos/croissant.jpg",
 "photoCredit": {
 "artist": "Mark Mitchell",
@@ -3120,6 +4047,43 @@ window.PLACES = [
 ],
 "tier": "high",
 "brand": true,
+"otherBranches": [
+{
+"name": "도쿄 이마이야 본점 (마루빌딩 6F)",
+"nameJa": "東京 今井屋本店",
+"area": "마루노우치",
+"address": "東京都千代田区丸の内2-4-1 丸ビル 6F"
+},
+{
+"name": "에비스 이마이야 소혼텐",
+"nameJa": "えびす 今井屋總本店",
+"area": "에비스",
+"hours": "17:00~23:00",
+"address": "東京都渋谷区恵比寿西1-7-11"
+},
+{
+"name": "가구라자카 이마이야 본점",
+"nameJa": "神楽坂 今井屋本店",
+"area": "가구라자카",
+"address": "東京都新宿区神楽坂2-13-2 B1"
+},
+{
+"name": "시나가와 이마이야 본점",
+"nameJa": "品川 今井屋本店",
+"area": "시나가와",
+"address": "東京都港区港南2-16-5"
+},
+{
+"name": "니시신주쿠 이마이야 본점",
+"nameJa": "西新宿 今井屋本店",
+"area": "니시신주쿠",
+"address": "東京都新宿区西新宿1-18-15"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://www.dd-holdings.jp/brands/imaiya"
+},
 "photo": "assets/photos/yakitori-1.jpg",
 "photoCredit": {
 "artist": "Nesnad",
@@ -3162,6 +4126,43 @@ window.PLACES = [
 ],
 "tier": "high",
 "brand": true,
+"otherBranches": [
+{
+"name": "토리요시 나카메구로 본점",
+"nameJa": "鳥よし 中目黒本店",
+"area": "나카메구로",
+"hours": "16:00~22:00 (예약 불가)",
+"address": "東京都目黒区上目黒2-8-6 谷島ビル 1F"
+},
+{
+"name": "토리요시 나카메구로 분점",
+"nameJa": "鳥よし 中目黒分店",
+"area": "나카메구로",
+"hours": "16:00~22:00, 화 휴무 (예약 불가)",
+"address": "東京都目黒区上目黒2-8-5 プリモ中目黒 1F"
+},
+{
+"name": "토리요시 긴자 미야신점",
+"nameJa": "鳥よし 銀座宮新店",
+"area": "긴자",
+"hours": "16:00~22:00",
+"address": "東京都中央区銀座7-2 銀座コリドー街 2F"
+},
+{
+"name": "토리요시 아카사카점",
+"nameJa": "鳥よし 赤坂店",
+"area": "아카사카",
+"hours": "16:30~22:00, 일 휴무",
+"address": "東京都港区赤坂3-20-3"
+},
+{
+"name": "토리요시 니시아자부점",
+"nameJa": "鳥よし 西麻布店",
+"area": "니시아자부",
+"hours": "17:00~22:00",
+"address": "東京都港区西麻布4-2-6 菱和パレス B1"
+}
+],
 "photo": "assets/photos/yakitori-4.jpg",
 "photoCredit": {
 "artist": "pelican from Tokyo, Japan",
@@ -3200,6 +4201,16 @@ window.PLACES = [
 "area": "아사쿠사",
 "tags": [],
 "tier": "mid",
+"brand": true,
+"otherBranches": [
+{
+"name": "ASA토라 廻-Kai-",
+"nameJa": "ASA虎 廻-Kai-",
+"area": "다와라마치·아사쿠사",
+"hours": "월~토 16:00~24:00 (LO23:00), 일 휴무",
+"address": "東京都台東区寿2-10-11 仙石ビル B1"
+}
+],
 "photo": "assets/photos/asatora-sashimi.jpg",
 "photoCredit": {
 "artist": "経済特区",
@@ -3313,6 +4324,40 @@ window.PLACES = [
 ],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "츠지한 무로마치점",
+"nameJa": "つじ半 室町店",
+"area": "니혼바시",
+"hours": "11:00~22:00 (LO21:30)",
+"address": "東京都中央区日本橋室町2-2-1 コレド室町2 1F"
+},
+{
+"name": "츠지한 가구라자카점",
+"nameJa": "つじ半 神楽坂店",
+"area": "가구라자카",
+"hours": "11:00~21:00",
+"address": "東京都新宿区神楽坂3-2"
+},
+{
+"name": "츠지한 도쿄 미드타운점",
+"nameJa": "つじ半 東京ミッドタウン店",
+"area": "아카사카",
+"hours": "11:00~21:00",
+"address": "東京都港区赤坂9-7-1 東京ミッドタウン"
+},
+{
+"name": "츠지한 아크힐즈점",
+"nameJa": "つじ半 アークヒルズ店",
+"area": "아카사카",
+"hours": "평일 11:00~22:00, 주말 11:00~21:00",
+"address": "東京都港区赤坂1-12-32 アーク森ビル 3F"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://www.tsujihan-jp.com/"
+},
 "photo": "assets/photos/kaisendon.jpg",
 "photoCredit": {
 "artist": "https://www.pxfuel.com/ja/free-photo-ojihe",
@@ -3354,6 +4399,36 @@ window.PLACES = [
 ],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "텐동 카네코 한노스케 츠키지 본점",
+"nameJa": "天丼 金子半之助 築地本店",
+"area": "츠키지",
+"address": "東京都中央区築地2-15-4"
+},
+{
+"name": "텐푸라메시 카네코 한노스케 닌교초점",
+"nameJa": "天ぷらめし 金子半之助 日本橋人形町店",
+"area": "닌교초",
+"address": "東京都中央区日本橋人形町1-5-12"
+},
+{
+"name": "텐동 카네코 한노스케 롯폰기 힐즈점",
+"nameJa": "金子半之助 六本木ヒルズノースタワー店",
+"area": "롯폰기",
+"address": "東京都港区六本木6-2-31 B1"
+},
+{
+"name": "텐동 카네코 한노스케 오테마치 원점",
+"nameJa": "金子半之助 Otemachi One店",
+"area": "오테마치",
+"address": "東京都千代田区大手町1-2-1 B1"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://kaneko-hannosuke.com/shop"
+},
 "photo": "assets/photos/tendon-1.jpg",
 "photoCredit": {
 "artist": "毒島みるく",
@@ -3392,6 +4467,35 @@ window.PLACES = [
 "tags": [],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "규카츠 모토무라 신주쿠 본점",
+"nameJa": "牛かつもと村 新宿本店",
+"area": "신주쿠",
+"address": "東京都新宿区歌舞伎町1-25-3 西武新宿駅ビル B2F"
+},
+{
+"name": "규카츠 모토무라 우에노노모리 사쿠라테라스 본점",
+"nameJa": "牛かつもと村 上野の森さくらテラス本店",
+"area": "우에노",
+"address": "東京都台東区上野公園1-54 B102"
+},
+{
+"name": "규카츠 모토무라 시부야 본점",
+"nameJa": "牛かつもと村 渋谷本店",
+"area": "시부야",
+"address": "東京都渋谷区渋谷3-18-10 B1"
+},
+{
+"name": "규카츠 모토무라 아키하바라점",
+"nameJa": "牛かつもと村 秋葉原店",
+"area": "아키하바라"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://www.gyukatsu-motomura.com/store/"
+},
 "photo": "assets/photos/gyukatsu.jpg",
 "photoCredit": {
 "artist": "pelican from Tokyo, Japan",
@@ -3582,6 +4686,22 @@ window.PLACES = [
 "tags": [],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "부타다이가쿠 신바시 교사",
+"nameJa": "豚大学 新橋校舎",
+"area": "신바시",
+"hours": "평일 7:00~21:45, 주말 11:00~20:15",
+"address": "東京都港区新橋2-16-1 ニュー新橋ビル 1F"
+},
+{
+"name": "부타다이가쿠 시바다이몬 교사",
+"nameJa": "豚大学 芝大門校舎",
+"area": "시바다이몬",
+"hours": "11:00~15:00 / 17:00~21:00",
+"address": "東京都港区芝公園2-3-7 玉川ビル B1"
+}
+],
 "photo": "assets/photos/don-1.jpg",
 "photoCredit": {
 "artist": "N509FZ",
@@ -3623,6 +4743,22 @@ window.PLACES = [
 ],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "로쿠린샤 오사키",
+"nameJa": "六厘舎 大崎",
+"area": "오사키",
+"hours": "월~토 10:30~23:00, 일 ~22:30",
+"address": "東京都品川区大崎2-11 大崎ウィズシティテラス 1F 103"
+},
+{
+"name": "로쿠린샤 우에노",
+"nameJa": "六厘舎 上野",
+"area": "우에노",
+"hours": "10:00~23:00",
+"address": "東京都台東区上野7-1-1 アトレ上野 1F"
+}
+],
 "photo": "assets/photos/ramen-2.jpg",
 "photoCredit": {
 "artist": "City Foodsters",
@@ -3812,6 +4948,40 @@ window.PLACES = [
 ],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "카가와 잇푸쿠 간다 본점",
+"nameJa": "香川一福 神田本店",
+"area": "간다",
+"hours": "11:00~20:00",
+"address": "東京都千代田区内神田1-18-11 102"
+},
+{
+"name": "카가와 잇푸쿠 에비스점",
+"nameJa": "香川一福 恵比寿店",
+"area": "에비스",
+"hours": "11:00~22:20",
+"address": "東京都渋谷区恵比寿西1-2-7"
+},
+{
+"name": "카가와 잇푸쿠 ART 시부야점",
+"nameJa": "香川一福 ART 渋谷店",
+"area": "시부야",
+"hours": "11:00~22:00",
+"address": "東京都渋谷区渋谷3-17-4"
+},
+{
+"name": "카가와 잇푸쿠 카메이도 클록점",
+"nameJa": "香川一福 カメイドクロック店",
+"area": "카메이도",
+"hours": "10:00~21:00",
+"address": "東京都江東区亀戸6-31-6"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://kagawa-ippuku.jp/store"
+},
 "photo": "assets/photos/udon-1.jpg",
 "photoCredit": {
 "artist": "Syced",
@@ -3888,6 +5058,15 @@ window.PLACES = [
 "tags": [],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "카메이도 교자 오시마점",
+"nameJa": "亀戸餃子 大島店",
+"area": "오시마",
+"hours": "월 11:30~20:00, 수~금 11:30~21:00, 주말 11:00~21:00, 화 휴무",
+"address": "東京都江東区大島4-8-9"
+}
+],
 "photo": "assets/photos/gyoza-2.jpg",
 "photoCredit": {
 "artist": "pelican from Tokyo, Japan",
@@ -3926,6 +5105,15 @@ window.PLACES = [
 "tags": [],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "에비스노 야스베에 메구로점",
+"nameJa": "えびすの安兵衛 目黒店",
+"area": "메구로",
+"hours": "16:00~24:00, 화 휴무",
+"address": "東京都目黒区下目黒2-20-21 朝日屋ビル 1F"
+}
+],
 "photo": "assets/photos/gyoza-3.jpg",
 "photoCredit": {
 "artist": "Misaochan",
@@ -4076,6 +5264,33 @@ window.PLACES = [
 "area": "우에노",
 "tags": [],
 "tier": "low",
+"brand": true,
+"otherBranches": [
+{
+"name": "모츠야키 덴 스이도바시점",
+"nameJa": "もつ焼でん 水道橋店",
+"area": "스이도바시",
+"hours": "평일 16:00~23:00, 휴일 13:30~19:30",
+"address": "東京都千代田区三崎町2-12-7 静山ビル 1F"
+},
+{
+"name": "모츠야키 덴 가마타점",
+"nameJa": "もつ焼でん 蒲田店",
+"area": "가마타",
+"hours": "평일 16:00~23:00, 주말 13:30~매진까지",
+"address": "東京都大田区西蒲田8-2-1 西蒲田スカイハイツ"
+},
+{
+"name": "모츠야키 덴 나카메구로점",
+"nameJa": "もつ焼でん 中目黒店",
+"area": "나카메구로"
+},
+{
+"name": "모츠야키 덴 니시코야마점",
+"nameJa": "もつ焼でん 西小山店",
+"area": "니시코야마"
+}
+],
 "photo": "assets/photos/motsu-1.jpg",
 "photoCredit": {
 "artist": "shuets udono",
@@ -4115,6 +5330,29 @@ window.PLACES = [
 "tags": [],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "오톤바 오카치마치점",
+"nameJa": "おとんば 御徒町店",
+"area": "우에노",
+"hours": "12:00~22:00",
+"address": "東京都台東区上野6-3-2"
+},
+{
+"name": "오톤바 다카다노바바점",
+"nameJa": "おとんば 高田馬場店",
+"area": "다카다노바바",
+"hours": "12:00~23:00",
+"address": "東京都新宿区高田馬場4-9-18 1F"
+},
+{
+"name": "오톤바 기타센주점",
+"nameJa": "おとんば 北千住店",
+"area": "기타센주",
+"hours": "평일 15:00~23:00, 토 12:00~, 일 12:00~22:00",
+"address": "東京都足立区千住3-48 1F"
+}
+],
 "photo": "assets/photos/motsu-2.jpg",
 "photoCredit": {
 "artist": "Yoshiko Kikuraku",
@@ -4191,6 +5429,22 @@ window.PLACES = [
 ],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "타키오카 본점",
+"nameJa": "立飲み たきおか 本店",
+"area": "우에노",
+"hours": "7:00~23:30",
+"address": "東京都台東区上野6-9-14"
+},
+{
+"name": "타키오카 2호점",
+"nameJa": "立飲み たきおか 2号店",
+"area": "우에노·오카치마치",
+"hours": "11:00~23:30 (일 ~21:00)",
+"address": "東京都台東区上野6-4-14"
+}
+],
 "photo": "assets/photos/takioka-tachinomi.jpg",
 "photoCredit": {
 "artist": "eiji ienaga",
@@ -4228,6 +5482,29 @@ window.PLACES = [
 "tags": [],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "모츠야키 웃찬 신바시 SL구치점",
+"nameJa": "もつ焼ウッチャン 新橋SL口",
+"area": "신바시",
+"hours": "평일 11:30~14:30 / 16:00~23:00, 토 16:00~23:00, 일·공휴일 휴무",
+"address": "東京都港区新橋2-8-14"
+},
+{
+"name": "모츠야키 웃찬 시부야 도겐자카점",
+"nameJa": "もつ焼ウッチャン 渋谷道玄坂",
+"area": "시부야",
+"hours": "평일 11:30~14:30 / 17:00~23:00, 주말·공휴일 16:00~23:00",
+"address": "東京都渋谷区円山町5-18 道玄坂スクエアビル 2F"
+},
+{
+"name": "모츠야키 웃찬 이케지리오하시점",
+"nameJa": "もつ焼ウッチャン 池尻大橋",
+"area": "이케지리오하시",
+"hours": "평일 12:00~14:30 / 17:00~23:00, 주말·공휴일 17:00~23:00",
+"address": "東京都目黒区東山3-13-2"
+}
+],
 "photo": "assets/photos/izakaya-2.jpg",
 "photoCredit": {
 "artist": "Kallerna",
@@ -4305,6 +5582,36 @@ window.PLACES = [
 ],
 "tier": "mid",
 "brand": true,
+"otherBranches": [
+{
+"name": "토키와테이 신주쿠 3초메점",
+"nameJa": "ときわ亭 新宿三丁目店",
+"area": "신주쿠",
+"hours": "16:30~, 주말 15:00~",
+"address": "東京都新宿区新宿3-7-3 3F"
+},
+{
+"name": "토키와테이 신주쿠 니시구치점",
+"nameJa": "ときわ亭 新宿西口店",
+"area": "니시신주쿠",
+"hours": "15:00~23:30 (토 12:00~04:00)",
+"address": "東京都新宿区西新宿1-19-2 2F"
+},
+{
+"name": "토키와테이 아사쿠사 록쿠점",
+"nameJa": "ときわ亭 浅草六区店",
+"area": "아사쿠사"
+},
+{
+"name": "토키와테이 고탄다점",
+"nameJa": "ときわ亭 五反田店",
+"area": "고탄다"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://store.zero-tokiwa.com/"
+},
 "photo": "assets/photos/izakaya-3.jpg",
 "photoCredit": {
 "artist": "Eden, Janine and Jim",
@@ -5320,7 +6627,9 @@ window.PLACES = [
 "lng": 139.796935,
 "address": "東京都台東区浅草3-4-3",
 "saved": false,
-"badges": ["아이스·젤라또 백명점 2026"],
+"badges": [
+"아이스·젤라또 백명점 2026"
+],
 "tabelog": "",
 "google": "",
 "priceText": "싱글컵 ¥550 (No.7 ¥800)",
@@ -5335,10 +6644,16 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "아사쿠사",
-"tags": ["줄서기"],
+"tags": [
+"줄서기"
+],
 "tier": "low",
 "photo": "assets/photos/suzukien.jpg",
-"photoCredit": {"artist": "City Foodsters", "license": "CC BY 2.0", "source": "https://commons.wikimedia.org/wiki/File:Matcha_ice_cream_001.jpg"}
+"photoCredit": {
+"artist": "City Foodsters",
+"license": "CC BY 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Matcha_ice_cream_001.jpg"
+}
 },
 {
 "id": "n147",
@@ -5367,11 +6682,54 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "하라주쿠",
-"tags": ["줄서기"],
+"tags": [
+"줄서기"
+],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "I'm donut ? 나카메구로",
+"nameJa": "I'm donut ? 中目黒",
+"area": "나카메구로",
+"hours": "9:00~20:00",
+"address": "東京都目黒区上目黒1-22-10"
+},
+{
+"name": "I'm donut ? 오모테산도",
+"nameJa": "I'm donut ? 表参道",
+"area": "오모테산도",
+"hours": "10:00~20:00",
+"address": "東京都港区北青山3-5-18"
+},
+{
+"name": "I'm donut ? 시부야 미야마스자카",
+"nameJa": "I'm donut ? 渋谷宮益坂",
+"area": "시부야",
+"hours": "10:00~23:00",
+"address": "東京都渋谷区渋谷1-8-3 2F"
+},
+{
+"name": "I'm donut ? 이케부쿠로",
+"nameJa": "I'm donut ? 池袋",
+"area": "이케부쿠로",
+"hours": "10:00~20:00",
+"address": "東京都豊島区東池袋1-17-4"
+},
+{
+"name": "I'm donut ? 지유가오카",
+"nameJa": "I'm donut ? 自由が丘",
+"area": "지유가오카",
+"hours": "9:00~20:00",
+"address": "東京都目黒区自由が丘2-11-3"
+}
+],
 "photo": "assets/photos/im-donut.jpg",
-"photoCredit": {"artist": "Dick Thomas Johnson", "license": "CC BY 2.0", "source": "https://commons.wikimedia.org/wiki/File:I%27m_donut%3F_Shibuya_(52638265270).jpg"}
+"photoCredit": {
+"artist": "Dick Thomas Johnson",
+"license": "CC BY 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:I%27m_donut%3F_Shibuya_(52638265270).jpg"
+}
 },
 {
 "id": "n148",
@@ -5403,8 +6761,28 @@ window.PLACES = [
 "tags": [],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "Age.3 아사쿠사점",
+"nameJa": "Age.3 浅草店",
+"area": "아사쿠사",
+"hours": "10:00~19:00",
+"address": "東京都台東区浅草2-7-22"
+},
+{
+"name": "Age.3 하라주쿠점",
+"nameJa": "Age.3 原宿店",
+"area": "하라주쿠",
+"hours": "10:00~19:00",
+"address": "東京都渋谷区神宮前2-27-10 Q-ROOMS 1F 3号室"
+}
+],
 "photo": "assets/photos/age3.jpg",
-"photoCredit": {"artist": "Naotake Murayama", "license": "CC BY 2.0", "source": "https://commons.wikimedia.org/wiki/File:Fruits_Sandwich.jpg"}
+"photoCredit": {
+"artist": "Naotake Murayama",
+"license": "CC BY 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Fruits_Sandwich.jpg"
+}
 },
 {
 "id": "n149",
@@ -5433,10 +6811,17 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "가마쿠라",
-"tags": ["캐시리스", "오션뷰"],
+"tags": [
+"캐시리스",
+"오션뷰"
+],
 "tier": "mid",
 "photo": "assets/photos/pacific-drive-in.jpg",
-"photoCredit": {"artist": "abu_9495", "license": "CC BY 3.0", "source": "https://commons.wikimedia.org/wiki/File:Shichirigahama_-_panoramio_(1).jpg"}
+"photoCredit": {
+"artist": "abu_9495",
+"license": "CC BY 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Shichirigahama_-_panoramio_(1).jpg"
+}
 },
 {
 "id": "n150",
@@ -5465,11 +6850,17 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "에노시마",
-"tags": ["현금만", "줄서기"],
+"tags": [
+"현금만",
+"줄서기"
+],
 "tier": "mid",
-"brand": true,
 "photo": "assets/photos/tobiccho.jpg",
-"photoCredit": {"artist": "Miyuki Meinaka", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Whitebait_Rice_Bowl_at_Enoshima.jpg"}
+"photoCredit": {
+"artist": "Miyuki Meinaka",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Whitebait_Rice_Bowl_at_Enoshima.jpg"
+}
 },
 {
 "id": "n151",
@@ -5483,7 +6874,9 @@ window.PLACES = [
 "lng": 139.6150687,
 "address": "神奈川県横浜市西区岡野1-6-4",
 "saved": false,
-"badges": ["타베로그 라멘 KANAGAWA 백명점 2026"],
+"badges": [
+"타베로그 라멘 KANAGAWA 백명점 2026"
+],
 "tabelog": "",
 "google": "",
 "priceText": "라멘 並 ¥890 · 라이스 ¥160",
@@ -5498,10 +6891,17 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "요코하마",
-"tags": ["현금만", "줄서기"],
+"tags": [
+"현금만",
+"줄서기"
+],
 "tier": "low",
 "photo": "assets/photos/yoshimuraya.jpg",
-"photoCredit": {"artist": "ウィ貴公子", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E3%81%A8%E3%83%A9%E3%82%A4%E3%82%B9_%E5%90%89%E6%9D%91%E5%AE%B6_2025%E5%B9%B42%E6%9C%8823%E6%97%A5%E3%81%AE%E6%A8%AA%E6%B5%9C_202502231704_IMG_9709.jpg"}
+"photoCredit": {
+"artist": "ウィ貴公子",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E3%81%A8%E3%83%A9%E3%82%A4%E3%82%B9_%E5%90%89%E6%9D%91%E5%AE%B6_2025%E5%B9%B42%E6%9C%8823%E6%97%A5%E3%81%AE%E6%A8%AA%E6%B5%9C_202502231704_IMG_9709.jpg"
+}
 },
 {
 "id": "n152",
@@ -5530,10 +6930,16 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "요코하마",
-"tags": ["야간"],
+"tags": [
+"야간"
+],
 "tier": "mid",
 "photo": "assets/photos/noge-yokocho.jpg",
-"photoCredit": {"artist": "Dick Thomas Johnson", "license": "CC BY 2.0", "source": "https://commons.wikimedia.org/wiki/File:Yakuza_Like_a_Dragon_Real-Life_Locations_(53002396136).jpg"}
+"photoCredit": {
+"artist": "Dick Thomas Johnson",
+"license": "CC BY 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Yakuza_Like_a_Dragon_Real-Life_Locations_(53002396136).jpg"
+}
 },
 {
 "id": "p153",
@@ -5547,7 +6953,9 @@ window.PLACES = [
 "lng": 139.7089044,
 "address": "東京都渋谷区神宮前4-12-10",
 "saved": false,
-"badges": ["12/27까지 디올 홀리데이"],
+"badges": [
+"12/27까지 디올 홀리데이"
+],
 "tabelog": "",
 "google": "",
 "priceText": "무료",
@@ -5562,10 +6970,18 @@ window.PLACES = [
 "free": true,
 "days": null,
 "area": "오모테산도",
-"tags": ["무료", "포토스팟", "야간조명"],
+"tags": [
+"무료",
+"포토스팟",
+"야간조명"
+],
 "tier": "free",
 "photo": "assets/photos/omotesando-hills.jpg",
-"photoCredit": {"artist": "Wing1990hk", "license": "CC BY 3.0", "source": "https://commons.wikimedia.org/wiki/File:Omotesando_Hills_Exterior_Night_view_201306.jpg"}
+"photoCredit": {
+"artist": "Wing1990hk",
+"license": "CC BY 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Omotesando_Hills_Exterior_Night_view_201306.jpg"
+}
 },
 {
 "id": "p154",
@@ -5594,10 +7010,17 @@ window.PLACES = [
 "free": true,
 "days": null,
 "area": "시부야",
-"tags": ["무료", "실내"],
+"tags": [
+"무료",
+"실내"
+],
 "tier": "free",
 "photo": "assets/photos/shibuya-parco.jpg",
-"photoCredit": {"artist": "Kenkinau", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Shibuya_PARCO_2026-0807.jpg"}
+"photoCredit": {
+"artist": "Kenkinau",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Shibuya_PARCO_2026-0807.jpg"
+}
 },
 {
 "id": "p155",
@@ -5626,10 +7049,17 @@ window.PLACES = [
 "free": true,
 "days": null,
 "area": "가부키초",
-"tags": ["야간조명", "포토스팟"],
+"tags": [
+"야간조명",
+"포토스팟"
+],
 "tier": "free",
 "photo": "assets/photos/golden-gai.jpg",
-"photoCredit": {"artist": "urbzoo", "license": "CC BY 2.0", "source": "https://commons.wikimedia.org/wiki/File:Golden_Gai_(3741285627).jpg"}
+"photoCredit": {
+"artist": "urbzoo",
+"license": "CC BY 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Golden_Gai_(3741285627).jpg"
+}
 },
 {
 "id": "p156",
@@ -5658,10 +7088,17 @@ window.PLACES = [
 "free": true,
 "days": null,
 "area": "도쿄역",
-"tags": ["무료", "실내"],
+"tags": [
+"무료",
+"실내"
+],
 "tier": "free",
 "photo": "assets/photos/character-street.jpg",
-"photoCredit": {"artist": "Dr.yellow", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Tokyo_station_%22Ichibangai_-_Character_Street%22.jpg"}
+"photoCredit": {
+"artist": "Dr.yellow",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Tokyo_station_%22Ichibangai_-_Character_Street%22.jpg"
+}
 },
 {
 "id": "p157",
@@ -5690,10 +7127,18 @@ window.PLACES = [
 "free": true,
 "days": null,
 "area": "마루노우치",
-"tags": ["무료", "포토스팟", "야간조명"],
+"tags": [
+"무료",
+"포토스팟",
+"야간조명"
+],
 "tier": "free",
 "photo": "assets/photos/kitte-garden.jpg",
-"photoCredit": {"artist": "Zairon", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Marunouchi_%26_Tokyo_Station_4.jpg"}
+"photoCredit": {
+"artist": "Zairon",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Marunouchi_%26_Tokyo_Station_4.jpg"
+}
 },
 {
 "id": "p158",
@@ -5722,10 +7167,17 @@ window.PLACES = [
 "free": true,
 "days": null,
 "area": "아키하바라",
-"tags": ["무료", "실내"],
+"tags": [
+"무료",
+"실내"
+],
 "tier": "free",
 "photo": "assets/photos/akihabara-animate.jpg",
-"photoCredit": {"artist": "IQRemix (edited)", "license": "CC BY-SA 2.0", "source": "https://commons.wikimedia.org/wiki/File:Illuminated_buildings_in_Akihabara,_west_side_of_Sotokanda_1_(2015-04-13_03.22.59_by_IQRemix)-edited.jpg"}
+"photoCredit": {
+"artist": "IQRemix (edited)",
+"license": "CC BY-SA 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Illuminated_buildings_in_Akihabara,_west_side_of_Sotokanda_1_(2015-04-13_03.22.59_by_IQRemix)-edited.jpg"
+}
 },
 {
 "id": "p159",
@@ -5754,10 +7206,18 @@ window.PLACES = [
 "free": true,
 "days": null,
 "area": "미나토",
-"tags": ["무료", "포토스팟", "야간조명"],
+"tags": [
+"무료",
+"포토스팟",
+"야간조명"
+],
 "tier": "free",
 "photo": "assets/photos/zojoji.jpg",
-"photoCredit": {"artist": "Guilhem Vellut", "license": "CC BY 2.0", "source": "https://commons.wikimedia.org/wiki/File:Sangedatsu-mon_@_Zojo-ji_Temple_(13842653935).jpg"}
+"photoCredit": {
+"artist": "Guilhem Vellut",
+"license": "CC BY 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Sangedatsu-mon_@_Zojo-ji_Temple_(13842653935).jpg"
+}
 },
 {
 "id": "p160",
@@ -5786,10 +7246,17 @@ window.PLACES = [
 "free": true,
 "days": null,
 "area": "가마쿠라",
-"tags": ["무료", "먹거리"],
+"tags": [
+"무료",
+"먹거리"
+],
 "tier": "free",
 "photo": "assets/photos/komachi-dori.jpg",
-"photoCredit": {"artist": "Urashimataro", "license": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Komachi_Dori-Kamakura.jpg"}
+"photoCredit": {
+"artist": "Urashimataro",
+"license": "Public domain",
+"source": "https://commons.wikimedia.org/wiki/File:Komachi_Dori-Kamakura.jpg"
+}
 },
 {
 "id": "o162",
@@ -5803,7 +7270,12 @@ window.PLACES = [
 "lng": 139.7697157,
 "address": "東京都中央区築地4-9-11 2~4F",
 "saved": false,
-"badges": ["💎 하이엔드", "타베로그 3.55", "구글 4.5(289)", "OFAD 픽"],
+"badges": [
+"💎 하이엔드",
+"타베로그 3.55",
+"구글 4.5(289)",
+"OFAD 픽"
+],
 "tabelog": "3.55",
 "google": "4.5(289)",
 "priceText": "1인 ¥5,500 (오마카세)",
@@ -5818,10 +7290,18 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "츠키지",
-"tags": ["예약필수", "아침스시", "숙성"],
+"tags": [
+"예약필수",
+"아침스시",
+"숙성"
+],
 "tier": "high",
 "photo": "assets/photos/ofad-yamaharu.jpg",
-"photoCredit": {"artist": "Bobak Ha'Eri", "license": "CC BY 3.0", "source": "https://commons.wikimedia.org/wiki/File:2009-1227-BarMasa-Sushi.jpg"}
+"photoCredit": {
+"artist": "Bobak Ha'Eri",
+"license": "CC BY 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:2009-1227-BarMasa-Sushi.jpg"
+}
 },
 {
 "id": "o163",
@@ -5835,7 +7315,12 @@ window.PLACES = [
 "lng": 139.7715851,
 "address": "東京都中央区築地6-24-8",
 "saved": false,
-"badges": ["💎 하이엔드", "타베로그 3.54", "구글 4.6(578)", "OFAD 픽"],
+"badges": [
+"💎 하이엔드",
+"타베로그 3.54",
+"구글 4.6(578)",
+"OFAD 픽"
+],
 "tabelog": "3.54",
 "google": "4.6(578)",
 "priceText": "코스 ¥12,000~18,000",
@@ -5850,10 +7335,18 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "츠키지",
-"tags": ["예약필수", "숙성", "캐주얼오마카세"],
+"tags": [
+"예약필수",
+"숙성",
+"캐주얼오마카세"
+],
 "tier": "high",
 "photo": "assets/photos/ofad-omakase.jpg",
-"photoCredit": {"artist": "FASTILY", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Omakase_1_2021-08-07.jpeg"}
+"photoCredit": {
+"artist": "FASTILY",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Omakase_1_2021-08-07.jpeg"
+}
 },
 {
 "id": "o164",
@@ -5867,7 +7360,12 @@ window.PLACES = [
 "lng": 139.7413979,
 "address": "東京都港区三田4-1-4 城南ビル1F A",
 "saved": false,
-"badges": ["💎 하이엔드", "타베로그 3.67", "구글 4.3(107)", "OFAD 픽"],
+"badges": [
+"💎 하이엔드",
+"타베로그 3.67",
+"구글 4.3(107)",
+"OFAD 픽"
+],
 "tabelog": "3.67",
 "google": "4.3(107)",
 "priceText": "오마카세 10관 ¥8,800",
@@ -5882,10 +7380,18 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "미타",
-"tags": ["예약필수", "입석", "캐시리스"],
+"tags": [
+"예약필수",
+"입석",
+"캐시리스"
+],
 "tier": "high",
 "photo": "assets/photos/ofad-mikata.jpg",
-"photoCredit": {"artist": "Ichibanto from Standing sushi bar Uogashi Nihon-Ichi Tachigui Zushi in Shinjuku, Shinjuku, Tokyo", "license": "CC BY 2.0", "source": "https://commons.wikimedia.org/wiki/File:Standing_sushi_bar_by_Ichibanto_in_Shinjuku,_Tokyo.jpg"}
+"photoCredit": {
+"artist": "Ichibanto from Standing sushi bar Uogashi Nihon-Ichi Tachigui Zushi in Shinjuku, Shinjuku, Tokyo",
+"license": "CC BY 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Standing_sushi_bar_by_Ichibanto_in_Shinjuku,_Tokyo.jpg"
+}
 },
 {
 "id": "o165",
@@ -5899,7 +7405,12 @@ window.PLACES = [
 "lng": 139.7744693,
 "address": "東京都中央区新富1-8-2 grandir ginza east 1F",
 "saved": false,
-"badges": ["💎 하이엔드", "타베로그 4.48", "2026 Silver", "OFAD 픽"],
+"badges": [
+"💎 하이엔드",
+"타베로그 4.48",
+"2026 Silver",
+"OFAD 픽"
+],
 "tabelog": "4.48",
 "google": "4.6(219)",
 "priceText": "오마카세 ¥39,600~ (+서비스 10%)",
@@ -5914,10 +7425,17 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "신토미초",
-"tags": ["예약필수", "하이엔드"],
+"tags": [
+"예약필수",
+"하이엔드"
+],
 "tier": "high",
 "photo": "assets/photos/ofad-hashimoto.jpg",
-"photoCredit": {"artist": "Alpha from Melbourne, Australia", "license": "CC BY-SA 2.0", "source": "https://commons.wikimedia.org/wiki/File:Panfried_Salmon_Nigiri_-_Shira_Nui_AUD4.50_each_(4759206623).jpg"}
+"photoCredit": {
+"artist": "Alpha from Melbourne, Australia",
+"license": "CC BY-SA 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Panfried_Salmon_Nigiri_-_Shira_Nui_AUD4.50_each_(4759206623).jpg"
+}
 },
 {
 "id": "o166",
@@ -5931,7 +7449,11 @@ window.PLACES = [
 "lng": 139.7280956,
 "address": "東京都港区六本木7-4-12 ジャスミン六本木ビル1F",
 "saved": false,
-"badges": ["💎 하이엔드", "구글 4.6(236)", "OFAD 픽"],
+"badges": [
+"💎 하이엔드",
+"구글 4.6(236)",
+"OFAD 픽"
+],
 "tabelog": "",
 "google": "4.6(236)",
 "priceText": "런치 5,500~14,300 / 디너 14,300~22,000",
@@ -5946,10 +7468,17 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "롯폰기",
-"tags": ["런치가성비", "예약가능"],
+"tags": [
+"런치가성비",
+"예약가능"
+],
 "tier": "high",
 "photo": "assets/photos/ofad-hattori.jpg",
-"photoCredit": {"artist": "Nikos Roussos from Athens, Greece", "license": "CC BY-SA 2.0", "source": "https://commons.wikimedia.org/wiki/File:Japanese_sushi_chefs_(51840336934).jpg"}
+"photoCredit": {
+"artist": "Nikos Roussos from Athens, Greece",
+"license": "CC BY-SA 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Japanese_sushi_chefs_(51840336934).jpg"
+}
 },
 {
 "id": "o167",
@@ -5963,7 +7492,10 @@ window.PLACES = [
 "lng": 139.7596577,
 "address": "東京都中央区銀座8-3 山下ビル1F",
 "saved": false,
-"badges": ["구글 4.2(5,825)", "OFAD 픽"],
+"badges": [
+"구글 4.2(5,825)",
+"OFAD 픽"
+],
 "tabelog": "",
 "google": "4.2(5,825)",
 "priceText": "1인 ¥2,000~4,500",
@@ -5978,11 +7510,50 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "긴자",
-"tags": ["웨이팅", "가성비"],
+"tags": [
+"웨이팅",
+"가성비"
+],
 "tier": "mid",
 "brand": true,
+"otherBranches": [
+{
+"name": "스시노미도리 시부야점",
+"nameJa": "すしの美登利 渋谷店",
+"area": "시부야",
+"hours": "11:00~21:00",
+"address": "東京都渋谷区道玄坂1-12-3 マークシティE 4F"
+},
+{
+"name": "스시노미도리 소혼텐 (우메가오카)",
+"nameJa": "美登利寿司 総本店",
+"area": "우메가오카",
+"address": "東京都世田谷区梅丘1-20-7"
+},
+{
+"name": "스시노미도리 아카사카점",
+"nameJa": "美登利寿司 赤坂店",
+"area": "아카사카",
+"hours": "11:00~22:00",
+"address": "東京都港区赤坂5-3-1 Bizタワー 2F"
+},
+{
+"name": "스시노미도리 아토레 키치조지점",
+"nameJa": "美登利寿司 アトレ吉祥寺店",
+"area": "키치조지",
+"address": "東京都武蔵野市吉祥寺南町1-1-24 B1"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://www.sushinomidori.co.jp/shop-list/"
+},
 "photo": "assets/photos/ofad-midori.jpg",
-"photoCredit": {"artist": "JIP", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Conveyor_belt_sushi_at_Mashiro_Sushi.jpg"}
+"photoCredit": {
+"artist": "JIP",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Conveyor_belt_sushi_at_Mashiro_Sushi.jpg"
+}
 },
 {
 "id": "o168",
@@ -5996,7 +7567,12 @@ window.PLACES = [
 "lng": 139.7701733,
 "address": "東京都中央区八重洲1-7-3",
 "saved": false,
-"badges": ["💎 하이엔드", "타베로그 3.45", "구글 4.6(638)", "OFAD 픽"],
+"badges": [
+"💎 하이엔드",
+"타베로그 3.45",
+"구글 4.6(638)",
+"OFAD 픽"
+],
 "tabelog": "3.45",
 "google": "4.6(638)",
 "priceText": "1인 ¥5,000~8,000",
@@ -6011,11 +7587,56 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "도쿄역",
-"tags": ["호르몬", "유케", "도쿄역"],
+"tags": [
+"호르몬",
+"유케",
+"도쿄역"
+],
 "tier": "high",
 "brand": true,
+"otherBranches": [
+{
+"name": "구 니혼바시점",
+"nameJa": "ぐう 日本橋店",
+"area": "니혼바시",
+"hours": "런치 11:00~14:00 있음",
+"address": "東京都中央区日本橋3-1-16"
+},
+{
+"name": "구 신바시점",
+"nameJa": "ぐう 新橋店",
+"area": "신바시",
+"address": "東京都港区新橋2-9-13"
+},
+{
+"name": "구 시부야점",
+"nameJa": "ぐう 渋谷店",
+"area": "시부야",
+"address": "東京都渋谷区渋谷3-27-11 GEMS渋谷 9F"
+},
+{
+"name": "구 니시신주쿠점",
+"nameJa": "ぐう 新宿店",
+"area": "니시신주쿠",
+"address": "東京都新宿区西新宿7-16-10 B1"
+},
+{
+"name": "구 츠키지점",
+"nameJa": "ぐう 築地店",
+"area": "츠키지",
+"address": "東京都中央区築地2-6-2"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://gu-horumon.com/store.php"
+},
 "photo": "assets/photos/ofad-gu.jpg",
-"photoCredit": {"artist": "mypicture", "license": "CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:090906_yakiniku.jpg"}
+"photoCredit": {
+"artist": "mypicture",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:090906_yakiniku.jpg"
+}
 },
 {
 "id": "o169",
@@ -6029,7 +7650,11 @@ window.PLACES = [
 "lng": 139.6975921,
 "address": "東京都渋谷区道玄坂2-28-1 椎津ビル3F",
 "saved": false,
-"badges": ["타베로그 3.69", "양식 백명점 2025", "OFAD 픽"],
+"badges": [
+"타베로그 3.69",
+"양식 백명점 2025",
+"OFAD 픽"
+],
 "tabelog": "3.69",
 "google": "4.4(2,330)",
 "priceText": "정식 ¥1,980 (함박 3개)",
@@ -6044,11 +7669,28 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "시부야",
-"tags": ["예약필수", "캐시리스", "줄서기"],
+"tags": [
+"예약필수",
+"캐시리스",
+"줄서기"
+],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "히키니쿠토 코메 키치조지",
+"nameJa": "挽肉と米 吉祥寺",
+"area": "키치조지",
+"hours": "11:00~15:00 / 17:00~21:00, 수 휴무",
+"address": "東京都武蔵野市吉祥寺本町2-8-3"
+}
+],
 "photo": "assets/photos/ofad-hikiniku.jpg",
-"photoCredit": {"artist": "Eugene Alvin Villar (seav)", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Hanb%C4%81gu_set_meal_in_Singapore.jpg"}
+"photoCredit": {
+"artist": "Eugene Alvin Villar (seav)",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Hanb%C4%81gu_set_meal_in_Singapore.jpg"
+}
 },
 {
 "id": "o170",
@@ -6062,7 +7704,11 @@ window.PLACES = [
 "lng": 139.7050912,
 "address": "東京都渋谷区神宮前6-13-7 1F",
 "saved": false,
-"badges": ["타베로그 3.57", "구글 3.9(2,596)", "OFAD 픽"],
+"badges": [
+"타베로그 3.57",
+"구글 3.9(2,596)",
+"OFAD 픽"
+],
 "tabelog": "3.57",
 "google": "3.9(2,596)",
 "priceText": "1인 ¥500~1,600",
@@ -6077,10 +7723,17 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "하라주쿠",
-"tags": ["줄서기", "우동"],
+"tags": [
+"줄서기",
+"우동"
+],
 "tier": "low",
 "photo": "assets/photos/ofad-menchirashi.jpg",
-"photoCredit": {"artist": "Gatorfan252525", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:A_bowl_of_duck_udon_in_Arashiyama,_Kyoto,_Japan.jpg"}
+"photoCredit": {
+"artist": "Gatorfan252525",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:A_bowl_of_duck_udon_in_Arashiyama,_Kyoto,_Japan.jpg"
+}
 },
 {
 "id": "o171",
@@ -6094,7 +7747,11 @@ window.PLACES = [
 "lng": 139.7061026,
 "address": "東京都渋谷区神宮前6-2-4",
 "saved": false,
-"badges": ["타베로그 3.49", "구글 4.0(4,556)", "OFAD 픽"],
+"badges": [
+"타베로그 3.49",
+"구글 4.0(4,556)",
+"OFAD 픽"
+],
 "tabelog": "3.49",
 "google": "4.0(4,556)",
 "priceText": "교자 6개 ¥395",
@@ -6109,10 +7766,17 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "하라주쿠",
-"tags": ["현금만", "가성비"],
+"tags": [
+"현금만",
+"가성비"
+],
 "tier": "low",
 "photo": "assets/photos/ofad-gyoza.jpg",
-"photoCredit": {"artist": "Wesoree", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:10pc_Gyoza_plate.jpg"}
+"photoCredit": {
+"artist": "Wesoree",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:10pc_Gyoza_plate.jpg"
+}
 },
 {
 "id": "o172",
@@ -6126,7 +7790,10 @@ window.PLACES = [
 "lng": 139.7049189,
 "address": "東京都渋谷区渋谷3-6-18 荻津ビル1F",
 "saved": false,
-"badges": ["구글 4.4(297)", "OFAD 픽"],
+"badges": [
+"구글 4.4(297)",
+"OFAD 픽"
+],
 "tabelog": "",
 "google": "4.4(297)",
 "priceText": "1인 ¥3,000~5,000",
@@ -6141,10 +7808,17 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "시부야",
-"tags": ["와규", "디너"],
+"tags": [
+"와규",
+"디너"
+],
 "tier": "mid",
 "photo": "assets/photos/ofad-horuichi.jpg",
-"photoCredit": {"artist": "Benlisquare", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Yakiniku_grill_with_slices_of_beef,_chicken_and_pork.jpg"}
+"photoCredit": {
+"artist": "Benlisquare",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Yakiniku_grill_with_slices_of_beef,_chicken_and_pork.jpg"
+}
 },
 {
 "id": "o173",
@@ -6158,7 +7832,10 @@ window.PLACES = [
 "lng": 139.7070914,
 "address": "東京都渋谷区神宮前4-28-24 3F",
 "saved": false,
-"badges": ["구글 4.6(254)", "OFAD 픽"],
+"badges": [
+"구글 4.6(254)",
+"OFAD 픽"
+],
 "tabelog": "",
 "google": "4.6(254)",
 "priceText": "1인 ¥1,000~2,000",
@@ -6173,10 +7850,17 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "하라주쿠",
-"tags": ["점심만", "줄서기"],
+"tags": [
+"점심만",
+"줄서기"
+],
 "tier": "low",
 "photo": "assets/photos/ofad-fukuyoshi.jpg",
-"photoCredit": {"artist": "ＫｏＺ", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:%22Amai-Yuwaku%22_Special_Loin_Pork_Cutlet_Set.jpg"}
+"photoCredit": {
+"artist": "ＫｏＺ",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:%22Amai-Yuwaku%22_Special_Loin_Pork_Cutlet_Set.jpg"
+}
 },
 {
 "id": "o174",
@@ -6190,7 +7874,10 @@ window.PLACES = [
 "lng": 139.6984651,
 "address": "東京都渋谷区道玄坂2-8-8",
 "saved": false,
-"badges": ["구글 3.9(1,089)", "OFAD 픽"],
+"badges": [
+"구글 3.9(1,089)",
+"OFAD 픽"
+],
 "tabelog": "",
 "google": "3.9(1,089)",
 "priceText": "1인 ¥700~1,000",
@@ -6205,11 +7892,54 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "시부야",
-"tags": ["가성비", "심야"],
+"tags": [
+"가성비",
+"심야"
+],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "하카타 후류 신주쿠 히가시구치점",
+"nameJa": "博多風龍 新宿東口店",
+"area": "신주쿠",
+"address": "東京都新宿区新宿3-21-2 1F"
+},
+{
+"name": "하카타 후류 우에노점",
+"nameJa": "博多風龍 上野店",
+"area": "우에노",
+"address": "東京都台東区上野6-14-9"
+},
+{
+"name": "하카타 후류 이케부쿠로 히가시구치점",
+"nameJa": "博多風龍 池袋東口店",
+"area": "이케부쿠로",
+"address": "東京都豊島区東池袋1-8-6"
+},
+{
+"name": "하카타 후류 신바시점",
+"nameJa": "博多風龍 新橋店",
+"area": "신바시",
+"address": "東京都港区新橋2-9-8"
+},
+{
+"name": "하카타 후류 아키하바라 소혼텐",
+"nameJa": "博多風龍 秋葉原総本店",
+"area": "아키하바라",
+"address": "東京都千代田区外神田3-15-6"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://fu-ryu.net/shop"
+},
 "photo": "assets/photos/ofad-furyu.jpg",
-"photoCredit": {"artist": "Ominae", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Hakata_ramen_bowl_closeup_second_shot.jpg"}
+"photoCredit": {
+"artist": "Ominae",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Hakata_ramen_bowl_closeup_second_shot.jpg"
+}
 },
 {
 "id": "o175",
@@ -6223,7 +7953,10 @@ window.PLACES = [
 "lng": 139.7038008,
 "address": "東京都渋谷区渋谷3-18-7 東一号館ビル1F",
 "saved": false,
-"badges": ["구글 4.5(1,959)", "OFAD 픽"],
+"badges": [
+"구글 4.5(1,959)",
+"OFAD 픽"
+],
 "tabelog": "",
 "google": "4.5(1,959)",
 "priceText": "1인 ¥900~1,400",
@@ -6238,11 +7971,48 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "시부야",
-"tags": ["카레", "가성비"],
+"tags": [
+"카레",
+"가성비"
+],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "죠토카레 아키하바라점",
+"nameJa": "上等カレー 秋葉原店",
+"area": "아키하바라",
+"address": "東京都千代田区外神田4-6-1"
+},
+{
+"name": "죠토카레 이이다바시점",
+"nameJa": "上等カレー 飯田橋店",
+"area": "이이다바시",
+"address": "東京都千代田区飯田橋4-8-11"
+},
+{
+"name": "죠토카레 신오쿠보점",
+"nameJa": "上等カレー 新大久保店",
+"area": "신오쿠보",
+"address": "東京都新宿区百人町1-7-13"
+},
+{
+"name": "죠토카레 가스미가세키 빌점",
+"nameJa": "上等カレー 霞が関ビル店",
+"area": "가스미가세키",
+"address": "東京都千代田区霞が関3-2-5"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://www.tokumasa.net/"
+},
 "photo": "assets/photos/ofad-joto.jpg",
-"photoCredit": {"artist": "sillygwailo from Japanese restaurant Ezogiku Noodle Cafe in Vancouver", "license": "CC BY 2.0", "source": "https://commons.wikimedia.org/wiki/File:Beef_curry_rice_at_a_Japanese_restaurant_in_Vancouver_by_sillygwailo.jpg"}
+"photoCredit": {
+"artist": "sillygwailo from Japanese restaurant Ezogiku Noodle Cafe in Vancouver",
+"license": "CC BY 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Beef_curry_rice_at_a_Japanese_restaurant_in_Vancouver_by_sillygwailo.jpg"
+}
 },
 {
 "id": "o176",
@@ -6256,7 +8026,10 @@ window.PLACES = [
 "lng": 139.7613528,
 "address": "東京都中央区銀座6-4-13 浅黄ビル1F",
 "saved": false,
-"badges": ["구글 3.9(1,951)", "OFAD 픽"],
+"badges": [
+"구글 3.9(1,951)",
+"OFAD 픽"
+],
 "tabelog": "",
 "google": "3.9(1,951)",
 "priceText": "1인 ¥950~1,400",
@@ -6271,10 +8044,16 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "긴자",
-"tags": ["츠케멘"],
+"tags": [
+"츠케멘"
+],
 "tier": "low",
 "photo": "assets/photos/ofad-oborozuki.jpg",
-"photoCredit": {"artist": "[cipher] from Tokyo, JAPAN", "license": "CC BY-SA 2.0", "source": "https://commons.wikimedia.org/wiki/File:Close-up_view_of_tsukemen.jpg"}
+"photoCredit": {
+"artist": "[cipher] from Tokyo, JAPAN",
+"license": "CC BY-SA 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Close-up_view_of_tsukemen.jpg"
+}
 },
 {
 "id": "o177",
@@ -6288,7 +8067,11 @@ window.PLACES = [
 "lng": 139.7643604,
 "address": "東京都中央区銀座6-12-12 銀座ステラビル1F",
 "saved": false,
-"badges": ["타베로그 3.76", "구글 4.1(3,103)", "OFAD 픽"],
+"badges": [
+"타베로그 3.76",
+"구글 4.1(3,103)",
+"OFAD 픽"
+],
 "tabelog": "3.76",
 "google": "4.1(3,103)",
 "priceText": "1인 ¥1,200~1,800",
@@ -6303,10 +8086,17 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "긴자",
-"tags": ["라멘", "조개"],
+"tags": [
+"라멘",
+"조개"
+],
 "tier": "mid",
 "photo": "assets/photos/ofad-mugi.jpg",
-"photoCredit": {"artist": "Qwert1234", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Freshwater_clam_Ramen.JPG"}
+"photoCredit": {
+"artist": "Qwert1234",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Freshwater_clam_Ramen.JPG"
+}
 },
 {
 "id": "o178",
@@ -6320,7 +8110,11 @@ window.PLACES = [
 "lng": 139.7653544,
 "address": "東京都中央区銀座2-2-14 マロニエゲート銀座1 12F",
 "saved": false,
-"badges": ["타베로그 3.51", "구글 4.5(1,742)", "OFAD 픽"],
+"badges": [
+"타베로그 3.51",
+"구글 4.5(1,742)",
+"OFAD 픽"
+],
 "tabelog": "3.51",
 "google": "4.5(1,742)",
 "priceText": "히츠마부시 ¥3,980 / 상 ¥5,250",
@@ -6335,11 +8129,27 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "긴자",
-"tags": ["장어", "예약가능"],
+"tags": [
+"장어",
+"예약가능"
+],
 "tier": "mid",
 "brand": true,
+"otherBranches": [
+{
+"name": "우나기 히츠마부시 빈쵸 미츠코시 긴자점",
+"nameJa": "鰻ひつまぶし備長 三越銀座店",
+"area": "긴자",
+"hours": "11:00~15:30 / 17:00~21:00",
+"address": "東京都中央区銀座4-6-16 三越銀座 11F"
+}
+],
 "photo": "assets/photos/ofad-bincho.jpg",
-"photoCredit": {"artist": "Jun Seita from Palo Alto, CA, U.S.", "license": "CC BY 2.0", "source": "https://commons.wikimedia.org/wiki/File:Hitsumabushi_(22669421028).jpg"}
+"photoCredit": {
+"artist": "Jun Seita from Palo Alto, CA, U.S.",
+"license": "CC BY 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Hitsumabushi_(22669421028).jpg"
+}
 },
 {
 "id": "o179",
@@ -6353,7 +8163,11 @@ window.PLACES = [
 "lng": 139.7643419,
 "address": "東京都中央区銀座西3-1 銀座インズ1 2F",
 "saved": false,
-"badges": ["타베로그 3.47", "구글 4.3(1,693)", "OFAD 픽"],
+"badges": [
+"타베로그 3.47",
+"구글 4.3(1,693)",
+"OFAD 픽"
+],
 "tabelog": "3.47",
 "google": "4.3(1,693)",
 "priceText": "천동 ¥1,000 / 특상 ¥1,500",
@@ -6368,10 +8182,27 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "긴자",
-"tags": ["천동", "가성비"],
+"tags": [
+"천동",
+"가성비"
+],
 "tier": "low",
+"brand": true,
+"otherBranches": [
+{
+"name": "긴자이츠키 도큐 플라자 긴자점",
+"nameJa": "銀座いつき 東急プラザ銀座店",
+"area": "긴자",
+"hours": "11:00~23:00 (LO22:00)",
+"address": "東京都中央区銀座5-2-1 東急プラザ銀座 B2F"
+}
+],
 "photo": "assets/photos/ofad-itsuki.jpg",
-"photoCredit": {"artist": "毒島みるく", "license": "CC0", "source": "https://commons.wikimedia.org/wiki/File:All_star_tendon_of_Ten%27ya.jpg"}
+"photoCredit": {
+"artist": "毒島みるく",
+"license": "CC0",
+"source": "https://commons.wikimedia.org/wiki/File:All_star_tendon_of_Ten%27ya.jpg"
+}
 },
 {
 "id": "o180",
@@ -6385,7 +8216,10 @@ window.PLACES = [
 "lng": 139.7570603,
 "address": "東京都港区新橋2-16-1 ニュー新橋ビル1F",
 "saved": false,
-"badges": ["구글 4.1(2,498)", "OFAD 픽"],
+"badges": [
+"구글 4.1(2,498)",
+"OFAD 픽"
+],
 "tabelog": "",
 "google": "4.1(2,498)",
 "priceText": "1인 ¥950~1,400",
@@ -6400,11 +8234,34 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "신바시",
-"tags": ["부타동", "가성비"],
+"tags": [
+"부타동",
+"가성비"
+],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "부타다이가쿠 진보초 교사",
+"nameJa": "豚大学 神保町校舎",
+"area": "진보초",
+"hours": "월~금 11:00~22:00, 주말 11:00~20:30",
+"address": "東京都千代田区神田神保町1-8 FUJIビル 3F"
+},
+{
+"name": "부타다이가쿠 시바다이몬 교사",
+"nameJa": "豚大学 芝大門校舎",
+"area": "시바다이몬",
+"hours": "11:00~15:00 / 17:00~21:00",
+"address": "東京都港区芝公園2-3-7 玉川ビル B1"
+}
+],
 "photo": "assets/photos/ofad-butadai.jpg",
-"photoCredit": {"artist": "ノボホショコロトソ", "license": "CC BY 4.0", "source": "https://commons.wikimedia.org/wiki/File:Aburi_Butadon.jpg"}
+"photoCredit": {
+"artist": "ノボホショコロトソ",
+"license": "CC BY 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Aburi_Butadon.jpg"
+}
 },
 {
 "id": "o181",
@@ -6418,7 +8275,10 @@ window.PLACES = [
 "lng": 139.7627483,
 "address": "東京都中央区銀座7-8-1 銀座梅林ビルB1",
 "saved": false,
-"badges": ["구글 4.4(1,559)", "OFAD 픽"],
+"badges": [
+"구글 4.4(1,559)",
+"OFAD 픽"
+],
 "tabelog": "",
 "google": "4.4(1,559)",
 "priceText": "로스카츠 정식 ¥3,800 · 히레카츠 산도 ¥1,400",
@@ -6433,11 +8293,27 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "긴자",
-"tags": ["카츠산도", "노포"],
+"tags": [
+"카츠산도",
+"노포"
+],
 "tier": "mid",
 "brand": true,
+"otherBranches": [
+{
+"name": "긴자 바이린 하네다 공항 제1터미널점",
+"nameJa": "とんかつ 銀座梅林 羽田空港第1ターミナル店",
+"area": "하네다",
+"hours": "푸드코트 (東京シェフズキッチン 내)",
+"address": "東京都大田区羽田空港3-3-2 第1ターミナル B1"
+}
+],
 "photo": "assets/photos/ofad-bairin.jpg",
-"photoCredit": {"artist": "No machine-readable author provided. Fg2 assumed (based on copyright claims).", "license": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:KatsuSando6515.jpg"}
+"photoCredit": {
+"artist": "No machine-readable author provided. Fg2 assumed (based on copyright claims).",
+"license": "Public domain",
+"source": "https://commons.wikimedia.org/wiki/File:KatsuSando6515.jpg"
+}
 },
 {
 "id": "o182",
@@ -6451,7 +8327,10 @@ window.PLACES = [
 "lng": 139.7045023,
 "address": "東京都新宿区歌舞伎町1-1-10 2F",
 "saved": false,
-"badges": ["구글 4.3(7,596)", "OFAD 픽"],
+"badges": [
+"구글 4.3(7,596)",
+"OFAD 픽"
+],
 "tabelog": "",
 "google": "4.3(7,596)",
 "priceText": "1인 ¥1,000~1,500",
@@ -6466,11 +8345,52 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "가부키초",
-"tags": ["24시간", "니보시"],
+"tags": [
+"24시간",
+"니보시"
+],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "라멘 나기 시부야 히가시점(BUTAO)",
+"nameJa": "ラーメン凪 渋谷東店 (BUTAO)",
+"area": "시부야",
+"hours": "월~토 10:00~22:30, 일 ~20:00",
+"address": "東京都渋谷区東1-3-1 カミニート1F"
+},
+{
+"name": "라멘 나기 니시신주쿠 7초메점",
+"nameJa": "ラーメン凪 西新宿7丁目店",
+"area": "니시신주쿠",
+"hours": "월~토 10:00~22:30, 일 ~21:00",
+"address": "東京都新宿区西新宿7-13-7"
+},
+{
+"name": "라멘 나기 진보초점",
+"nameJa": "ラーメン凪 神保町店",
+"area": "진보초",
+"hours": "10:00~22:00",
+"address": "東京都千代田区神田神保町2-24"
+},
+{
+"name": "라멘 나기 가마타점",
+"nameJa": "ラーメン凪 蒲田店",
+"area": "가마타",
+"hours": "평일 11:00~04:00",
+"address": "東京都大田区西蒲田7-5-5"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://n-nagi.com/shop/"
+},
 "photo": "assets/photos/ofad-nagi.jpg",
-"photoCredit": {"artist": "Joli Rumi", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:A_bowl_of_ramen_in_Osaka,_Japan.jpg"}
+"photoCredit": {
+"artist": "Joli Rumi",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:A_bowl_of_ramen_in_Osaka,_Japan.jpg"
+}
 },
 {
 "id": "o183",
@@ -6484,7 +8404,10 @@ window.PLACES = [
 "lng": 139.697001,
 "address": "東京都渋谷区代々木2-20-16 相馬ビル1F",
 "saved": false,
-"badges": ["구글 3.9(5,411)", "OFAD 픽"],
+"badges": [
+"구글 3.9(5,411)",
+"OFAD 픽"
+],
 "tabelog": "",
 "google": "3.9(5,411)",
 "priceText": "1인 ¥1,000~1,500",
@@ -6499,10 +8422,17 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "신주쿠",
-"tags": ["우동", "명란"],
+"tags": [
+"우동",
+"명란"
+],
 "tier": "low",
 "photo": "assets/photos/ofad-udonshin.jpg",
-"photoCredit": {"artist": "Unknown authorUnknown author", "license": "CC0", "source": "https://commons.wikimedia.org/wiki/File:Mentaiko_Udon.jpg"}
+"photoCredit": {
+"artist": "Unknown authorUnknown author",
+"license": "CC0",
+"source": "https://commons.wikimedia.org/wiki/File:Mentaiko_Udon.jpg"
+}
 },
 {
 "id": "o184",
@@ -6516,7 +8446,10 @@ window.PLACES = [
 "lng": 139.6984048,
 "address": "東京都新宿区西新宿7-4-5",
 "saved": false,
-"badges": ["구글 4.4(4,500)", "OFAD 픽"],
+"badges": [
+"구글 4.4(4,500)",
+"OFAD 픽"
+],
 "tabelog": "",
 "google": "4.4(4,500)",
 "priceText": "1인 ¥900~1,300",
@@ -6531,11 +8464,27 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "니시신주쿠",
-"tags": ["돈코츠", "가성비"],
+"tags": [
+"돈코츠",
+"가성비"
+],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "라멘 타츠노야 이타바시 오야마점",
+"nameJa": "ラーメン龍の家 板橋大山店",
+"area": "오야마",
+"hours": "11:00~22:00, 화 휴무",
+"address": "東京都板橋区大山東町22-5"
+}
+],
 "photo": "assets/photos/ofad-tatsunoya.jpg",
-"photoCredit": {"artist": "Andy Li", "license": "CC0", "source": "https://commons.wikimedia.org/wiki/File:Char_Siu_Tonkotsu_Ramen_-_Shogun_Ramen_2023-10-11.jpg"}
+"photoCredit": {
+"artist": "Andy Li",
+"license": "CC0",
+"source": "https://commons.wikimedia.org/wiki/File:Char_Siu_Tonkotsu_Ramen_-_Shogun_Ramen_2023-10-11.jpg"
+}
 },
 {
 "id": "o185",
@@ -6549,7 +8498,10 @@ window.PLACES = [
 "lng": 139.6986477,
 "address": "東京都新宿区西新宿7-2-6 西新宿K-1ビル1F",
 "saved": false,
-"badges": ["구글 4.2(3,859)", "OFAD 픽"],
+"badges": [
+"구글 4.2(3,859)",
+"OFAD 픽"
+],
 "tabelog": "",
 "google": "4.2(3,859)",
 "priceText": "1인 ¥1,000~1,600",
@@ -6564,11 +8516,57 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "니시신주쿠",
-"tags": ["라멘", "츠케멘"],
+"tags": [
+"라멘",
+"츠케멘"
+],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "멘야무사시 부코츠 오카치마치",
+"nameJa": "麺屋武蔵 武骨 御徒町",
+"area": "우에노",
+"hours": "11:00~22:15",
+"address": "東京都台東区上野6-7-3"
+},
+{
+"name": "멘야무사시 부코츠 소덴 우에노",
+"nameJa": "麺屋武蔵 武骨相傳 上野",
+"area": "우에노",
+"hours": "11:15~22:15",
+"address": "東京都台東区上野6-11-15"
+},
+{
+"name": "멘야무사시 부진 아키하바라",
+"nameJa": "麺屋武蔵 武仁 秋葉原",
+"area": "아키하바라",
+"hours": "11:00~22:00",
+"address": "東京都千代田区神田佐久間町2-18-5"
+},
+{
+"name": "멘야무사시 고쇼 롯폰기",
+"nameJa": "麺屋武蔵 虎嘯 六本木",
+"area": "롯폰기",
+"address": "東京都港区六本木4-12-6"
+},
+{
+"name": "멘야무사시 니텐 이케부쿠로",
+"nameJa": "麺屋武蔵 二天 池袋",
+"area": "이케부쿠로",
+"address": "東京都豊島区東池袋1-2-4"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://www.menya634.co.jp/storelist"
+},
 "photo": "assets/photos/ofad-musashi.jpg",
-"photoCredit": {"artist": "Vyacheslav Argenberg", "license": "CC BY 4.0", "source": "https://commons.wikimedia.org/wiki/File:Japanese_Ramen_Noodle_Soup,_Bangkok,_Thailand.jpg"}
+"photoCredit": {
+"artist": "Vyacheslav Argenberg",
+"license": "CC BY 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Japanese_Ramen_Noodle_Soup,_Bangkok,_Thailand.jpg"
+}
 },
 {
 "id": "o186",
@@ -6582,7 +8580,10 @@ window.PLACES = [
 "lng": 139.7282139,
 "address": "東京都新宿区四谷1-8-6 ホリナカビルB1F",
 "saved": false,
-"badges": ["구글 4.2(369)", "OFAD 픽"],
+"badges": [
+"구글 4.2(369)",
+"OFAD 픽"
+],
 "tabelog": "",
 "google": "4.2(369)",
 "priceText": "1인 ¥700~1,500",
@@ -6597,10 +8598,18 @@ window.PLACES = [
 "free": false,
 "days": null,
 "area": "요츠야",
-"tags": ["재즈", "LP", "노포"],
+"tags": [
+"재즈",
+"LP",
+"노포"
+],
 "tier": "mid",
 "photo": "assets/photos/ofad-eagle.jpg",
-"photoCredit": {"artist": "Andy Li", "license": "CC0", "source": "https://commons.wikimedia.org/wiki/File:Baked_Cheesecake_-_Jazz_Kissa_Lazy_Bird_2025-04-19.jpg"}
+"photoCredit": {
+"artist": "Andy Li",
+"license": "CC0",
+"source": "https://commons.wikimedia.org/wiki/File:Baked_Cheesecake_-_Jazz_Kissa_Lazy_Bird_2025-04-19.jpg"
+}
 },
 {
 "id": "sa01",
@@ -6635,6 +8644,16 @@ window.PLACES = [
 "전망"
 ],
 "tier": "mid",
+"brand": true,
+"otherBranches": [
+{
+"name": "시부야 SAUNAS",
+"nameJa": "渋谷SAUNAS",
+"area": "시부야",
+"hours": "8:00~24:00",
+"address": "東京都渋谷区桜丘町18-9"
+}
+],
 "photo": "assets/photos/sauna-takanawa.jpg",
 "photoCredit": {
 "artist": "電車(新幹線)でゴー！",
@@ -6713,6 +8732,16 @@ window.PLACES = [
 "예약불필요"
 ],
 "tier": "low",
+"brand": true,
+"otherBranches": [
+{
+"name": "고가네유 (긴시초)",
+"nameJa": "黄金湯 東京店",
+"area": "긴시초",
+"hours": "6:00~9:00 / 11:00~24:30, 제2·4월 휴무",
+"address": "東京都墨田区太平4-14-6"
+}
+],
 "photo": "assets/photos/sauna-koganeyu-shinjuku.jpg",
 "photoCredit": {
 "artist": "Estoniansaunas",
@@ -6874,6 +8903,15 @@ window.PLACES = [
 "예약불필요"
 ],
 "tier": "mid",
+"brand": true,
+"otherBranches": [
+{
+"name": "다카나와 SAUNAS",
+"nameJa": "高輪SAUNAS",
+"area": "다카나와",
+"address": "東京都港区高輪2-21-1 ニュウマン高輪 North 5F"
+}
+],
 "photo": "assets/photos/sauna-shibuya-saunas.jpg",
 "photoCredit": {
 "artist": "Jorge Royan",
@@ -6956,6 +8994,16 @@ window.PLACES = [
 "남성전용"
 ],
 "tier": "low",
+"brand": true,
+"otherBranches": [
+{
+"name": "PARADISE 오테마치",
+"nameJa": "PARADISE 大手町店",
+"area": "오테마치",
+"hours": "평일 7:00~22:30, 토·일·공휴일 9:00~22:30 (최종 입관 22:00)",
+"address": "東京都千代田区大手町2-1-1 大成大手町ビル 25~26F"
+}
+],
 "photo": "assets/photos/sauna-paradise.jpg",
 "photoCredit": {
 "artist": "Santeri Viinamäki",
@@ -7118,6 +9166,16 @@ window.PLACES = [
 "예약불필요"
 ],
 "tier": "low",
+"brand": true,
+"otherBranches": [
+{
+"name": "고가네유 신주쿠",
+"nameJa": "黄金湯 新宿",
+"area": "신주쿠",
+"hours": "12:30~24:00 (8월~翌9:30), 제1·3화 휴무",
+"address": "東京都新宿区新宿7-22-11 金沢マンション 1F"
+}
+],
 "photo": "assets/photos/sauna-koganeyu.jpg",
 "photoCredit": {
 "artist": "妖精書士",
@@ -7358,6 +9416,46 @@ window.PLACES = [
 ],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "카무쿠라 시부야점",
+"nameJa": "どうとんぼり神座 渋谷店",
+"area": "시부야",
+"hours": "10:00~06:30 (12/28 리뉴얼 재오픈 예정)",
+"address": "東京都渋谷区宇田川町29-4"
+},
+{
+"name": "카무쿠라 신주쿠 게이오몰점",
+"nameJa": "どうとんぼり神座 新宿京王モール店",
+"area": "신주쿠",
+"hours": "7:00~23:30",
+"address": "東京都新宿区西新宿1 京王モール"
+},
+{
+"name": "카무쿠라 아사쿠사 ROX 3G점",
+"nameJa": "どうとんぼり神座 浅草ROX・3G店",
+"area": "아사쿠사",
+"hours": "11:00~22:00",
+"address": "東京都台東区浅草1-26-5"
+},
+{
+"name": "카무쿠라 아토레 에비스점",
+"nameJa": "どうとんぼり神座 アトレ恵比寿店",
+"area": "에비스",
+"hours": "10:00~23:30",
+"address": "東京都渋谷区恵比寿1-5-5 アトレ恵比寿"
+},
+{
+"name": "카무쿠라 도쿄돔시티점",
+"nameJa": "どうとんぼり神座 東京ドームシティ店",
+"area": "도쿄돔시티",
+"address": "東京都文京区後楽1-3-61"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://www.kamukura.co.jp/shop/tokyo"
+},
 "photo": "assets/photos/kamukura-shinjuku.jpg",
 "photoCredit": {
 "artist": "くろふね",
@@ -7399,6 +9497,44 @@ window.PLACES = [
 ],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "마치다쇼텐 미야마스자카점",
+"nameJa": "町田商店 宮益坂店",
+"area": "시부야",
+"address": "東京都渋谷区渋谷1-8-5"
+},
+{
+"name": "마치다쇼텐 에비스 히가시구치점",
+"nameJa": "町田商店 恵比寿東口店",
+"area": "에비스",
+"address": "東京都渋谷区恵比寿1-9-5"
+},
+{
+"name": "마치다쇼텐 이케부쿠로 히가시구치점",
+"nameJa": "町田商店 池袋東口店",
+"area": "이케부쿠로",
+"hours": "11:00~03:00",
+"address": "東京都豊島区東池袋1-7-10"
+},
+{
+"name": "마치다쇼텐 아사쿠사점",
+"nameJa": "町田商店 浅草店",
+"area": "아사쿠사",
+"hours": "~24:00",
+"address": "東京都台東区浅草1-3-3"
+},
+{
+"name": "마치다쇼텐 요츠야점",
+"nameJa": "町田商店 四谷店",
+"area": "요츠야",
+"address": "東京都新宿区四谷1-9-6"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://shop.machidashoten.com/"
+},
 "photo": "assets/photos/machida-shoten-shibuya.jpg",
 "photoCredit": {
 "artist": "W32",
@@ -7440,6 +9576,47 @@ window.PLACES = [
 ],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "모코탄멘 나카모토 가미이타바시 본점",
+"nameJa": "蒙古タンメン中本 上板橋本店",
+"area": "가미이타바시",
+"hours": "10:00~23:00",
+"address": "東京都板橋区常盤台4-33-3"
+},
+{
+"name": "모코탄멘 나카모토 시부야점",
+"nameJa": "蒙古タンメン中本 渋谷店",
+"area": "시부야",
+"hours": "10:00~22:30",
+"address": "東京都渋谷区道玄坂2-6-17 地下2F"
+},
+{
+"name": "모코탄멘 나카모토 메구로점",
+"nameJa": "蒙古タンメン中本 目黒店",
+"area": "메구로",
+"hours": "10:00~22:30",
+"address": "東京都品川区上大崎2-13-45"
+},
+{
+"name": "모코탄멘 나카모토 오카치마치점",
+"nameJa": "蒙古タンメン中本 御徒町店",
+"area": "우에노",
+"hours": "10:00~23:00",
+"address": "東京都台東区上野5-10-14"
+},
+{
+"name": "모코탄멘 나카모토 히가시이케부쿠로점",
+"nameJa": "蒙古タンメン中本 東池袋店",
+"area": "히가시이케부쿠로",
+"hours": "10:00~23:00",
+"address": "東京都豊島区東池袋1-12-15"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://www.nakamoto.tokyo/tenpo"
+},
 "photo": "assets/photos/nakamoto-shinjuku.jpg",
 "photoCredit": {
 "artist": "くろふね",
@@ -7479,6 +9656,36 @@ window.PLACES = [
 "tags": [],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "카이리키야 이케부쿠로 니시구치점",
+"nameJa": "魁力屋 池袋西口店",
+"area": "이케부쿠로",
+"address": "東京都豊島区西池袋1-34-4"
+},
+{
+"name": "카이리키야 고탄다점",
+"nameJa": "魁力屋 五反田店",
+"area": "고탄다",
+"address": "東京都品川区西五反田1-8-1"
+},
+{
+"name": "카이리키야 키치조지점",
+"nameJa": "魁力屋 吉祥寺店",
+"area": "키치조지",
+"address": "東京都武蔵野市吉祥寺南町1-3-3"
+},
+{
+"name": "카이리키야 미나미스나점",
+"nameJa": "魁力屋 南砂店",
+"area": "미나미스나",
+"address": "東京都江東区南砂6-7-15"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://shop.kairikiya.co.jp/"
+},
 "photo": "assets/photos/kairikiya-shibuya.jpg",
 "photoCredit": {
 "artist": "円周率３パーセント",
@@ -7521,6 +9728,46 @@ window.PLACES = [
 ],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "히다카야 신주쿠 주오점",
+"nameJa": "日高屋 新宿中央店",
+"area": "신주쿠",
+"address": "東京都新宿区新宿3-34-16"
+},
+{
+"name": "히다카야 신주쿠 3초메점",
+"nameJa": "日高屋 新宿3丁目店",
+"area": "신주쿠",
+"hours": "10:30~04:00",
+"address": "東京都新宿区新宿3-8-9"
+},
+{
+"name": "히다카야 시부야 미야시타코엔마에점",
+"nameJa": "日高屋 渋谷宮下公園前店",
+"area": "시부야",
+"hours": "10:30~23:30",
+"address": "東京都渋谷区渋谷1-24-4"
+},
+{
+"name": "히다카야 우에노점",
+"nameJa": "日高屋 上野店",
+"area": "우에노",
+"hours": "10:00~23:00 (금·토 ~03:30)",
+"address": "東京都台東区上野6-8-4"
+},
+{
+"name": "히다카야 우에노역 이리야구치점",
+"nameJa": "日高屋 上野駅入谷口店",
+"area": "우에노",
+"hours": "10:00~23:00",
+"address": "東京都台東区上野7-1-1"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://hidakaya.hiday.co.jp/hits/ja/shop/1/list.html"
+},
 "photo": "assets/photos/hidakaya-shinjuku.jpg",
 "photoCredit": {
 "artist": "経済特区",
@@ -7563,6 +9810,36 @@ window.PLACES = [
 ],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "마이센 시부야 히카리에점",
+"nameJa": "まい泉 渋谷ヒカリエ店",
+"area": "시부야",
+"address": "東京都渋谷区渋谷2-21-1 渋谷ヒカリエ 6F"
+},
+{
+"name": "마이센 다이마루 도쿄점",
+"nameJa": "まい泉 大丸東京店",
+"area": "도쿄역",
+"address": "東京都千代田区丸の内1-9-1 大丸東京 12F"
+},
+{
+"name": "마이센 세이부 이케부쿠로점",
+"nameJa": "まい泉 西武池袋店",
+"area": "이케부쿠로",
+"address": "東京都豊島区南池袋1-28-1 西武池袋本店"
+},
+{
+"name": "마이센 신주쿠 다카시마야 판매점",
+"nameJa": "まい泉 新宿高島屋売店",
+"area": "신주쿠",
+"address": "東京都渋谷区千駄ヶ谷5-24-2 新宿高島屋"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://www.mai-sen.com/shop/"
+},
 "photo": "assets/photos/maisen-aoyama.jpg",
 "photoCredit": {
 "artist": "思弦 張",
@@ -7646,6 +9923,47 @@ window.PLACES = [
 ],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "AFURI 에비스점",
+"nameJa": "AFURI 恵比寿",
+"area": "에비스",
+"hours": "11:00~05:00",
+"address": "東京都渋谷区恵比寿1-1-7 117ビル 1F"
+},
+{
+"name": "AFURI 하라주쿠점",
+"nameJa": "AFURI 原宿",
+"area": "하라주쿠",
+"hours": "10:00~23:00",
+"address": "東京都渋谷区千駄ヶ谷3-63-1"
+},
+{
+"name": "AFURI 롯폰기 교차점점",
+"nameJa": "AFURI 六本木交差点",
+"area": "롯폰기",
+"hours": "11:00~23:00 (금·토 ~05:00)",
+"address": "東京都港区六本木4-9-4"
+},
+{
+"name": "AFURI 신주쿠 루미네점",
+"nameJa": "AFURI 新宿ルミネ",
+"area": "신주쿠",
+"hours": "10:00~22:00",
+"address": "東京都新宿区西新宿1-1-5 B2"
+},
+{
+"name": "AFURI 나카메구로점",
+"nameJa": "AFURI 中目黒",
+"area": "나카메구로",
+"hours": "11:00~23:00",
+"address": "東京都目黒区上目黒1-23-1"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://afuri.com/findus/"
+},
 "photo": "assets/photos/afuri-shibuya.jpg",
 "photoCredit": {
 "artist": "Richard, enjoy my life!",
@@ -7688,6 +10006,22 @@ window.PLACES = [
 ],
 "tier": "mid",
 "brand": true,
+"otherBranches": [
+{
+"name": "이즈에이 후닌테이",
+"nameJa": "伊豆栄 不忍亭",
+"area": "우에노",
+"hours": "11:00~14:30 / 17:00~21:00, 수 휴무",
+"address": "東京都台東区上野2-11-19"
+},
+{
+"name": "이즈에이 우메카와테이",
+"nameJa": "伊豆栄 梅川亭",
+"area": "우에노",
+"hours": "11:00~15:00 / 17:00~21:00 (LO20:00), 월 휴무",
+"address": "東京都台東区上野公園4-34"
+}
+],
 "photo": "assets/photos/izuei-ueno.jpg",
 "photoCredit": {
 "artist": "中仮屋",
@@ -7730,6 +10064,36 @@ window.PLACES = [
 ],
 "tier": "low",
 "brand": true,
+"otherBranches": [
+{
+"name": "코보레야 본점",
+"nameJa": "こぼれや 本店",
+"area": "츠키시마",
+"address": "東京都中央区月島3-16-9"
+},
+{
+"name": "코보레야 소혼텐",
+"nameJa": "こぼれや 総本店",
+"area": "츠키시마",
+"address": "東京都中央区月島3-7-12 1F"
+},
+{
+"name": "코보레야 니반가이",
+"nameJa": "こぼれや 二番街",
+"area": "츠키시마",
+"address": "東京都中央区月島1-22-1 ミッドタワーグランド 118"
+},
+{
+"name": "코보레야 엔",
+"nameJa": "こぼれや 縁",
+"area": "츠키시마",
+"address": "東京都中央区月島1-22-1 ミッドタワーグランド 113"
+}
+],
+"branchMore": {
+"label": "외 도쿄 다수 지점 (공식 지점 보기)",
+"url": "https://www.tsukishima-monja-koboreya.com/tenpo"
+},
 "photo": "assets/photos/koboreya-asakusa.jpg",
 "photoCredit": {
 "artist": "Douglas P Perkins",
